@@ -1,0 +1,48 @@
+---
+name: maintain-open-core
+description: Use when creating, updating, packaging or publishing apps and personal skills. Maintain a portable open-source core, separate private configuration, reproducible releases and tested migration paths.
+---
+
+# Maintain Open Core
+
+## Design
+
+Start with user requirements and existing licenses. Preserve public interfaces during upgrades.
+Use Erlang/OTP for chat applications. Use Rust for other application logic and tools.
+Keep skill instructions readable as Markdown. Isolate necessary platform adapters.
+Prefer small standard-library implementations, measured performance and low idle cost.
+Make private integrations optional for public workflows. Include a working synthetic example.
+
+## Separate builds
+
+1. Define one public core, versioned interfaces and generic defaults.
+2. Reference that exact revision from an owner-only installation.
+3. Keep private settings, state, accounts, service endpoints and credentials outside public history.
+4. Deny unconfigured access by default. Never infer authorization from a URL.
+5. Exercise public behavior without accounts or private files. Test private integration separately.
+6. Migrate private settings through explicit schema versions. Verify backups before switching.
+7. Verify owner-only access after changes. Report unknowns and preserve prior working state.
+
+## Release
+
+Read [release and recovery](references/release.md) before packaging or distributing.
+Build from reviewed public sources in an empty location.
+Never publish private branches, complete workspaces, logs, build caches or history.
+Exclude proprietary provider instructions and material with unclear redistribution rights.
+Check exact contents, metadata, commit author identity and destination before any upload.
+Publish only within user authorization. Verify release files and report links and limitations.
+
+For text-only skills, use [packager](scripts/package.rs) after reviewing every byte.
+Use a static, isolated tree. Keep manifest and output outside the source directory.
+The manifest must enumerate every permitted relative path, one per line.
+
+```sh
+rustc --edition=2021 -O scripts/package.rs -o pack
+./pack reviewed/example-skill approved.txt example-skill.zip
+unzip -t example-skill.zip
+sha256sum example-skill.zip
+```
+
+Review extracted files against approved originals. Never infer privacy from packaging success.
+The utility checks file structure. Human review must cover actual contents.
+Use project-native reproducible tooling for applications and other layouts.

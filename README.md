@@ -1,1 +1,59 @@
-# openai
+# Open skills
+
+Six portable skills with reviewed examples. No subscription or account needed for local utilities.
+
+| Skill | Main use | Download |
+| --- | --- | --- |
+| [Flight Hunter](skills/flight-hunter/SKILL.md) | Compare fares and journey costs offline | [ZIP](https://github.com/arbx10/openai/raw/refs/heads/main/downloads/flight-hunter.zip) |
+| [Live Flight Hunter](skills/live-flight-hunter/SKILL.md) | Recheck live fares and define expiring alerts | [ZIP](https://github.com/arbx10/openai/raw/refs/heads/main/downloads/live-flight-hunter.zip) |
+| [KnotMemo](skills/knotmemo/SKILL.md) | Convert fictional contacts between vCard, JSON and CSV | [ZIP](https://github.com/arbx10/openai/raw/refs/heads/main/downloads/knotmemo.zip) |
+| [Founder Research](skills/research-founder-wiki/SKILL.md) | Verify founder, investor and startup evidence | [ZIP](https://github.com/arbx10/openai/raw/refs/heads/main/downloads/research-founder-wiki.zip) |
+| [Startup Naming Hunter](skills/startup-naming-hunter/SKILL.md) | Screen brand, language, domain and handle risks | [ZIP](https://github.com/arbx10/openai/raw/refs/heads/main/downloads/startup-naming-hunter.zip) |
+| [Maintain Open Core](skills/maintain-open-core/SKILL.md) | Build public software with private settings | [ZIP](https://github.com/arbx10/openai/raw/refs/heads/main/downloads/maintain-open-core.zip) |
+
+## Start
+
+1. Download one ZIP. Verify its digest against [SHA256SUMS](SHA256SUMS).
+2. Extract the named folder. Preserve its subdirectories.
+3. Open SKILL.md or place the folder in your compatible agent's skills directory.
+4. Inspect scripts before running them. Try the synthetic examples first.
+
+The Markdown workflows need no installation. Each ZIP includes its own MIT license.
+Live research requires authorized sources. Monitoring requires a separate scheduler.
+No booking, workspace credentials, contact sync or hosted service comes bundled.
+KnotMemo supports fictional contacts only. Flight calculations accept whole-party INR cash in TSV.
+Legacy JSON fare files need explicit field conversion.
+
+## Rebuild and check
+
+Use a recent stable Rust compiler. Reference build used Rust 1.100.1.
+Run these commands from the repository root with a POSIX shell and GNU coreutils.
+The three utilities use only the standard library. No registry downloads are needed.
+
+```sh
+set -eu
+tmp="$(mktemp -d)"
+for f in skills/flight-hunter/scripts/compare.rs skills/knotmemo/scripts/contacts.rs skills/maintain-open-core/scripts/package.rs
+do
+  rustc --edition=2021 -Dwarnings --test "$f" -o "$tmp/test"
+  "$tmp/test"
+done
+rustc --edition=2021 -O skills/maintain-open-core/scripts/package.rs -o "$tmp/pack"
+for manifest in manifests/*.txt
+do
+  name="$(basename "$manifest" .txt)"
+  "$tmp/pack" "skills/$name" "$manifest" "$tmp/$name.zip"
+  cmp "$tmp/$name.zip" "downloads/$name.zip"
+done
+sha256sum -c SHA256SUMS
+```
+
+## Contribute
+
+Use synthetic fixtures and small focused changes. Update tests and manifests together.
+Check every changed file, including examples and archive metadata, before publishing.
+Keep deployment settings and personal data outside this repository.
+Read [release and recovery](skills/maintain-open-core/references/release.md) for maintenance guidance.
+
+Independent community project. No vendor endorsement implied.
+[MIT license](LICENSE).

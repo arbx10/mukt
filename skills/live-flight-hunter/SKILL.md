@@ -1,0 +1,37 @@
+---
+name: live-flight-hunter
+description: Recheck current flight prices, compare fare history or set up expiring fare alerts. Use for live availability, changes and recurring monitoring.
+---
+
+# Live Flight Hunter
+
+Read [comparison rules](references/compare.md) for every search.
+For one-time offline calculations, use Flight Hunter when available.
+
+## Check current evidence
+
+Record provider, fare family, exact itinerary, conditions, observation time and currency.
+Confirm availability and final compulsory charges together before assigning live status.
+Separate verified inventory from price sightings, user entries and stale history.
+Recheck direct and aggregator leaders. Report access failures and coverage.
+A failed recheck removes current verification. Never invent a fare or link.
+Compare history only for matching itineraries, fare rules, party and costs.
+Show source, window, sample size, range and actual change.
+Keep forecasts separate. Avoid predicting a purchase deadline without evidence.
+
+## Handle alerts
+
+1. Confirm monitoring permission, route, dates, hard requirements, currency and target.
+2. Confirm schedule, timezone, end time, alert destination and acceptable changes.
+3. Define target basis explicitly as seller payable or complete journey cost.
+4. Check existing matching schedules. Avoid duplicates and unintended changes.
+5. Verify active schedule, next check and expiry before claiming monitoring.
+6. If scheduling fails, return reusable instructions and state that alerts remain inactive.
+
+Each check must verify fresh evidence. Stop at expiry or departure, whichever comes first.
+Deduplicate by route, flight, date, fare family, total, currency and triggering condition.
+Notify on first qualifying observation, new crossing or requested material change.
+Never treat unknown prices as zero or outages as savings.
+Retain only authorized minimum state. Keep alert history out of public examples.
+For price alerts, include itinerary, verified total, restrictions, source and timestamp.
+Never book. Do not send external notifications without explicit authorization.
