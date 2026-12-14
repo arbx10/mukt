@@ -3,144 +3,161 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#f4f6f9">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' 'wasm-unsafe-eval'; style-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="theme-color" content="#dce2e6">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' 'wasm-unsafe-eval'; style-src 'unsafe-inline'; font-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
 <title>KnotMemo · Fictional contact book</title>
 <style>
+/*FOREVER*/
 *{box-sizing:border-box}
-:root{--ink:#12283b;--muted:#536a7c;--blue:#005e97;--rule:#dae2ea;--wash:#eaf5fe}
-body{margin:0;background:#f4f6f9;color:var(--ink);font:15px/1.5 system-ui,-apple-system,sans-serif}
-button,input{font:inherit;color:inherit}
-button{display:inline-flex;align-items:center;justify-content:center;gap:9px;cursor:pointer;background:white;border:1px solid var(--rule);padding:9px 15px;font-size:14px;font-weight:630;min-height:44px;border-radius:10px}
-button:hover{background:#eef6ff;border-color:#86afd1}
-button:disabled{cursor:default;opacity:.6}
-:focus-visible{outline:3px solid #216fd4;outline-offset:3px}
-button.primary{color:white;background:var(--blue);border-color:var(--blue)}
-button.primary:hover{background:#004f80}
-button.plain{border-color:transparent;color:var(--blue);background:transparent;padding-inline:9px}
-button.plain:hover{background:var(--wash)}
-svg{width:19px;height:19px;flex:none}
-header{background:white;border-bottom:1px solid var(--rule)}
-.wrap,main,footer{width:min(1060px,94%);margin:auto}
-.wrap,.brand,.bar,.actions,.title,.search,.choice,footer,.memo b{display:flex;align-items:center;gap:12px}
-.wrap,.bar,.title,footer{justify-content:space-between}
-.wrap{min-height:84px}
-.brand{font-weight:740;letter-spacing:-1px;font-size:24px}
-.brand svg{width:39px;height:39px;color:var(--blue)}
-.tag{font-weight:630;border-radius:7px;font-size:12px;letter-spacing:.15px;padding:4px 9px;background:var(--wash);color:var(--blue)}
-main{display:grid;grid-template-columns:minmax(280px,34%) 1fr;gap:22px;margin-top:28px;align-items:start}
-aside,article,dialog{margin:0;min-width:0;border:1px solid var(--rule);border-radius:19px;background:white;box-shadow:0 2px 3px #23375306}
-aside{padding:19px}
-article{padding:24px}
-h1,h2,h3,p{margin:0}
-h1,h2,h3{letter-spacing:-.6px;line-height:1.23}
-h1{font-size:23px}
-h2{font-size:24px}
-h3{font-size:19px}
-small,footer,.muted{color:var(--muted);font-weight:400;font-size:13px}
-#count{vertical-align:middle;margin-left:6px}
-.search{background:#f4f6f9;border-radius:10px;margin:13px 0 18px;padding:0 12px;color:var(--muted)}
-.search input{border:0;outline:0;background:none;min-width:0;width:100%;padding:12px 0;font-size:15px;color:var(--ink)}
-.search:focus-within{outline:2px solid var(--blue)}
-#list{display:grid;gap:3px;max-height:63vh;overflow-y:auto}
-.person{width:100%;justify-content:flex-start;text-align:left;gap:13px;padding:12px 10px;border:1px solid transparent;font-size:15px;font-weight:640}
-.person[aria-pressed=true]{background:var(--wash);border-color:#c2e3ff;color:#004c80}
-.person small{display:block;margin-top:2px}
-.avatar{display:grid;place-items:center;width:43px;height:43px;border-radius:50%;background:#d8eaff;color:#154883;font-weight:680;font-size:14px}
-.c1{background:#efe7fc;color:#643096}
-.c2{background:#d5f0ee;color:#105e58}
-.c3{background:#ffe6d9;color:#813c0d}
-.c4{background:#ffebc8;color:#704109}
-.c5{background:#f7dfea;color:#822e64}
-.person svg{margin-left:auto}
-.person:focus-visible{outline-offset:-3px}
-.card{position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(125deg,#dff4ff,#baddff);color:#063e6d;display:flex;flex-direction:column;justify-content:space-between;gap:34px;border-radius:14px;padding:29px 32px;min-height:222px}
-.card .art{position:absolute;width:56%;height:auto;right:-10%;top:50%;transform:translateY(-50%);z-index:-1;color:#1979c0}
-.eyebrow{font:650 12px/1.4 ui-monospace,monospace;letter-spacing:1.7px;text-transform:uppercase}
-.card h2{font:normal clamp(32px,3.45vw,46px)/1.08 Georgia,serif;letter-spacing:-1.6px;margin-bottom:9px}
-.card h2,.card p{max-width:63%}
-.card p{font-size:15px}
-.card p strong{display:block}
-.title{margin:20px 0 10px}
-.title small{display:block;margin-top:4px}
-.choices{display:grid;grid-template-columns:1fr 1fr;column-gap:18px}
-.choice{display:flex;cursor:pointer;border-top:1px solid var(--rule);padding:12px 1px;font-weight:550;overflow-wrap:anywhere}
-.choice small{display:block;font-size:12px;margin-bottom:1px}
-input[type=checkbox],input[type=radio]{width:20px;height:20px;accent-color:var(--blue);flex:none;margin:0;cursor:pointer}
-.choice:has(:checked){color:var(--blue)}
-.actions{flex-wrap:wrap;margin:12px 0}
-.actions .primary{flex:1}
-.memo{border-radius:11px;background:#f4f6f9;padding:14px 18px;font-size:14px;line-height:1.5}
-.memo b{font-size:13px;color:var(--muted);margin-bottom:5px;gap:7px}
-.memo svg{width:15px;height:15px}
-footer{padding:18px 2px 26px}
-#back{display:none}
-dialog{margin:auto;color:var(--ink);width:min(475px,94%);padding:24px;max-height:92dvh}
-dialog::backdrop{background:#081e3677;backdrop-filter:blur(3px)}
-dialog .muted{font-size:14px;margin:8px 0 15px}
-dialog .primary{margin-top:14px;width:100%}
-dialog fieldset{border:0;margin:18px 0 0;padding:0}
-legend{font-weight:670;margin-bottom:7px}
-.paper{background:linear-gradient(135deg,#fbf7ed,#f5eedf);padding:23px;border-radius:9px;color:#493920}
-.paper strong{font:normal 28px/1.12 Georgia,serif;display:block;margin-bottom:4px}
-.paper p{font-size:14px}
-.paper p+p{margin:15px 0 2px}
-.paper del{text-decoration-thickness:2px;color:#705846}
-.paper em{margin-left:8px;font:italic 18px Georgia,serif;color:#175591;display:inline-block;transform:rotate(-4deg)}
-#toast:not(:empty){position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#10293f;color:white;border-radius:9px;padding:11px 20px;max-width:min(90%,450px);width:max-content;font-size:14px}
-.empty{padding:25px 10px;color:var(--muted)}
+body{margin:0;background:var(--page-bg);color:var(--ink);font:400 18px/1.55 var(--sans)}
+h1,h2,h3,p,fieldset{margin:0}
+button,input{color:inherit;font:inherit}
+button{display:inline-flex;justify-content:center;align-items:center;gap:8px;min-height:44px;padding:9px 15px;font:600 16px/1.25 var(--system);color:var(--button-text);background:linear-gradient(var(--button-top),var(--button-bottom));border:1px solid var(--border-soft);border-bottom-color:rgba(0,0,0,.25);border-radius:var(--radius-md);cursor:pointer}
+button:hover{border-color:var(--rule);color:var(--ink)}
+button:active{background:var(--button-bottom)}
+:focus-visible,.search:focus-within{outline:3px solid var(--rule);outline-offset:2px}
+button:disabled{opacity:.6;cursor:default}
+.primary{background:var(--rule);color:var(--on-rule);border-color:var(--rule)}
+.primary:hover{background:var(--deep);color:var(--on-rule)}
+.plain{color:var(--rule);background:transparent;border:0;padding:8px;min-width:44px}
+.plain:hover{background:var(--mist);color:var(--deep)}
+svg{width:20px;height:20px;flex:none}
+header{background:var(--surface);border-top:4px solid var(--link);border-bottom:1px solid var(--line)}
+.wrap,main,footer{width:min(var(--web-column),calc(100% - 2 * var(--web-gutter)));margin-inline:auto}
+.wrap,.bar,.tools,.entry,.action,.choice,.search,.word,.line{display:flex;align-items:center;gap:12px}
+.wrap,.bar{justify-content:space-between}
+.wrap{padding-block:14px}
+.word{font-size:20px;font-weight:700;line-height:1.25;gap:10px}
+.word svg{width:36px;height:36px}
+main{margin-top:20px}
+.book,.sheet,dialog{border-radius:var(--radius-web);background:var(--surface);border:1px solid var(--line);min-width:0}
+.book,.sheet{padding:20px}
+.eyebrow{color:var(--rule);font-size:14px;letter-spacing:.14em;line-height:1.3;font-weight:700;text-transform:uppercase;margin-bottom:4px}
+h1,h2{font-size:clamp(28px,6vw,38px);line-height:1.15;letter-spacing:-.02em}
+h3,dialog h2{font-size:20px;line-height:1.25}
+h1{display:flex;align-items:center;gap:12px}
+small,footer,.caption{color:var(--heading);font-size:15px;line-height:1.45;font-weight:400}
+#count{background:var(--rule);color:var(--on-rule);padding:.2rem .75rem;border-radius:var(--radius-pill);font:bold 14px/1.3 var(--sans);font-variant-numeric:tabular-nums;letter-spacing:0}
+.tools{margin:17px 0 12px;gap:9px;align-items:stretch}
+.search{border:1px solid var(--paper-label);border-radius:var(--radius-md);padding:0 11px;flex:1;min-width:0;color:var(--button-text);gap:8px}
+.search input{outline:0;color:var(--ink);width:100%;min-width:0;background:transparent;border:none;padding:9px 0;font-size:16px}
+.search input::placeholder{color:var(--heading);opacity:1}
+#sort{white-space:nowrap;padding-inline:12px}
+#sort svg{width:17px}
+#sort[aria-pressed=true] svg{transform:scaleY(-1)}
+.entry{border-top:1px solid var(--line);gap:4px}
+.person{flex:1;min-width:0;justify-content:flex-start;text-align:left;background:none;border:0;padding:11px 5px 11px 0;font:700 18px/1.3 var(--sans);color:var(--ink);gap:14px}
+.person:hover,.person:hover small{color:var(--rule)}
+.person:active,.quick:active{background:var(--mist)}
+.person span{min-width:0}
+.person small{display:block;margin-top:3px}
+.person b,.person small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
+.initials{display:flex;align-items:center;justify-content:center;position:relative;width:48px;height:48px;flex:none;border-radius:var(--radius-md);background:var(--mist);color:var(--deep);font:700 17px/1 var(--sans)}
+.initials:before,.initials:after{content:"";height:5px;width:5px;position:absolute;bottom:3px;left:12px;border-radius:var(--radius-pill);background:var(--surface)}
+.initials:after{left:auto;right:12px}
+.quick{font-size:15px;font-weight:500;gap:6px}
+.quick svg{width:18px}
+#back{margin-left:-8px}
+#profile{margin-top:12px}
+.stationery{position:relative;isolation:isolate;overflow:hidden;border-bottom:1px solid var(--line);padding-bottom:24px}
+.stationery h2,.stationery p{max-width:72%;overflow-wrap:anywhere}
+.stationery h2{margin:7px 0}
+.stationery .pattern{position:absolute;height:auto;width:175px;right:-30px;top:50%;transform:translateY(-50%);color:var(--rule);z-index:-1}
+#fields{scroll-margin-top:14px;margin-top:19px}
+#all{white-space:nowrap;font-size:15px}
+fieldset{min-width:0;border:none;padding:0}
+.choice{cursor:pointer;padding-block:12px;border-top:1px solid var(--line);overflow-wrap:anywhere;font-size:16px}
+.choice small{display:inline-block;width:80px;color:var(--heading)}
+.choice span{min-width:0}
+input[type=checkbox],input[type=radio]{margin:0;width:21px;height:21px;accent-color:var(--rule);flex:none}
+.choice:has(input:checked){color:var(--deep);font-weight:700}
+.action{gap:10px;flex-wrap:wrap;margin-top:14px}
+.action .primary{flex:1}
+.line{margin-top:20px;border-top:1px solid var(--line);padding-top:15px;align-items:flex-start;font-size:15px;line-height:1.45;color:var(--button-text)}
+.line svg{margin-top:2px}
+.line strong{display:block;color:var(--ink);margin-bottom:3px}
+footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 12px;padding:16px 0 24px;color:var(--button-text)}
+dialog{color:var(--ink);padding:20px;width:min(500px,calc(100% - 32px));max-height:90vh;max-height:90dvh}
+dialog::backdrop{background:rgba(11,31,58,.47)}
+dialog .caption{margin:7px 0 14px}
+dialog .primary{width:100%;margin-top:14px}
+dialog fieldset{margin-top:18px}
+legend{padding:0;font-size:17px;font-weight:700;margin-bottom:10px}
+.paper{background:var(--paper);padding:20px;border:1px solid var(--line);border-radius:var(--radius-web);font-size:15px;line-height:1.45;color:var(--paper-text);overflow-wrap:anywhere}
+.paper strong{display:block;font-size:24px;line-height:1.2;color:var(--paper-ink)}
+.paper p+p{margin-top:14px}
+.paper del{text-decoration-thickness:2px;color:var(--paper-label)}
+.paper em{display:inline-block;color:var(--rule);font-size:17px;margin-left:10px;transform:rotate(-3deg)}
+dialog .choice small{display:block;width:auto;margin-bottom:2px}
+#toast:not(:empty){position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--band);color:var(--band-text);padding:12px 18px;border-radius:var(--radius-web);font-size:15px;max-width:calc(100% - 32px);width:max-content}
+.empty{padding:20px 0;font-size:16px;border-top:1px solid var(--line)}
 [hidden]{display:none!important}
-@media(max-width:850px){main{gap:13px}article,aside{padding:15px}.card{padding:23px}.choice{font-size:14px;gap:8px}.choices{column-gap:10px}.actions{gap:6px}.actions button{padding-inline:10px}}
-@media(max-width:725px){
-.wrap,main,footer{width:calc(100% - 28px)}
-.wrap{min-height:71px;gap:7px}.brand{font-size:21px;gap:7px}.brand svg{width:32px;height:32px}
-.brand .tag{display:none}
-#scan{padding-inline:11px;font-size:13px}
-main{display:block;margin-top:14px}
-body:not(.detail) article,.detail aside{display:none}
-#list{max-height:none}
-#back{display:inline-flex;margin-bottom:6px}
-article{padding-top:6px}
-footer{align-items:flex-start;gap:4px;flex-direction:column}
-.search input{font-size:16px}
-.person{padding:11px 9px}
-.card{min-height:190px;padding:22px;gap:25px}
-.card h2{font-size:31px}
-.card p{font-size:14px}
-.card .art{right:-13%}
-.actions .primary{flex-basis:100%}
-.actions button:not(.primary){flex:1}
-dialog{padding:17px}
+@media(max-width:510px){
+.wrap{padding-block:12px;gap:6px}.word{font-size:18px;gap:8px}.word svg{width:32px;height:32px}
+#scan{font-size:15px;padding-inline:11px}
+main{margin-top:14px}
+.book,.sheet,dialog{padding:16px}
+#sort{padding-inline:9px;font-size:15px}
+.person{gap:11px;font-size:17px}
+.person .job,.quick span{display:none}
+.quick svg{width:20px}
+.initials{height:42px;width:42px;font-size:15px}
+.stationery .pattern{width:132px;right:-42px}
+.choice small{display:block;width:auto}
+.action .primary{flex-basis:100%}
+.action button:not(.primary){flex:1}
+.paper em{display:block;margin:5px 0 0}
 }
-@media(max-width:480px){.choices{grid-template-columns:1fr}.choice{gap:13px}.title{align-items:flex-start}.title small{max-width:215px}.wrap{flex-wrap:wrap;padding-block:12px}.paper em{display:block;margin:3px 0 0}.title button{font-size:13px;white-space:nowrap}}
+@media(max-width:380px){
+.wrap{flex-wrap:wrap}.word{font-size:16px}.word svg{width:26px}
+#scan svg,#sort svg{display:none}
+#scan{font-size:14px}
+#sort{padding:8px}
+#all{padding-inline:4px}
+.bar{gap:6px}
+.stationery .pattern{width:110px;right:-40px}
+}
 </style>
 </head>
 <body>
 <header>
-<div class="wrap">
-<div class="brand">
-<svg aria-hidden="true" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="3.5"><rect x="4" y="11" width="32" height="18" rx="9" transform="rotate(45 20 20)"/><rect x="4" y="11" width="32" height="18" rx="9" transform="rotate(-45 20 20)"/></svg>
-KnotMemo <span class="tag">Fictional demo</span>
-</div>
-<button class="primary" id="scan" disabled><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 8V4h5m8 0h5v4M3 16v4h5m8 0h5v-4M3 12h18"/></svg>Scan sample</button>
-</div>
+  <div class="wrap">
+    <div class="word">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="9" fill="var(--rule)"/><g transform="rotate(-40 32 32)" stroke="var(--on-rule)" stroke-width="5" fill="none"><rect x="7" y="21" width="32" height="22" rx="11"/><rect x="25" y="21" width="32" height="22" rx="11"/></g></svg>
+      Contact book
+    </div>
+    <button id="scan" class="primary" disabled>
+      <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"><path d="M3 8V4h5m8 0h5v4M3 16v4h5m8 0h5v-4M3 12h18"/></svg>
+      <span id="scanLabel">Scan sample</span>
+    </button>
+  </div>
 </header>
 <main>
-<aside>
-<div class="bar"><h1>Contacts <span id="count" class="tag"></span></h1><button id="sort" class="plain" aria-label="Sort descending">A to Z</button></div>
-<label class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/></svg><input id="query" type="search" aria-label="Search fictional contacts" placeholder="Search people or studios" autocomplete="off" spellcheck="false"></label>
-<div id="list"><p role="status">Loading fictional cards…</p></div>
-<noscript>Enable JavaScript and WebAssembly to use this offline demo.</noscript>
-</aside>
-<article>
-<button class="plain" id="back">‹ All contacts</button>
-<div id="profile"></div>
-</article>
+  <section class="book" id="book" aria-labelledby="contacts">
+    <p class="eyebrow">Fictional demo</p>
+    <h1 id="contacts">Contacts <span id="count" aria-live="polite"></span></h1>
+    <div class="tools">
+      <label class="search">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/></svg>
+        <input id="query" type="search" aria-label="Search by name, studio, role, email or phone" placeholder="Search contacts" autocomplete="off" spellcheck="false">
+      </label>
+      <button id="sort" aria-label="Sort contacts in reverse order" aria-pressed="false">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" stroke="currentColor" stroke-linecap="round" stroke-width="2"><path d="M3 5h11M3 11h8M3 17h5M18 4v16m-4-4 4 4 4-4"/></svg>
+        <span id="order">A to Z</span>
+      </button>
+    </div>
+    <div id="list"><p role="status">Loading fictional contacts…</p></div>
+    <noscript>This demo requires JavaScript and WebAssembly.</noscript>
+  </section>
+  <article class="sheet" id="sheet" aria-label="Contact details" hidden>
+    <button id="back" class="plain"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true" stroke="currentColor" stroke-width="2"><path d="M20 12H4m7-7-7 7 7 7"/></svg>All contacts</button>
+    <div id="profile"></div>
+  </article>
 </main>
-<footer><span>Fictional cards only. Everything runs offline.</span><span>Reload to reset your contact book.</span></footer>
+<footer><span>Fictional cards only. Works offline.</span><span>Reload to reset.</span></footer>
 <dialog id="modal" aria-labelledby="heading">
-<div class="bar"><h2 id="heading"></h2><button class="plain" id="close" aria-label="Close dialog">Close</button></div>
-<div id="content"></div>
+  <div class="bar"><h2 id="heading"></h2><button class="plain" id="close">Close</button></div>
+  <div id="content"></div>
 </dialog>
 <div id="toast" role="status"></div>
 <script>
@@ -150,68 +167,73 @@ async function start(){
   const bytes=Uint8Array.from(atob('__WASM_BASE64__'),c=>c.charCodeAt(0));
   const {instance}=await WebAssembly.instantiate(bytes,{});
   const core=instance.exports, decoder=new TextDecoder();
-  let state=core.initial(), current=0, direction=1, timer;
-  const ids=Array.from({length:core.count()},(_,i)=>i);
-  const mobile=()=>matchMedia('(max-width:725px)').matches;
-  const text=(id,key,view=0,mask=0)=>{
+  const ids=Array.from({length:core.count()},(_,id)=>id);
+  const labels=['Name','Role','Studio','Email','Phone'];
+  let state=core.initial(), current=0, reverse=false, timer, origin='';
+  function text(id,key,view=0,mask=0){
     const args=[state,id,view,key,mask];
     return decoder.decode(new Uint8Array(core.memory.buffer,core.pointer(...args),core.length(...args)));
-  };
-  const notice=message=>{
+  }
+  function notice(message){
     $('toast').textContent=message;
     clearTimeout(timer);
-    timer=setTimeout(()=>$('toast').textContent='',3000);
-  };
-  const show=(title,html)=>{
+    timer=setTimeout(()=>$('toast').textContent='',2900);
+  }
+  function dialog(title,content){
     $('heading').textContent=title;
-    $('content').innerHTML=html;
+    $('content').innerHTML=content;
     $('modal').showModal();
-  };
+  }
   $('close').onclick=()=>$('modal').close();
-  $('modal').onclose=()=>$('content').replaceChildren();
-  // Every interpolated string comes from a built-in fixture or a fixed UI label.
-  // Search input is only a local filter. Never copy its contents into markup.
-  const labels=['Name','Role','Studio','Email','Phone'];
-  const arrow='<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 5l7 7-7 7"/></svg>';
-  const rosette='<svg class="art" aria-hidden="true" viewBox="0 0 320 320" fill="none" stroke="currentColor" stroke-width="1.05">'+Array.from({length:43},(_,i)=>'<ellipse cx="160" cy="160" rx="146" ry="67" transform="rotate('+(180*i/43)+' 160 160)"/>').join('')+'</svg>';
+  $('modal').onclose=()=>{if(!$('modal').open)$('content').replaceChildren()};
+  const share='<svg aria-hidden="true" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M12 15V3m-5 5 5-5 5 5M6 11H4v10h16V11h-2"/></svg>';
+  const pattern='<svg class="pattern" aria-hidden="true" viewBox="0 0 320 320" fill="none" stroke="currentColor" stroke-width="1.2">'+Array.from({length:32},(_,i)=>'<ellipse cx="160" cy="160" rx="148" ry="65" transform="rotate('+(180*i/32)+' 160 160)"/>').join('')+'</svg>';
+  // Only fixed Rust fixtures and UI labels enter markup. Search stays local.
   function renderList(){
     const q=$('query').value.trim().toLowerCase();
     const found=ids.filter(id=>core.visible(state,id)&&labels.some((_,i)=>text(id,i).toLowerCase().includes(q)));
-    if(direction<0)found.reverse();
+    if(reverse)found.reverse();
     $('count').textContent=found.length;
     $('list').innerHTML=found.map(id=>{
-      const name=text(id,0);
-      const initials=name.split(' ').map(s=>s[0]).join('');
-      return '<button class="person" id="person'+id+'" aria-pressed="'+(id===current)+'"><span class="avatar c'+(id%6)+'" aria-hidden="true">'+initials+'</span><span>'+name+'<small>'+text(id,2)+'</small></span>'+(id===current?arrow:'')+'</button>';
-    }).join('')||'<p class="empty">'+(q?'No matches. Try another studio or name.':'Scan a sample to add a contact.')+'</p>';
-    found.forEach(id=>$('person'+id).onclick=()=>choose(id));
+      const name=text(id,0), initials=name.split(' ').map(s=>s[0]).join('');
+      return '<div class="entry"><button class="person" id="person'+id+'">'+
+        '<span class="initials" aria-hidden="true">'+initials+'</span><span><b>'+name+'</b>'+
+        '<small>'+text(id,2)+'<span class="job"> · '+text(id,1)+'</span></small></span></button>'+
+        '<button class="quick plain" id="share'+id+'" aria-label="Choose fields to share for '+name+'">'+share+'<span>Share</span></button></div>';
+    }).join('')||'<p class="empty">'+(q?'No matches. Try another name or studio.':'Scan a sample to start your contact book.')+'</p>';
+    found.forEach(id=>{
+      $('person'+id).onclick=()=>choose(id,false);
+      $('share'+id).onclick=()=>choose(id,true);
+    });
     $('scan').disabled=false;
-    $('scan').lastChild.textContent=core.next_sample(state)===ids.length?'Review sample':'Scan sample';
+    $('scanLabel').textContent=core.next_sample(state)===ids.length?'Review sample':'Scan sample';
   }
-  function choose(id){
-    current=id;
-    $('query').value='';
-    document.body.classList.add('detail');
-    render();
-    if(mobile()){window.scrollTo(0,0);$('back').focus()}
-    else $('person'+id).focus({preventScroll:true});
-  }
-  function render(){
+  function back(){
+    $('sheet').hidden=true;
+    $('book').hidden=false;
     renderList();
-    if(current===undefined){
-      $('profile').innerHTML='<div class="empty">Scan a sample to start your contact book.</div>';
-      document.body.classList.remove('detail');
-      return;
-    }
-    const id=current, read=i=>text(id,i);
-    const choices=labels.map((label,key)=>!key||!read(key)?'':'<label class="choice"><input type="checkbox" data-key="'+key+'"><span><small>'+label+'</small>'+read(key)+'</span></label>').join('');
+    ($(origin)||$('query')).focus();
+  }
+  function choose(id,quick){
+    current=id;
+    origin=(quick?'share':'person')+id;
+    $('book').hidden=true;
+    $('sheet').hidden=false;
+    const read=key=>text(id,key);
+    const fields=labels.map((label,key)=>!key||!read(key)?'':
+      '<label class="choice"><input type="checkbox" data-key="'+key+'">'+
+      '<span><small>'+label+'</small> '+read(key)+'</span></label>').join('');
     $('profile').innerHTML=
-      '<section class="card">'+rosette+'<span class="eyebrow">Contact card / 0'+(id+1)+'</span><div><h2>'+read(0)+'</h2><p>'+read(1)+'<strong>'+read(2)+'</strong></p></div></section>'+
-      '<div class="title"><div><h3>Choose export fields</h3><small>Name always included. Select any extras.</small></div><button class="plain" id="all">Select all</button></div>'+
-      '<div class="choices">'+choices+'</div>'+
-      '<div class="actions"><button class="primary" id="download"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12l-5-5m5 5 5-5M4 16v5h16v-5"/></svg>Download VCF</button><button id="edit">Review card</button><button class="plain" id="remove">Remove</button></div>'+
-      '<div class="memo"><b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 10h14v11H5zM8 10V7a4 4 0 1 1 8 0v3M12 14v3"/></svg>Sample note · Never exported</b>'+read(5)+'</div>';
-    const boxes=Array.from(document.querySelectorAll('.choice input'));
+      '<div class="stationery">'+pattern+'<p class="eyebrow">Fictional card</p>'+
+      '<h2 id="name" tabindex="-1">'+read(0)+'</h2><p>'+read(1)+'</p><p><b>'+read(2)+'</b></p></div>'+
+      '<section id="fields"><div class="bar"><h3>Share contact</h3><button id="all" class="plain">Select all</button></div>'+
+      '<p class="caption">Name always included. Choose extra fields below.</p>'+
+      '<fieldset aria-label="Optional fields">'+fields+'</fieldset>'+
+      '<div class="action"><button id="download" class="primary">'+share+'Download VCF</button>'+
+      '<button id="edit">Review card</button><button id="remove" class="plain">Remove</button></div></section>'+
+      '<div class="line"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 10h14v11H5zM8 10V7a4 4 0 1 1 8 0v3M12 14v3"/></svg>'+
+      '<p><strong>Sample note · Never exported</strong>'+read(5)+'</p></div>';
+    const boxes=Array.from($('profile').querySelectorAll('input[type=checkbox]'));
     const refresh=()=>$('all').textContent=boxes.every(b=>b.checked)?'Clear extras':'Select all';
     boxes.forEach(b=>b.onchange=refresh);
     $('all').onclick=()=>{
@@ -226,36 +248,38 @@ async function start(){
       a.download='KnotMemo-sample-'+(id+1)+'.vcf';
       document.body.appendChild(a);a.click();a.remove();
       setTimeout(()=>URL.revokeObjectURL(a.href),15000);
-      notice('VCF prepared with '+(boxes.filter(b=>b.checked).length+1)+' selected field(s).');
+      notice(mask?'VCF prepared with selected details.':'Name-only VCF prepared.');
     };
     $('edit').onclick=()=>review(id);
     $('remove').onclick=()=>{
-      show('Remove '+read(0)+'?','<p class="muted">This removes the fictional card for this session. Reload to restore the initial set.</p><button id="confirm" class="primary">Remove contact</button>');
+      dialog('Remove '+read(0)+'?','<p class="caption">Remove this sample for this session? Reload to restore the initial set.</p><button id="confirm" class="primary">Remove contact</button>');
       $('confirm').onclick=()=>{
         state=core.apply(state,id,0);
         $('modal').close();
         current=ids.find(i=>core.visible(state,i));
-        document.body.classList.remove('detail');
-        $('query').value='';render();$('query').focus();notice('Sample removed.');
+        origin='query';$('query').value='';back();notice('Sample removed.');
       };
     };
+    window.scrollTo(0,0);
+    if(quick)$('all').focus();
+    else $('name').focus({preventScroll:true});
   }
   function review(id){
     const read=i=>text(id,i,1);
-    show('Review sample scan',
-      '<p class="muted">Simulated scan. Compare the handwritten correction with the crossed-out number.</p>'+
+    dialog('Review sample scan',
+      '<p class="caption">Simulated scan. Check the handwritten correction before saving.</p>'+
       '<div class="paper"><strong>'+read(0)+'</strong><p>'+read(1)+' · '+read(2)+'</p><p>'+read(3)+'</p><del>'+read(6)+'</del><em>'+read(4)+'</em></div>'+
       '<fieldset><legend>Which phone should this card keep?</legend>'+
       '<label class="choice"><input type="radio" name="decision" value="2"><span><small>Handwritten correction</small>'+read(4)+'</span></label>'+
       '<label class="choice"><input type="radio" name="decision" value="1">Leave phone out</label></fieldset>'+
       '<button class="primary" disabled id="save">Save contact</button>');
-    const decisions=document.querySelectorAll('input[name=decision]');
-    decisions.forEach(el=>el.onchange=()=>$('save').disabled=false);
+    document.querySelectorAll('input[name=decision]').forEach(el=>el.onchange=()=>$('save').disabled=false);
     $('save').onclick=()=>{
       const choice=document.querySelector('input[name=decision]:checked');
       if(!choice)return;
       state=core.apply(state,id,Number(choice.value));
-      $('modal').close();choose(id);notice('Saved for this session.');
+      $('modal').close();$('query').value='';renderList();choose(id,false);
+      notice('Saved for this session.');
     };
   }
   $('scan').onclick=()=>{
@@ -264,19 +288,24 @@ async function start(){
   };
   $('query').oninput=renderList;
   $('sort').onclick=()=>{
-    direction*=-1;
-    $('sort').textContent=direction>0?'A to Z':'Z to A';
-    $('sort').setAttribute('aria-label',direction>0?'Sort descending':'Sort ascending');
-    renderList();
+    reverse=!reverse;
+    $('order').textContent=reverse?'Z to A':'A to Z';
+    $('sort').setAttribute('aria-pressed',String(reverse));renderList();
   };
-  $('back').onclick=()=>{
-    document.body.classList.remove('detail');
-    $('person'+current).focus();
-  };
-  render();
+  $('back').onclick=back;
+  document.addEventListener('keydown',event=>{
+    if($('modal').open||event.altKey||event.ctrlKey||event.metaKey)return;
+    if(event.key==='Escape'&&!$('sheet').hidden)back();
+    if(event.key==='/'&&event.target!==$('query')){
+      event.preventDefault();
+      if($('book').hidden)back();
+      $('query').focus();
+    }
+  });
+  renderList();
 }
 start().catch(()=>{
-  $('list').innerHTML='<p class="empty">Open the downloaded index.html in a browser with JavaScript and WebAssembly enabled.</p>';
+  $('list').innerHTML='<p class="empty">Open the downloaded index.html with JavaScript and WebAssembly enabled.</p>';
 });
 </script>
 </body>

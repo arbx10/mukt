@@ -3,93 +3,119 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' 'wasm-unsafe-eval'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'; connect-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' 'wasm-unsafe-eval'; style-src 'unsafe-inline'; font-src data:; base-uri 'none'; form-action 'none'; connect-src 'none'">
 <title>Founder Atlas | Offline research</title>
-<style>
+<style>/*FOREVER*/
 *{box-sizing:border-box}
-:root{--ink:#1f3b32;--green:#346244;--muted:#566b60;--line:#d7e0d2;--leaf:#e4eddc;--paper:#f8f9f4}
-body{margin:0;color:var(--ink);background:var(--paper);font:15px/1.5 system-ui,sans-serif}
-h1,h2,h3,p{margin:0;overflow-wrap:anywhere}
-h1,h2,h3{font-family:Georgia,serif;font-weight:400;line-height:1.08}
-h1{font-size:clamp(38px,5.3vw,70px);letter-spacing:-.04em;margin:12px 0 16px}
-h2{font-size:30px;margin:30px 0 16px}
-h3,.title{font:24px/1.2 Georgia,serif;display:block}
-em{color:#507347}
-p{color:var(--muted);margin:8px 0 14px;white-space:pre-wrap}
-small,summary{color:var(--muted)}
-summary{cursor:pointer}
-button,input,select,textarea{font:inherit;color:inherit;max-width:100%;min-width:0;border:1px solid var(--line);background:white;border-radius:8px;padding:10px 13px}
-button{cursor:pointer;font-size:14px;font-weight:550;overflow-wrap:anywhere;min-height:42px}
-button:hover{background:var(--leaf);border-color:#90ab84}
-button.active,.primary,.primary:hover{background:var(--green);border-color:var(--green);color:white}
-.primary:hover{background:#254a32}
-:focus-visible{outline:3px solid #a66a21;outline-offset:3px}
-.row,header,nav{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
-header{padding:20px 4vw;gap:16px;border-bottom:1px solid var(--line);background:white}
-.brand{font:26px Georgia,serif;padding:0;border:0;margin-right:auto}
-.brand b{font-weight:700}
-.brand i{display:inline-block;background:var(--ink);height:25px;width:9px;box-shadow:10px -5px #86a570;transform:skewY(-17deg);margin:0 18px -3px 4px}
-#find{width:clamp(210px,30vw,420px)}
-nav{padding:10px 4vw;gap:3px;border-bottom:1px solid var(--line);background:#eef2e9}
-nav button{border:none;background:none;min-height:38px}
-main,footer{width:92%;max-width:1150px;margin:auto;padding:34px 0}
-footer{margin-top:18px;border-top:1px solid var(--line);color:var(--muted);font-size:13px}
-.hero{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(200px,1fr);gap:30px;align-items:center}
-.hero svg{width:100%;max-height:265px}
-.label{font-size:11px;text-transform:uppercase;letter-spacing:.14em;font-weight:700;color:#526849;overflow-wrap:anywhere}
-.stats{display:grid;grid-template-columns:repeat(4,1fr);margin:28px 0;border-block:1px solid var(--line);padding:18px 0}
-.stats button{border:0;border-radius:0;border-left:1px solid var(--line);background:transparent;text-align:left;padding:4px 8%}
-.stats button:hover{background:var(--leaf)}
-.stats button:first-child{border-left:none}
-.stats strong{font:32px Georgia,serif;display:block}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(270px,100%),1fr));gap:14px}
-.card,article{display:block;border:1px solid var(--line);background:#fff;border-radius:12px;padding:20px;text-align:left;font-weight:400;overflow-wrap:anywhere}
-.card{display:flex;flex-direction:column;align-items:flex-start;gap:12px}
-.card small{margin-top:auto}
-article{margin:10px 0}
-.pill{display:inline-block;padding:4px 8px;font-size:12px;font-weight:600;color:#365b32;background:var(--leaf);border-radius:5px}
-.warn{background:#faecd4;color:#87501f}
-.notice{font-size:13px;color:#445d4c;margin:16px 4vw 0}
-#notice:empty{display:none}
-#notice{color:#7c421d}
-dialog{color:inherit;border:1px solid var(--line);max-width:min(510px,94vw);width:100%;max-height:90dvh;border-radius:15px;padding:24px;background:var(--paper)}
-dialog::backdrop{background:#1c362faa}
+body{margin:0;background:var(--page-bg);color:var(--ink);font:400 18px/1.55 var(--sans);overflow-wrap:anywhere}
+.wrap{width:min(var(--web-column),100% - 2 * var(--web-gutter));margin:0 auto}
+header{background:var(--surface);border-bottom:1px solid var(--line)}
+.row,nav,.bar,.tools,.sub{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.bar{padding:12px 0;justify-content:space-between}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(28px,5.5vw,38px);line-height:1.15;color:var(--heading);margin:0 0 16px}
+h2{font-size:1.375rem;line-height:1.3;margin:20px 0 10px}
+h3,.title{font:700 1.25rem/1.3 var(--sans)}
+p{margin:8px 0 12px;white-space:pre-wrap}
+small,footer,.notice,.meta{font:400 15px/1.45 var(--sans)}
+button,input,select,textarea{color:var(--ink);border:1px solid var(--heading);background:var(--surface);font:400 16px/1.35 var(--sans);border-radius:var(--radius-md);padding:9px 12px;max-width:100%;min-height:44px;min-width:0}
+button{font-family:var(--system);background:linear-gradient(var(--button-top),var(--button-bottom));border:1px solid var(--border-soft);border-bottom-color:rgba(0,0,0,.25);color:var(--button-text);cursor:pointer;overflow-wrap:anywhere}
+button:hover{border-color:var(--rule);color:var(--ink)}
+button.primary{color:var(--on-rule);background:var(--rule);font-weight:700}
+button.primary:hover{background:var(--deep)}
+.brand{font:700 24px/1.2 var(--sans);border:0;padding:0;background:none;color:var(--ink)}
+.brand:hover,.title,summary{color:var(--rule)}
+nav{gap:0;justify-content:space-between}
+nav button{background:none;border:none;border-radius:0;border-bottom:4px solid transparent;padding:8px;color:var(--ink)}
+nav button.active,nav button:hover{border-bottom-color:var(--rule);color:var(--rule)}
+nav button.active{font-weight:700}
+.tools{padding-top:16px}
+.tools input{flex:1 1 180px}
+:focus-visible{outline:3px solid var(--rule);outline-offset:3px}
+main{padding-top:18px;outline:none}
+main:focus{outline:none}
+.notice{margin:10px 0 0}
+#notice:empty,#error:empty{display:none}
+#notice{background:var(--surface);padding:8px 12px;border-radius:var(--radius-sm)}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin:0 0 18px}
+.stats button{padding:12px 0 0;border:none;border-top:4px solid var(--rule);background:none;text-align:left;font:400 18px/1.55 var(--sans);color:var(--ink);border-radius:0}
+.stats button:first-child{border-color:var(--accent)}
+.stats button:hover{text-decoration:underline}
+.stats strong{display:block;font-size:2.5rem;line-height:1;font-weight:700;font-variant-numeric:tabular-nums}
+.list,article,.paper{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-web)}
+.list{margin:12px 0}
+.entry{border:none;border-radius:0;background:none;padding:15px 18px;text-align:left;color:var(--ink);width:100%;font:inherit;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:baseline;gap:4px 12px}
+.entry:first-child{border-radius:var(--radius-web) var(--radius-web) 0 0}
+.entry:last-child{border-radius:0 0 var(--radius-web) var(--radius-web)}
+.entry+.entry{border-top:1px solid var(--line)}
+.entry:hover .title,.entry:focus-visible .title{text-decoration:underline}
+.entry .meta{grid-column:1/-1;color:var(--heading)}
+.entry small{color:var(--ink)}
+.entry .snippet{grid-column:1/-1;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.sub{justify-content:space-between;gap:6px 14px;margin:12px 0}
+.sub h1,.sub h2{margin:0}
+.sub select{flex:1 1 auto}
+article,.paper{margin:12px 0;padding:1.1rem 1.2rem}
+article:last-child p:last-child,.paper p:last-child{margin-bottom:0}
+article small{color:var(--heading)}
+article>h3{margin-top:6px}
+article details article{padding:12px 0 0;border:0;border-top:1px solid var(--line);border-radius:0}
+.label{display:block;text-transform:uppercase;letter-spacing:.14em;font:bold 14px/1.3 var(--sans);color:var(--rule);margin-bottom:6px}
+.pill{display:inline-block;font:bold .875rem/1.3 var(--sans);background:var(--rule);color:var(--on-rule);padding:.2rem .75rem;border-radius:var(--radius-pill)}
+.warn{background:var(--band);color:var(--surface)}
+summary{cursor:pointer;padding:10px 0;text-decoration:underline}
+footer{margin:24px 0 20px;padding-top:16px;border-top:1px solid var(--line)}
+dialog{color:var(--ink);border:1px solid var(--line);max-width:min(510px,100% - 32px);width:100%;max-height:90dvh;border-radius:var(--radius-web);padding:20px;background:var(--surface)}
+dialog::backdrop{background:rgba(11,31,58,.6)}
 dialog h2{margin:0}
-label{display:block;margin:16px 0 8px;font-weight:600;font-size:14px}
-label input,label select,label textarea{display:block;width:100%;margin-top:6px;font-weight:400;font-size:16px}
-label input[type=checkbox]{width:auto;display:inline}
-fieldset{max-height:170px;overflow:auto;border:1px solid var(--line);margin:12px 0;min-width:0}
-fieldset label{margin:4px 0;overflow-wrap:anywhere}
-#error{color:#8a341f}
-@media(max-width:720px){
-header{gap:9px;padding:13px 4vw}.brand{font-size:23px}#find{order:5;width:100%}
-nav{overflow:auto;flex-wrap:nowrap}nav button{flex:none}
-main{padding:22px 0}.hero{display:block}.hero svg{display:none}
-.stats{grid-template-columns:1fr 1fr;row-gap:18px}.stats button:nth-child(3){border:none}
+label{display:block;margin:16px 0 8px;font-size:1rem;font-weight:700}
+label input,label select,label textarea{display:block;width:100%;margin-top:6px}
+label input[type=checkbox]{width:20px;height:20px;min-height:auto;vertical-align:middle;display:inline;margin:0 6px 0 0;accent-color:var(--rule)}
+fieldset{max-height:188px;overflow:auto;border:1px solid var(--line);margin:10px 0;min-width:0}
+fieldset label{margin:0;font-weight:400;padding:10px 0}
+#error{color:#93251c}
+@media(max-width:495px){
+ .stats{gap:12px;grid-template-columns:1fr 1fr}
+ .stats button{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px;padding-top:8px;font-size:16px}
+ .stats strong{font-size:2rem}
+ #list h1{flex:0 0 100%}
+ #list select{flex:1 1 132px;min-width:0;padding-inline:7px}
+ nav button{padding-inline:4px;font-size:15px}
+ .entry{padding:12px 14px}
+}
+@media(max-width:360px){
+ nav button{width:50%}
+ .tools input{flex-basis:100%}
+ .entry{display:flex;flex-direction:column}
 }
 </style>
 </head>
 <body>
 <header>
-<button class="brand" data-do="home"><i></i><b>Founder</b> Atlas</button>
-<input id="find" type="search" aria-label="Search profiles, claims and sources" placeholder="Search profiles, claims and sources">
-<button class="primary" data-do="profile">+ Profile</button>
-<button data-do="export">Export JSON</button>
+<div class="wrap">
+<div class="bar"><button class="brand" data-do="home">Founder Atlas</button><button data-do="export">Export JSON</button></div>
+<nav id="tabs" aria-label="Notebook sections"></nav>
+</div>
 </header>
-<nav id="tabs" aria-label="Views"></nav>
+<div class="wrap">
+<div class="tools">
+<input id="find" type="search" aria-label="Search profiles, claims and sources" placeholder="Search notebook">
+<button class="primary" data-do="profile">New profile</button>
+</div>
 <div class="notice" id="mode"></div>
 <div class="notice" id="notice" role="status"></div>
-<main id="main" tabindex="-1">Opening research notebook. Enable JavaScript and WebAssembly to continue.</main>
+<main id="main" tabindex="-1">Open this notebook with JavaScript and WebAssembly enabled.</main>
 <footer>
 <div class="row">
 <button data-do="import">Open JSON</button>
 <button data-do="blank">New notebook</button>
 <button data-do="sample">Load example</button>
 </div>
-<p>Session only. Export before closing. Files contain plain text and claim and review history.</p>
+<p>Exports include claim and review history in plain text.</p>
 <input hidden type="file" accept=".json,application/json" id="file">
 </footer>
-<dialog id="dialog"><form id="form" autocomplete="off" spellcheck="false">
+</div>
+<dialog id="dialog" aria-labelledby="heading"><form id="form" autocomplete="off" spellcheck="false">
 <h2 id="heading"></h2><div id="fields"></div><p id="error" role="alert"></p>
 <div class="row"><button class="primary" id="submit">Save</button><button type="button" data-do="cancel">Cancel</button></div>
 </form></dialog>
@@ -98,18 +124,18 @@ main{padding:22px 0}.hero{display:block}.hero svg{display:none}
 const el=id=>document.getElementById(id);
 const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'","&#39;");
 const today=()=>Math.floor(Date.now()/86400000);
-const date=d=>d?new Date(d*86400000).toISOString().slice(0,10):'No review';
+const date=d=>new Intl.DateTimeFormat('en-GB',{day:'2-digit',month:'short',year:'numeric',timeZone:'UTC'}).format(new Date(d*86400000));
 const kinds=['Person','Startup','Investor firm','Fund'], statusNames=['Documented','Attributed','Inferred','Disputed','Unknown'];
-const views=['Overview','People','Startups','Investors & funds','Sources','Review queue','Method'];
-const tags=['All','Watching','Due'];
+const views=['Profiles','People','Startups','Investors and funds','Sources','Review queue','Method'];
+const tags=['All statuses','Watching','Due'];
 const check=(ok,message='Invalid notebook structure.')=>{if(!ok)throw Error(message)};
 const empty=()=>({version:1,example:false,profiles:[],sources:[],claims:[],reviews:[]});
 function sample(){
  const d=empty(); d.example=true;
  d.profiles=[
- {kind:1,name:'Pinefold Demo',notes:'A fictional startup making repairable greenhouse sensors.',watch:true,interval:30},
- {kind:0,name:'Rin Example',notes:'Fictional founder and industrial designer.',watch:true,interval:60},
- {kind:3,name:'Finch Demo Fund',notes:'Illustrative fund for early manufacturing trials.',watch:false,interval:90}];
+ {kind:1,name:'Pinefold Demo',notes:'Makes repairable greenhouse sensors.',watch:true,interval:30},
+ {kind:0,name:'Rin Example',notes:'Founder and industrial designer.',watch:true,interval:60},
+ {kind:3,name:'Finch Demo Fund',notes:'Backs early manufacturing trials.',watch:false,interval:90}];
  d.sources=[{title:'Launch note',origin:'Pinefold Demo',locator:'Example bulletin 01, paragraph 2'},{title:'Fund letter',origin:'Finch Demo Fund',locator:'Example letter 03, page 1'}];
  d.claims=[
  {from:2,to:1,text:'Founded',status:1,sources:[1],prior:0},
@@ -165,14 +191,14 @@ function index(){
  for(const p of rows){
   p.days=core.review(today(),p.last,p.interval);
   p.rank=core.priority(+p.watch,+!!p.pending,p.days,+p.claims.some(c=>c.status===3),+p.claims.some(c=>c.status===4));
-  p.when=p.days<0?'Unreviewed':p.days===0?'Review due':'Due in '+p.days+' days';
+  p.when=p.days<0?'Unreviewed':p.days===0?'Review due':'Due in '+p.days+(p.days===1?' day':' days');
  }
  return rows;
 }
-const cards=rows=>rows.length?'<div class="grid">'+rows.map(p=>`<button class="card" data-do="open" data-n="${p.id}"><span class="label">${kinds[p.kind]}${p.watch?' / Watching':''}</span><span class="title">${esc(p.name)}</span><span>${esc(p.notes)}</span><small>${p.claims.length} entries · ${p.when}</small></button>`).join('')+'</div>':'<p>No matching profiles.</p>';
+const cards=rows=>rows.length?'<div class="list">'+rows.map(p=>`<button class="entry" data-do="open" data-n="${p.id}"><span class="title">${esc(p.name)}</span><small>${kinds[p.kind]}</small>${p.notes?`<span class="snippet">${esc(p.notes)}</span>`:''}<span class="meta">${p.claims.length} ${p.claims.length===1?'entry':'entries'} · ${p.pending?'Requested':p.when}${p.watch?' · Watching':''}</span></button>`).join('')+'</div>':'<p>No matching profiles.</p>';
 function source(id){
  const s=db.sources[id-1];
- return `<article><span class="label">Source ${id} / ${esc(s.origin)}</span><h3>${esc(s.title)}</h3><p>${esc(s.locator)}</p></article>`;
+ return `<article><small>Source ${id} · ${esc(s.origin)}</small><h3>${esc(s.title)}</h3><p>${esc(s.locator)}</p></article>`;
 }
 function claim(c,id,historical=false){
  return `<article><div class="row"><span class="pill ${c.status>=3?'warn':''}">${statusNames[c.status]}</span><small>#${c.id}${c.prior?' · replaces #'+c.prior:''}</small></div>
@@ -182,12 +208,13 @@ function claim(c,id,historical=false){
  ${c.sources.length?`<details><summary>Citations (${c.sources.length})</summary>${c.sources.map(source).join('')}</details>`:''}</article>`;
 }
 function detail(p){
- return button('tab','Back to '+views[tab],tab)+`<h1>${esc(p.name)}</h1><span class="label">${kinds[p.kind]} / ${p.when}</span>
+ return button('tab','Back to '+views[tab],tab)+`<section class="paper"><span class="label">${kinds[p.kind]}</span><h1>${esc(p.name)}</h1>
  <p>${esc(p.notes)}</p><div class="row">${button('profile','Edit profile',p.id)}${button('watch',p.watch?'Stop watching':'Watch',p.id)}${p.pending?'':button('queue','Queue review',p.id)}${button('review','Record review',p.id)}</div>
- <h2>Claims & connections</h2><div class="row">${button('claim','+ Claim or connection',0,'primary')}${button('source','+ Source')}</div>
- ${p.claims.map(c=>claim(c,p.id)).join('')||'<p>Add a source, then cite it here.</p>'}
- ${p.history.length?`<details><summary>Superseded entries (${p.history.length})</summary>${p.history.map(c=>claim(c,p.id,true)).join('')}</details>`:''}
- <h2>Review log</h2><p>Review interval · ${p.interval} days</p>
+ <p class="meta">${p.when} · Every ${p.interval} ${p.interval===1?'day':'days'}</p></section>
+ <div class="sub"><h2>Evidence</h2><div class="row">${button('claim','Add claim or link',0,'primary')}${button('source','Add source')}</div></div>
+ ${p.claims.map(c=>claim(c,p.id)).join('')||'<p>Add a source or record an open question.</p>'}
+ ${p.history.length?`<details><summary>Earlier versions (${p.history.length})</summary>${p.history.map(c=>claim(c,p.id,true)).join('')}</details>`:''}
+ <h2>Review log</h2>
  ${p.reviews.slice().reverse().map(r=>`<article><small>${r.day?date(r.day):'Request'}</small><p>${esc(r.note)}</p></article>`).join('')||'<p>No reviews recorded.</p>'}`;
 }
 function page(rows,q){
@@ -199,38 +226,34 @@ function page(rows,q){
   return '<h1>Search results</h1>'+cards(results)+(found.length?'<h2>Sources</h2>'+found.map(s=>source(s.id)).join(''):'');
  }
  if(focusId)return detail(rows[focusId-1]);
- const head='<span class="label">Research notebook</span><h1>'+views[tab]+'</h1>';
+ const head='<h1>'+views[tab]+'</h1>';
  const queue=rows.filter(p=>p.rank).sort((a,b)=>b.rank-a.rank);
- if(tab===4)return head+button('source','+ Source',0,'primary')+(sources.map(s=>source(s.id)).join('')||'<p>Add a source before recording findings.</p>');
- if(tab===5)return head+'<p>Manual requests come first, followed by watched profiles needing attention.</p>'+
- (queue.map(p=>`<article><span class="pill">${['','Open question','Review due','Unreviewed','Disputed','Requested'][p.rank]}</span>
- <h3>${esc(p.name)}</h3><p>${esc(p.pending||p.when)}</p><div class="row">${button('open','Open profile',p.id)}${button('review','Record review',p.id)}</div></article>`).join('')||'<p>Watch a profile or queue a request from its page.</p>');
- if(tab===6)return head+`<article><h3>Build a record</h3><p>Start a new notebook to discard the examples. Add a profile and an original source. Note publisher, publication date, and page in the source details.</p>
- <h3>Assess evidence</h3><p>Documented means a source directly establishes a fact. Attributed records someone’s statement. Inferred signals an interpretation. Disputed needs two citations. Check that their origins differ. Keep unanswered questions under Unknown.</p>
- <h3>Follow changes</h3><p>Connect profiles with a directed claim, such as “Founded”. Revise from its originating profile to retain earlier versions. Profile names and notes change in place. Record a review after checking the evidence.</p>
- <h3>Keep control</h3><p>Review dates use UTC. No automatic checks, cloud storage or background work. Save JSON after changes. Open a previous export to resume.</p></article>`;
- if(tab)return head+'<div class="row">'+tags.map((t,i)=>button('filter',t,i,filter===i?'active':'')).join('')+'</div><br>'+
- cards(rows.filter(p=>(tab===3?p.kind>=2:p.kind===tab-1)&&(!filter||(filter===1?p.watch:p.days<=0))));
- return `<section class="hero">
- <div><span class="label">Offline research notebook</span><h1>Who built it?<br><em>Who backed it?</em></h1>
- <p>Connect founders, startups and investors to the evidence behind each claim.</p>
- <div class="row">${button('profile','+ New profile',0,'primary')}${button('tab','Review queue ('+queue.length+')',5)}</div></div>
- <svg aria-hidden="true" viewBox="0 0 350 240" fill="none" stroke="#9aaf88">
- <circle cx="175" cy="120" r="111" stroke-dasharray="2 5"/><circle cx="175" cy="120" r="84"/>
- <path d="M68 52L175 120L281 52M175 120V206"/>
- <g fill="#e3efdc"><circle cx="68" cy="52" r="34"/><circle cx="281" cy="52" r="34"/><circle cx="175" cy="206" r="31"/></g>
- <circle cx="175" cy="120" r="44" fill="#346244"/><g fill="#294938" stroke="none" text-anchor="middle" font-family="Georgia" font-size="14">
- <text x="68" y="57">People</text><text x="281" y="57">Capital</text><text x="175" y="211">Firms</text><text x="175" y="125" fill="white" font-size="16">Evidence</text></g></svg>
- </section>
- <section class="stats">${[[rows.length,'Profiles',0],[db.sources.length,'Sources',4],[rows.filter(p=>p.watch).length,'Watching',7],[queue.length,'In queue',5]].map(([n,text,t])=>`<button data-do="stat" data-n="${t}"><strong>${n}</strong>${text}</button>`).join('')}</section>
- <div id="list" class="row"><h2>${filter?'Watching':'All profiles'}</h2>${filter?button('filter','Show all'):''}</div>
- ${cards(rows.filter(p=>!filter||p.watch))}`;
+ if(tab===4)return '<div class="sub">'+head+button('source','Add source',0,'primary')+'</div>'+(sources.map(s=>source(s.id)).join('')||'<p>Add a source before recording findings.</p>');
+ if(tab===5)return head+
+ (queue.map(p=>`<article><div class="row"><span class="pill">${['','Open question','Review due','Unreviewed','Disputed','Requested'][p.rank]}</span><small>${kinds[p.kind]}</small></div>
+ <h3>${esc(p.name)}</h3><p>${esc(p.pending||p.claims.find(c=>c.status===3)?.text||p.claims.find(c=>c.status===4)?.text||p.when)}</p><div class="row">${button('open','Open profile',p.id)}${button('review','Record review',p.id)}</div></article>`).join('')||'<p>Watch a profile or queue a request from its page.</p>');
+ if(tab===6)return head+`<article><h3>Start a notebook</h3><p>Choose New notebook to remove fictional examples. Add a profile and source. Include publisher, date and page.</p>
+ <h3>Classify claims</h3><p>Documented means a source establishes the fact. Attributed records a statement. Inferred marks an interpretation. Disputed needs two citations. Check their independence. Mark unanswered questions Unknown.</p>
+ <h3>Connect profiles</h3><p>Choose Add claim or link. Enter a relationship such as “Founded”. Select the second profile. Revise from the first profile to retain earlier versions.</p>
+ <h3>Review evidence</h3><p>Requests appear first in the queue. Record a review after checking evidence. Review dates use UTC. Editing profile details replaces them in place.</p>
+ <h3>Keep changes</h3><p>Export JSON before closing. Reopen saved files with Open JSON. No automatic checks or cloud storage.</p></article>`;
+ const matches=rows.filter(p=>(!tab||(tab===3?p.kind>=2:p.kind===tab-1))&&(!filter||(filter===1?p.watch:p.days<=0)));
+ return `<section class="stats" aria-label="Notebook totals">${[[rows.length,'Profiles',0],[db.sources.length,'Sources',4],[rows.filter(p=>p.watch).length,'Watching',7],[queue.length,'In queue',5]].map(([n,text,t])=>`<button data-do="stat" data-n="${t}"><strong>${n}</strong>${text}</button>`).join('')}</section>
+ <div id="list" class="sub">${head}<select id="kind" aria-label="Profile type">${options(['All types',...views.slice(1,4)],tab)}</select><select id="filter" aria-label="Review status">${options(tags,filter)}</select></div>
+ ${!rows.length?'<p>Create your first profile or open a saved notebook.</p>':cards(matches)}`;
 }
 function draw(){
  const q=el('find').value.trim().toLowerCase();
- el('mode').textContent=(db.example?'Fictional examples included. ':'')+(dirty?'Session changed. Keep a current JSON export.':'Session only. Export JSON to keep changes.');
- el('tabs').innerHTML=views.map((v,i)=>button('tab',v,i,tab===i&&!q?'active':'')).join('');
+ el('mode').textContent=(db.example?'Fictional examples. ':'')+(dirty?'Export JSON to keep edits.':'Offline. Export before closing.');
+ el('tabs').innerHTML=[0,5,4,6].map(i=>{
+  const active=(tab<4?0:tab)===i&&!q;
+  return `<button data-do="tab" data-n="${i}" ${active?'aria-current="page" class="active"':''}>${['Profiles','','','','Sources','Queue','Method'][i]}</button>`;
+ }).join('');
  el('main').innerHTML=page(index(),q);
+ for(const id of ['kind','filter']){
+  const field=el(id);
+  if(field)field.onchange=()=>{if(id==='kind')tab=+field.value;else filter=+field.value;draw();el(id).focus()};
+ }
 }
 function navigate(t=0,id=0,f=0){
  tab=t;focusId=id;filter=f;el('find').value='';draw();el('main').focus({preventScroll:true});window.scrollTo(0,0);
@@ -263,13 +286,13 @@ function action(a,n){
  if(a==='home')return navigate();
  if(a==='tab')return navigate(n);
  if(a==='open')return navigate(tab,n);
- if(a==='filter')return navigate(tab,0,n);
+ 
  if(a==='stat'){navigate(n===7?0:n,0,+(n===7));el('list')?.scrollIntoView();return}
- if(a==='watch'){commit(d=>d.profiles[n-1].watch=!profile(n).watch);draw();return}
+ if(a==='watch'){commit(d=>d.profiles[n-1].watch=!profile(n).watch);draw();document.querySelector('[data-do=watch]')?.focus();return}
  if(a==='blank'||a==='sample')return replace(a==='blank'?empty():sample());
  if(a==='import')return el('file').click();
  if(a==='export'){
-  const link=document.createElement('a');link.download='founder-atlas-'+date(today())+'.json';
+  const link=document.createElement('a');link.download='founder-atlas-'+new Date().toISOString().slice(0,10)+'.json';
   link.href=URL.createObjectURL(new Blob([JSON.stringify(db)],{type:'application/json'}));link.click();
   setTimeout(()=>URL.revokeObjectURL(link.href),2000);el('notice').textContent='Download requested. Confirm file was saved before closing.';return;
  }

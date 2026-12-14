@@ -2,3 +2,5 @@ interface:
   display_name: "Live Flight Hunter"
   short_description: "Recheck live fares and define expiring alerts"
   default_prompt: "Use $live-flight-hunter to check a fare and explain price alert options."
+  icon_small: "./assets/icon.svg"
+  icon_large: "./assets/icon.svg"
