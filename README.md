@@ -1,6 +1,6 @@
 # Open skills and offline apps
 
-[Download the catalogue](https://github.com/arbx10/openai/raw/refs/heads/main/design/catalogue.html) · [Offline apps](apps/) · [Favstar Forever design files](design/)
+[Try all five apps](https://open-builds.arbx.chatgpt.site) · [Download the catalogue](https://github.com/arbx10/openai/raw/refs/heads/main/design/catalogue.html) · [Offline apps](apps/) · [Favstar Forever design files](design/)
 
 Six portable skills and five offline apps. Start with any ZIP below.
 
