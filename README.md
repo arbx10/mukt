@@ -1,4 +1,4 @@
-# Open skills
+# Open skills and offline apps
 
 Six portable skills with reviewed examples. No subscription or account needed for local utilities.
 
@@ -10,6 +10,10 @@ Six portable skills with reviewed examples. No subscription or account needed fo
 | [Founder Research](skills/research-founder-wiki/SKILL.md) | Verify founder, investor and startup evidence | [ZIP](https://github.com/arbx10/openai/raw/refs/heads/main/downloads/research-founder-wiki.zip) |
 | [Startup Naming Hunter](skills/startup-naming-hunter/SKILL.md) | Screen brand, language, domain and handle risks | [ZIP](https://github.com/arbx10/openai/raw/refs/heads/main/downloads/startup-naming-hunter.zip) |
 | [Maintain Open Core](skills/maintain-open-core/SKILL.md) | Build public software with private settings | [ZIP](https://github.com/arbx10/openai/raw/refs/heads/main/downloads/maintain-open-core.zip) |
+
+## Offline apps
+
+[Download five standalone apps with source](apps/README.md). Extract any ZIP and open index.html.
 
 ## Start
 

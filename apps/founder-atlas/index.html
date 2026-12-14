@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' 'wasm-unsafe-eval'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'; connect-src 'none'">
+<title>Founder Atlas | Offline research</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#1f3b32;--green:#346244;--muted:#566b60;--line:#d7e0d2;--leaf:#e4eddc;--paper:#f8f9f4}
+body{margin:0;color:var(--ink);background:var(--paper);font:15px/1.5 system-ui,sans-serif}
+h1,h2,h3,p{margin:0;overflow-wrap:anywhere}
+h1,h2,h3{font-family:Georgia,serif;font-weight:400;line-height:1.08}
+h1{font-size:clamp(38px,5.3vw,70px);letter-spacing:-.04em;margin:12px 0 16px}
+h2{font-size:30px;margin:30px 0 16px}
+h3,.title{font:24px/1.2 Georgia,serif;display:block}
+em{color:#507347}
+p{color:var(--muted);margin:8px 0 14px;white-space:pre-wrap}
+small,summary{color:var(--muted)}
+summary{cursor:pointer}
+button,input,select,textarea{font:inherit;color:inherit;max-width:100%;min-width:0;border:1px solid var(--line);background:white;border-radius:8px;padding:10px 13px}
+button{cursor:pointer;font-size:14px;font-weight:550;overflow-wrap:anywhere;min-height:42px}
+button:hover{background:var(--leaf);border-color:#90ab84}
+button.active,.primary,.primary:hover{background:var(--green);border-color:var(--green);color:white}
+.primary:hover{background:#254a32}
+:focus-visible{outline:3px solid #a66a21;outline-offset:3px}
+.row,header,nav{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+header{padding:20px 4vw;gap:16px;border-bottom:1px solid var(--line);background:white}
+.brand{font:26px Georgia,serif;padding:0;border:0;margin-right:auto}
+.brand b{font-weight:700}
+.brand i{display:inline-block;background:var(--ink);height:25px;width:9px;box-shadow:10px -5px #86a570;transform:skewY(-17deg);margin:0 18px -3px 4px}
+#find{width:clamp(210px,30vw,420px)}
+nav{padding:10px 4vw;gap:3px;border-bottom:1px solid var(--line);background:#eef2e9}
+nav button{border:none;background:none;min-height:38px}
+main,footer{width:92%;max-width:1150px;margin:auto;padding:34px 0}
+footer{margin-top:18px;border-top:1px solid var(--line);color:var(--muted);font-size:13px}
+.hero{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(200px,1fr);gap:30px;align-items:center}
+.hero svg{width:100%;max-height:265px}
+.label{font-size:11px;text-transform:uppercase;letter-spacing:.14em;font-weight:700;color:#526849;overflow-wrap:anywhere}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);margin:28px 0;border-block:1px solid var(--line);padding:18px 0}
+.stats button{border:0;border-radius:0;border-left:1px solid var(--line);background:transparent;text-align:left;padding:4px 8%}
+.stats button:hover{background:var(--leaf)}
+.stats button:first-child{border-left:none}
+.stats strong{font:32px Georgia,serif;display:block}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(270px,100%),1fr));gap:14px}
+.card,article{display:block;border:1px solid var(--line);background:#fff;border-radius:12px;padding:20px;text-align:left;font-weight:400;overflow-wrap:anywhere}
+.card{display:flex;flex-direction:column;align-items:flex-start;gap:12px}
+.card small{margin-top:auto}
+article{margin:10px 0}
+.pill{display:inline-block;padding:4px 8px;font-size:12px;font-weight:600;color:#365b32;background:var(--leaf);border-radius:5px}
+.warn{background:#faecd4;color:#87501f}
+.notice{font-size:13px;color:#445d4c;margin:16px 4vw 0}
+#notice:empty{display:none}
+#notice{color:#7c421d}
+dialog{color:inherit;border:1px solid var(--line);max-width:min(510px,94vw);width:100%;max-height:90dvh;border-radius:15px;padding:24px;background:var(--paper)}
+dialog::backdrop{background:#1c362faa}
+dialog h2{margin:0}
+label{display:block;margin:16px 0 8px;font-weight:600;font-size:14px}
+label input,label select,label textarea{display:block;width:100%;margin-top:6px;font-weight:400;font-size:16px}
+label input[type=checkbox]{width:auto;display:inline}
+fieldset{max-height:170px;overflow:auto;border:1px solid var(--line);margin:12px 0;min-width:0}
+fieldset label{margin:4px 0;overflow-wrap:anywhere}
+#error{color:#8a341f}
+@media(max-width:720px){
+header{gap:9px;padding:13px 4vw}.brand{font-size:23px}#find{order:5;width:100%}
+nav{overflow:auto;flex-wrap:nowrap}nav button{flex:none}
+main{padding:22px 0}.hero{display:block}.hero svg{display:none}
+.stats{grid-template-columns:1fr 1fr;row-gap:18px}.stats button:nth-child(3){border:none}
+}
+</style>
+</head>
+<body>
+<header>
+<button class="brand" data-do="home"><i></i><b>Founder</b> Atlas</button>
+<input id="find" type="search" aria-label="Search profiles, claims and sources" placeholder="Search profiles, claims and sources">
+<button class="primary" data-do="profile">+ Profile</button>
+<button data-do="export">Export JSON</button>
+</header>
+<nav id="tabs" aria-label="Views"></nav>
+<div class="notice" id="mode"></div>
+<div class="notice" id="notice" role="status"></div>
+<main id="main" tabindex="-1">Opening research notebook. Enable JavaScript and WebAssembly to continue.</main>
+<footer>
+<div class="row">
+<button data-do="import">Open JSON</button>
+<button data-do="blank">New notebook</button>
+<button data-do="sample">Load example</button>
+</div>
+<p>Session only. Export before closing. Files contain plain text and claim and review history.</p>
+<input hidden type="file" accept=".json,application/json" id="file">
+</footer>
+<dialog id="dialog"><form id="form" autocomplete="off" spellcheck="false">
+<h2 id="heading"></h2><div id="fields"></div><p id="error" role="alert"></p>
+<div class="row"><button class="primary" id="submit">Save</button><button type="button" data-do="cancel">Cancel</button></div>
+</form></dialog>
+<script>
+'use strict';
+const el=id=>document.getElementById(id);
+const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'","&#39;");
+const today=()=>Math.floor(Date.now()/86400000);
+const date=d=>d?new Date(d*86400000).toISOString().slice(0,10):'No review';
+const kinds=['Person','Startup','Investor firm','Fund'], statusNames=['Documented','Attributed','Inferred','Disputed','Unknown'];
+const views=['Overview','People','Startups','Investors & funds','Sources','Review queue','Method'];
+const tags=['All','Watching','Due'];
+const check=(ok,message='Invalid notebook structure.')=>{if(!ok)throw Error(message)};
+const empty=()=>({version:1,example:false,profiles:[],sources:[],claims:[],reviews:[]});
+function sample(){
+ const d=empty(); d.example=true;
+ d.profiles=[
+ {kind:1,name:'Pinefold Demo',notes:'A fictional startup making repairable greenhouse sensors.',watch:true,interval:30},
+ {kind:0,name:'Rin Example',notes:'Fictional founder and industrial designer.',watch:true,interval:60},
+ {kind:3,name:'Finch Demo Fund',notes:'Illustrative fund for early manufacturing trials.',watch:false,interval:90}];
+ d.sources=[{title:'Launch note',origin:'Pinefold Demo',locator:'Example bulletin 01, paragraph 2'},{title:'Fund letter',origin:'Finch Demo Fund',locator:'Example letter 03, page 1'}];
+ d.claims=[
+ {from:2,to:1,text:'Founded',status:1,sources:[1],prior:0},
+ {from:3,to:1,text:'Backed a sensor pilot at',status:1,sources:[2],prior:0},
+ {from:1,to:0,text:'Did the pilot convert to a paid contract?',status:4,sources:[],prior:0},
+ {from:1,to:0,text:'Launch note reports 12 pilots. Fund letter reports 8.',status:3,sources:[1,2],prior:0}];
+ return d;
+}
+let core,db=sample(),tab=0,focusId=0,filter=0,dirty=false;
+const profile=id=>db.profiles[id-1];
+const button=(action,label,n=0,css='')=>`<button type="button" class="${css}" data-do="${action}" data-n="${n}">${esc(label)}</button>`;
+const options=(list,n=0)=>list.map((s,i)=>`<option value="${i}" ${i===n?'selected':''}>${esc(s)}</option>`).join('');
+function validate(d){
+ const shape=(v,keys)=>check(v&&typeof v==='object'&&!Array.isArray(v)&&Object.keys(v).sort().join('|')===keys.split(' ').sort().join('|')&&keys.split(' ').every(k=>Object.hasOwn(v,k)));
+ const str=(s,max=500,required=true)=>check(typeof s==='string'&&s.length<=max&&(!required||s.trim().length>0),'Check text lengths and required fields.');
+ const num=(n,max,min=0)=>check(Number.isInteger(n)&&n>=min&&n<=max);
+ shape(d,'version example profiles sources claims reviews');check(d.version===1&&typeof d.example==='boolean');
+ for(const arr of [d.profiles,d.sources,d.claims,d.reviews])check(Array.isArray(arr)&&arr.length<=2000,'Limit each list to 2,000 records.');
+ for(const p of d.profiles){
+  shape(p,'name kind notes interval watch');str(p.name,100);str(p.notes,1000,false);num(p.kind,3);num(p.interval,365,1);check(typeof p.watch==='boolean');
+ }
+ for(const s of d.sources){shape(s,'title origin locator');str(s.title,150);str(s.origin,100);str(s.locator)}
+ const replaced=new Set();
+ for(const [i,c] of d.claims.entries()){
+  shape(c,'from to text status sources prior');str(c.text,1000);num(c.from,d.profiles.length,1);num(c.to,d.profiles.length);num(c.status,4);num(c.prior,i);
+  check(Array.isArray(c.sources)&&c.sources.length<=50&&new Set(c.sources).size===c.sources.length,'Use up to 50 distinct sources.');
+  for(const s of c.sources)num(s,d.sources.length,1);
+  const err=core.validate(c.status,c.sources.length,c.from,c.to);
+  check(!err,['','Choose a status.','Choose another profile.','Record uncertain links as questions.','Cite two distinct sources for a dispute.','Select a source or choose Unknown.'][err]);
+  check(core.revision(c.from,d.claims[c.prior-1]?.from||0,+!replaced.has(c.prior)),'Replace only a current claim from this profile.');
+  if(c.prior)replaced.add(c.prior);
+ }
+ const pending=new Set();
+ for(const r of d.reviews){
+  shape(r,'subject day note');num(r.subject,d.profiles.length,1);num(r.day,today());str(r.note);
+  if(!r.day){check(!pending.has(r.subject),'Review already queued.');pending.add(r.subject)}
+  else pending.delete(r.subject);
+ }
+ check(new Blob([JSON.stringify(d)]).size<=3000000,'Notebook exceeds 3 MB.');
+}
+function index(){
+ const rows=db.profiles.map((p,i)=>({...p,id:i+1,last:0,pending:'',claims:[],history:[],reviews:[]}));
+ const old=new Set(db.claims.map(c=>c.prior));
+ db.claims.forEach((c,i)=>{
+  const row=rows[c.from-1],key=old.has(i+1)?'history':'claims';
+  row[key].push({...c,id:i+1});
+  if(c.to)rows[c.to-1][key].push({...c,id:i+1});
+ });
+ db.reviews.forEach(r=>{
+  const p=rows[r.subject-1];p.reviews.push(r);
+  if(r.day){p.last=r.day;p.pending=''}else p.pending=r.note;
+ });
+ for(const p of rows){
+  p.days=core.review(today(),p.last,p.interval);
+  p.rank=core.priority(+p.watch,+!!p.pending,p.days,+p.claims.some(c=>c.status===3),+p.claims.some(c=>c.status===4));
+  p.when=p.days<0?'Unreviewed':p.days===0?'Review due':'Due in '+p.days+' days';
+ }
+ return rows;
+}
+const cards=rows=>rows.length?'<div class="grid">'+rows.map(p=>`<button class="card" data-do="open" data-n="${p.id}"><span class="label">${kinds[p.kind]}${p.watch?' / Watching':''}</span><span class="title">${esc(p.name)}</span><span>${esc(p.notes)}</span><small>${p.claims.length} entries · ${p.when}</small></button>`).join('')+'</div>':'<p>No matching profiles.</p>';
+function source(id){
+ const s=db.sources[id-1];
+ return `<article><span class="label">Source ${id} / ${esc(s.origin)}</span><h3>${esc(s.title)}</h3><p>${esc(s.locator)}</p></article>`;
+}
+function claim(c,id,historical=false){
+ return `<article><div class="row"><span class="pill ${c.status>=3?'warn':''}">${statusNames[c.status]}</span><small>#${c.id}${c.prior?' · replaces #'+c.prior:''}</small></div>
+ <p>${c.to?esc(profile(c.from).name)+' ':''}${esc(c.text)}${c.to?' '+esc(profile(c.to).name):''}</p>
+ <div class="row">${c.to?button('open','View '+profile(c.to===id?c.from:c.to).name,c.to===id?c.from:c.to):''}
+ ${!historical&&id===c.from?button('revise','Revise',c.id):''}</div>
+ ${c.sources.length?`<details><summary>Citations (${c.sources.length})</summary>${c.sources.map(source).join('')}</details>`:''}</article>`;
+}
+function detail(p){
+ return button('tab','Back to '+views[tab],tab)+`<h1>${esc(p.name)}</h1><span class="label">${kinds[p.kind]} / ${p.when}</span>
+ <p>${esc(p.notes)}</p><div class="row">${button('profile','Edit profile',p.id)}${button('watch',p.watch?'Stop watching':'Watch',p.id)}${p.pending?'':button('queue','Queue review',p.id)}${button('review','Record review',p.id)}</div>
+ <h2>Claims & connections</h2><div class="row">${button('claim','+ Claim or connection',0,'primary')}${button('source','+ Source')}</div>
+ ${p.claims.map(c=>claim(c,p.id)).join('')||'<p>Add a source, then cite it here.</p>'}
+ ${p.history.length?`<details><summary>Superseded entries (${p.history.length})</summary>${p.history.map(c=>claim(c,p.id,true)).join('')}</details>`:''}
+ <h2>Review log</h2><p>Review interval · ${p.interval} days</p>
+ ${p.reviews.slice().reverse().map(r=>`<article><small>${r.day?date(r.day):'Request'}</small><p>${esc(r.note)}</p></article>`).join('')||'<p>No reviews recorded.</p>'}`;
+}
+function page(rows,q){
+ const sources=db.sources.map((s,i)=>({...s,id:i+1}));
+ if(q){
+  const match=text=>text.toLowerCase().includes(q);
+  const results=rows.filter(p=>match(p.name+' '+p.notes)||p.claims.some(c=>match(c.text)));
+  const found=sources.filter(s=>match([s.title,s.origin,s.locator].join(' ')));
+  return '<h1>Search results</h1>'+cards(results)+(found.length?'<h2>Sources</h2>'+found.map(s=>source(s.id)).join(''):'');
+ }
+ if(focusId)return detail(rows[focusId-1]);
+ const head='<span class="label">Research notebook</span><h1>'+views[tab]+'</h1>';
+ const queue=rows.filter(p=>p.rank).sort((a,b)=>b.rank-a.rank);
+ if(tab===4)return head+button('source','+ Source',0,'primary')+(sources.map(s=>source(s.id)).join('')||'<p>Add a source before recording findings.</p>');
+ if(tab===5)return head+'<p>Manual requests come first, followed by watched profiles needing attention.</p>'+
+ (queue.map(p=>`<article><span class="pill">${['','Open question','Review due','Unreviewed','Disputed','Requested'][p.rank]}</span>
+ <h3>${esc(p.name)}</h3><p>${esc(p.pending||p.when)}</p><div class="row">${button('open','Open profile',p.id)}${button('review','Record review',p.id)}</div></article>`).join('')||'<p>Watch a profile or queue a request from its page.</p>');
+ if(tab===6)return head+`<article><h3>Build a record</h3><p>Start a new notebook to discard the examples. Add a profile and an original source. Note publisher, publication date, and page in the source details.</p>
+ <h3>Assess evidence</h3><p>Documented means a source directly establishes a fact. Attributed records someone’s statement. Inferred signals an interpretation. Disputed needs two citations. Check that their origins differ. Keep unanswered questions under Unknown.</p>
+ <h3>Follow changes</h3><p>Connect profiles with a directed claim, such as “Founded”. Revise from its originating profile to retain earlier versions. Profile names and notes change in place. Record a review after checking the evidence.</p>
+ <h3>Keep control</h3><p>Review dates use UTC. No automatic checks, cloud storage or background work. Save JSON after changes. Open a previous export to resume.</p></article>`;
+ if(tab)return head+'<div class="row">'+tags.map((t,i)=>button('filter',t,i,filter===i?'active':'')).join('')+'</div><br>'+
+ cards(rows.filter(p=>(tab===3?p.kind>=2:p.kind===tab-1)&&(!filter||(filter===1?p.watch:p.days<=0))));
+ return `<section class="hero">
+ <div><span class="label">Offline research notebook</span><h1>Who built it?<br><em>Who backed it?</em></h1>
+ <p>Connect founders, startups and investors to the evidence behind each claim.</p>
+ <div class="row">${button('profile','+ New profile',0,'primary')}${button('tab','Review queue ('+queue.length+')',5)}</div></div>
+ <svg aria-hidden="true" viewBox="0 0 350 240" fill="none" stroke="#9aaf88">
+ <circle cx="175" cy="120" r="111" stroke-dasharray="2 5"/><circle cx="175" cy="120" r="84"/>
+ <path d="M68 52L175 120L281 52M175 120V206"/>
+ <g fill="#e3efdc"><circle cx="68" cy="52" r="34"/><circle cx="281" cy="52" r="34"/><circle cx="175" cy="206" r="31"/></g>
+ <circle cx="175" cy="120" r="44" fill="#346244"/><g fill="#294938" stroke="none" text-anchor="middle" font-family="Georgia" font-size="14">
+ <text x="68" y="57">People</text><text x="281" y="57">Capital</text><text x="175" y="211">Firms</text><text x="175" y="125" fill="white" font-size="16">Evidence</text></g></svg>
+ </section>
+ <section class="stats">${[[rows.length,'Profiles',0],[db.sources.length,'Sources',4],[rows.filter(p=>p.watch).length,'Watching',7],[queue.length,'In queue',5]].map(([n,text,t])=>`<button data-do="stat" data-n="${t}"><strong>${n}</strong>${text}</button>`).join('')}</section>
+ <div id="list" class="row"><h2>${filter?'Watching':'All profiles'}</h2>${filter?button('filter','Show all'):''}</div>
+ ${cards(rows.filter(p=>!filter||p.watch))}`;
+}
+function draw(){
+ const q=el('find').value.trim().toLowerCase();
+ el('mode').textContent=(db.example?'Fictional examples included. ':'')+(dirty?'Session changed. Keep a current JSON export.':'Session only. Export JSON to keep changes.');
+ el('tabs').innerHTML=views.map((v,i)=>button('tab',v,i,tab===i&&!q?'active':'')).join('');
+ el('main').innerHTML=page(index(),q);
+}
+function navigate(t=0,id=0,f=0){
+ tab=t;focusId=id;filter=f;el('find').value='';draw();el('main').focus({preventScroll:true});window.scrollTo(0,0);
+}
+function commit(change){
+ const copy=structuredClone(db);change(copy);validate(copy);db=copy;dirty=true;
+}
+const input=(name,label,max,value='',req=true)=>`<label>${label}<input name="${name}" maxlength="${max}" value="${esc(value)}" ${req?'required':''}></label>`;
+const area=(name,label,max,value='',req=true)=>`<label>${label}<textarea rows="3" name="${name}" maxlength="${max}" ${req?'required':''}>${esc(value)}</textarea></label>`;
+const select=(name,label,values,n)=>`<label>${label}<select name="${name}">${options(values,n)}</select></label>`;
+function edit(title,fields,save){
+ el('heading').textContent=title;el('fields').innerHTML=fields;el('error').textContent='';
+ el('form').onsubmit=e=>{
+  e.preventDefault();const fd=new FormData(e.target);
+  try{
+   const next=save(k=>String(fd.get(k)||'').trim(),fd);
+   el('dialog').close();navigate(...next);
+  }catch(err){el('error').textContent=err.message}
+ };
+ el('dialog').showModal();
+}
+function replace(d){
+ validate(d);
+ if((dirty||db.profiles.length||db.sources.length)&&!confirm('Replace current notebook? Unsaved changes will be lost.'))return;
+ db=d;dirty=false;navigate();
+}
+function action(a,n){
+ el('notice').textContent='';
+ if(a==='cancel')return el('dialog').close();
+ if(a==='home')return navigate();
+ if(a==='tab')return navigate(n);
+ if(a==='open')return navigate(tab,n);
+ if(a==='filter')return navigate(tab,0,n);
+ if(a==='stat'){navigate(n===7?0:n,0,+(n===7));el('list')?.scrollIntoView();return}
+ if(a==='watch'){commit(d=>d.profiles[n-1].watch=!profile(n).watch);draw();return}
+ if(a==='blank'||a==='sample')return replace(a==='blank'?empty():sample());
+ if(a==='import')return el('file').click();
+ if(a==='export'){
+  const link=document.createElement('a');link.download='founder-atlas-'+date(today())+'.json';
+  link.href=URL.createObjectURL(new Blob([JSON.stringify(db)],{type:'application/json'}));link.click();
+  setTimeout(()=>URL.revokeObjectURL(link.href),2000);el('notice').textContent='Download requested. Confirm file was saved before closing.';return;
+ }
+ if(a==='profile'){
+  const p=profile(n)||{name:'',kind:tab>0&&tab<=3?tab-1:0,notes:'',interval:30,watch:true};
+  return edit(n?'Edit profile':'New profile',input('name','Display name',100,p.name)+select('kind','Type',kinds,p.kind)+area('notes','Summary (optional)',1000,p.notes,false)+
+  `<label>Review interval in days<input type="number" name="days" min="1" max="365" value="${p.interval}" required></label><label><input type="checkbox" name="watch" ${p.watch?'checked':''}> Watch this profile</label>`,
+  get=>{const id=n||db.profiles.length+1;commit(d=>d.profiles[id-1]={name:get('name'),notes:get('notes'),kind:+get('kind'),interval:+get('days'),watch:!!get('watch')});return [n?tab:0,id]});
+ }
+ if(a==='source')return edit('New source',input('title','Title',150)+input('origin','Publisher or original source',100)+area('locator','Date, page or public reference',500),
+ get=>{commit(d=>d.sources.push({title:get('title'),origin:get('origin'),locator:get('locator')}));return [tab,focusId]});
+ if(a==='claim'||a==='revise'){
+  const c=db.claims[n-1]||{text:'',status:0,to:0,sources:[]};
+  return edit(n?'Revise entry':'Add evidence',area('text','Statement, question or relationship',1000,c.text)+
+   select('to','Connect to',['No connection',...db.profiles.map(p=>p.name)],c.to)+select('status','Evidence',statusNames,c.status)+
+   '<fieldset><legend>Sources</legend>'+(db.sources.map((s,i)=>`<label><input type="checkbox" name="src" value="${i+1}" ${c.sources.includes(i+1)?'checked':''}> ${esc(s.title)} · ${esc(s.origin)}</label>`).join('')||'Add sources first, or choose Unknown.')+'</fieldset>',
+  (get,fd)=>{commit(d=>d.claims.push({from:focusId,to:+get('to'),text:get('text'),sources:fd.getAll('src').map(Number),status:+get('status'),prior:n}));return [tab,focusId]});
+ }
+ if(a==='queue'||a==='review')return edit(a==='queue'?'Queue review':'Record review',
+ '<p>'+esc(profile(n).name)+'</p>'+area('note',a==='queue'?'Research question':'Evidence checked, changes and gaps',500),
+ get=>{commit(d=>d.reviews.push({subject:n,day:a==='review'?today():0,note:get('note')}));return [tab,focusId]});
+}
+async function start(){
+ const bytes=Uint8Array.from(atob('AGFzbQEAAAABGQNgBX9/f39/AX9gA39/fwF/YAR/f39/AX8DBQQAAQECBQMBABAHNAUGbWVtb3J5AgAIcHJpb3JpdHkAAAZyZXZpZXcAAQhyZXZpc2lvbgACCHZhbGlkYXRlAAMKwAIETQACQCABRQ0AQQUPC0EAIQECQCAARQ0AIAJBf0gNAAJAIANFDQBBBCEBDAELQQMhAQJAAkAgAkEBag4CAgEACyAEQQBHDwtBAg8LIAELSgEBf0F+IQMCQCAAQcCNtwFLDQAgASAASw0AIAJBkn1qQZN9SQ0AAkAgAQ0AQX8PC0EAIAIgAWoiASAAayIAIAAgAUsbIQMLIAMLIQACQCAADQBBAA8LAkAgAQ0AQQEPCyABIABGIAJBAUZxC4IBAQF/QQEhBAJAIABBBEsNACACRQ0AAkAgAiADRw0AQQIPCwJAAkACQCADDQACQCAAQQNHDQAgAUECTw0AQQQhBAwEC0EAIQQgAEEERg0DIAENAwwBC0EDIQQCQCAAQX1qDgICAwALIAFFDQBBAA8LQQUPC0EEQQAgAUECSRsPCyAECw=='),c=>c.charCodeAt(0));
+ core=(await WebAssembly.instantiate(bytes)).instance.exports;
+ validate(db);draw();
+ el('find').oninput=draw;
+ document.addEventListener('click',event=>{
+  const b=event.target.closest('[data-do]');
+  if(b)try{action(b.dataset.do,Number(b.dataset.n||0))}catch(err){el('notice').textContent=err.message}
+ });
+ el('file').onchange=async event=>{
+  const f=event.target.files[0];event.target.value='';if(!f)return;
+  try{check(f.size<=3000000,'Maximum file size is 3 MB.');replace(JSON.parse(await f.text()))}
+  catch(err){el('notice').textContent='Cannot open notebook. Check size, version and record references.'}
+ };
+ window.addEventListener('beforeunload',event=>{if(dirty){event.preventDefault();event.returnValue=true}});
+}
+start().catch(()=>{el('main').textContent='Cannot load offline engine. Open the built file in a browser supporting WebAssembly.'});
+</script>
+</body></html>
