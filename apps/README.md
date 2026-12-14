@@ -1,16 +1,16 @@
 # Offline apps
 
-Download any archive and extract it. Open index.html in a modern browser.
+[Try all five apps online](https://open-builds.arbx.chatgpt.site). Or download any archive and extract it. Open index.html in a modern browser.
 Each archive includes the working page, editable source, instructions and licences.
 No hosted account or API key required. Use fictional examples only.
 
-| App | Try it | Download |
-| --- | --- | --- |
-| [Founder Atlas](founder-atlas/) | Track evidence, revise claims and export JSON | [ZIP](https://github.com/arbx10/openai/raw/refs/heads/main/apps/downloads/founder-atlas.zip) |
-| [Freedom Grants](freedom-grants/) | Explore a fictional scholarship proposal and whitepaper | [ZIP](https://github.com/arbx10/openai/raw/refs/heads/main/apps/downloads/freedom-grants.zip) |
-| [KnotMemo](knotmemo/) | Review sample cards and export selected fields as vCards | [ZIP](https://github.com/arbx10/openai/raw/refs/heads/main/apps/downloads/knotmemo.zip) |
-| [KnotMemo for chat](knotmemo-chat/) | Try the review widget and local Erlang MCP adapter | [ZIP](https://github.com/arbx10/openai/raw/refs/heads/main/apps/downloads/knotmemo-chat.zip) |
-| [Planet M](planet-m/) | Discover and play eight original synthesized tracks | [ZIP](https://github.com/arbx10/openai/raw/refs/heads/main/apps/downloads/planet-m.zip) |
+| Source | Features | Preview | Download |
+| --- | --- | --- | --- |
+| [Founder Atlas](founder-atlas/) | Track evidence, revise claims and export JSON | [Try](https://open-builds.arbx.chatgpt.site/founder-atlas.html) | [ZIP](https://github.com/arbx10/openai/raw/refs/heads/main/apps/downloads/founder-atlas.zip) |
+| [Freedom Grants](freedom-grants/) | Explore a fictional scholarship proposal and whitepaper | [Try](https://open-builds.arbx.chatgpt.site/freedom-grants.html) | [ZIP](https://github.com/arbx10/openai/raw/refs/heads/main/apps/downloads/freedom-grants.zip) |
+| [KnotMemo](knotmemo/) | Review sample cards and export selected fields as vCards | [Try](https://open-builds.arbx.chatgpt.site/knotmemo.html) | [ZIP](https://github.com/arbx10/openai/raw/refs/heads/main/apps/downloads/knotmemo.zip) |
+| [KnotMemo for chat](knotmemo-chat/) | Try the review widget and local Erlang MCP adapter | [Try](https://open-builds.arbx.chatgpt.site/knotmemo-chat.html) | [ZIP](https://github.com/arbx10/openai/raw/refs/heads/main/apps/downloads/knotmemo-chat.zip) |
+| [Planet M](planet-m/) | Discover and play eight original synthesized tracks | [Try](https://open-builds.arbx.chatgpt.site/planet-m.html) | [ZIP](https://github.com/arbx10/openai/raw/refs/heads/main/apps/downloads/planet-m.zip) |
 
 ## Scope
 
