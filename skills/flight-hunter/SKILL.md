@@ -37,3 +37,9 @@ Never pass currencies, fractions or reward fares unsupported by this calculator.
 Demo result should show agency payable 5300 and direct payable 5400.
 Direct wins including ground travel at 5600 versus 5800.
 The command reads TSV. Convert legacy JSON fields explicitly before use.
+
+## Visual output
+
+For designed pages and reports, follow [Favstar Forever](references/skill-style.md).
+Use the [project icon](assets/icon.svg) for visual exports. Keep text-only results compact.
+Align total costs, journey times and baggage by route. Mark unknown costs explicitly.

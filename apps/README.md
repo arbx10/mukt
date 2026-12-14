@@ -1,7 +1,7 @@
 # Offline apps
 
 Download any archive and extract it. Open index.html in a modern browser.
-Each archive includes the working page, its source, instructions and MIT license.
+Each archive includes the working page, editable source, instructions and licences.
 No hosted account or API key required. Use fictional examples only.
 
 | App | Try it | Download |
@@ -21,24 +21,47 @@ Freedom Grants accepts no applications. Planet M synthesizes audio locally.
 The chat widget runs standalone or through a local Erlang/OTP 27+ adapter.
 It does not include a hosted ChatGPT integration.
 
-## Rebuild
+## Rebuild offline
 
-The three Rust apps embed their WebAssembly modules directly in HTML.
-Use a Rust toolchain with wasm32-unknown-unknown installed.
-Reference build used Rust 1.100.1 and Erlang/OTP 27.
-In each Rust app folder, run these commands with GNU coreutils.
+Run from each extracted app folder with Bash, GNU coreutils, awk and cmp.
+Keep source files in UTF-8 with LF line endings.
+Replace `/*FOREVER*/` with all of `forever.css`, including its final newline.
+The stylesheet embeds Ubuntu. Keep `UBUNTU-LICENCE.txt` with redistributed copies.
+
+Founder Atlas, KnotMemo and Planet M also embed WebAssembly.
+Use Rust 1.100.1 with `wasm32-unknown-unknown` already installed for the reference build.
+Other compiler versions may produce different bytes.
+Replace `__WASM_BASE64__` with the compiled module’s unwrapped Base64.
+Freedom Grants and KnotMemo for chat only need the stylesheet step.
+The optional chat adapter targets Erlang/OTP 27 or later.
 
 ```sh
 set -eu
 tmp="$(mktemp -d)"
-rustc --edition=2021 --test core.rs -o "$tmp/test"
-"$tmp/test"
-rustc --edition=2021 --target wasm32-unknown-unknown --crate-type=cdylib \
-  -C opt-level=z -C panic=abort -C strip=symbols core.rs -o "$tmp/core.wasm"
-encoded="$(base64 -w0 "$tmp/core.wasm")"
-sed "s|__WASM_BASE64__|$encoded|" index.template.html > "$tmp/index.html"
+encoded=""
+if [ -f core.rs ]; then
+  rustc --edition=2021 --test -O core.rs -o "$tmp/test"
+  "$tmp/test"
+  rustc --edition=2021 --target wasm32-unknown-unknown --crate-type=cdylib \
+    -C opt-level=z -C panic=abort -C strip=symbols core.rs -o "$tmp/core.wasm"
+  encoded="$(base64 -w0 "$tmp/core.wasm")"
+fi
+LC_ALL=C awk -v wasm="$encoded" -v marker='/*FOREVER*/' '
+  NR == FNR { css = css $0 ORS; next }
+  {
+    p = index($0, marker)
+    if (p) $0 = substr($0, 1, p - 1) css substr($0, p + length(marker))
+    sub(/__WASM_BASE64__/, wasm)
+    print
+  }
+' forever.css index.template.html > "$tmp/index.html"
 cmp index.html "$tmp/index.html"
 ```
+
+A silent `cmp` confirms an exact match. The original page stays untouched.
+After editing sources, review `$tmp/index.html` before replacing the distributed page.
+
+## Verify downloads
 
 To verify archives, run `sha256sum -c SHA256SUMS` from the apps folder.
 Each archive includes only its named folder. No remote service configuration is required.

@@ -1,4 +1,6 @@
 LICENSE
 SKILL.md
 agents/openai.yaml
+assets/icon.svg
 references/compare.md
+references/skill-style.md

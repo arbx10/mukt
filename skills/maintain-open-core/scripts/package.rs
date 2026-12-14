@@ -96,7 +96,7 @@ fn safe_name(s: &str) -> bool {
 }
 
 fn allowed(s: &str) -> bool {
-    matches!(s, "SKILL.md" | "LICENSE" | "agents/openai.yaml")
+    matches!(s, "SKILL.md" | "LICENSE" | "agents/openai.yaml" | "assets/icon.svg")
         || [("references/", ".md"), ("scripts/", ".rs")]
             .iter()
             .any(|(dir, ext)| {
@@ -126,7 +126,7 @@ fn check_tree(root: &Path, dir: &str, list: &BTreeSet<&str>) -> Result<()> {
         let file = entry.file_name();
         let name = file.to_str().unwrap_or("");
         let kind = entry.file_type()?;
-        if dir.is_empty() && kind.is_dir() && matches!(name, "agents" | "scripts" | "references") {
+        if dir.is_empty() && kind.is_dir() && matches!(name, "agents" | "scripts" | "references" | "assets") {
             let prefix = format!("{name}/");
             require(
                 list.iter().any(|f| f.starts_with(&prefix)),
@@ -290,6 +290,7 @@ mod tests {
             "scripts/aux.rs",
             "SKILL.md",
             "agents/other.yaml",
+            "assets/other.svg",
             "scripts/x.md",
             "",
         ] {
@@ -297,7 +298,7 @@ mod tests {
         }
         assert!(approve("SKILL.md").is_err());
         assert!(approve(&format!(
-            "{base}scripts/parse_json.rs\nreferences/example.md\nagents/openai.yaml"
+            "{base}scripts/parse_json.rs\nreferences/example.md\nagents/openai.yaml\nassets/icon.svg"
         ))
         .is_ok());
     }

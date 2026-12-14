@@ -35,3 +35,9 @@ Never treat unknown prices as zero or outages as savings.
 Retain only authorized minimum state. Keep alert history out of public examples.
 For price alerts, include itinerary, verified total, restrictions, source and timestamp.
 Never book. Do not send external notifications without explicit authorization.
+
+## Visual output
+
+For designed pages and reports, follow [Favstar Forever](references/skill-style.md).
+Use the [project icon](assets/icon.svg) for visual exports. Keep text-only results compact.
+Show checked time, expiry and fare changes beside each option. Label stale quotes.

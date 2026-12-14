@@ -1,15 +1,17 @@
 # Open skills and offline apps
 
-Six portable skills with reviewed examples. No subscription or account needed for local utilities.
+[Download the catalogue](https://github.com/arbx10/openai/raw/refs/heads/main/design/catalogue.html) · [Offline apps](apps/) · [Favstar Forever design files](design/)
+
+Six portable skills and five offline apps. Start with any ZIP below.
 
 | Skill | Main use | Download |
 | --- | --- | --- |
-| [Flight Hunter](skills/flight-hunter/SKILL.md) | Compare fares and journey costs offline | [ZIP](https://github.com/arbx10/openai/raw/refs/heads/main/downloads/flight-hunter.zip) |
-| [Live Flight Hunter](skills/live-flight-hunter/SKILL.md) | Recheck live fares and define expiring alerts | [ZIP](https://github.com/arbx10/openai/raw/refs/heads/main/downloads/live-flight-hunter.zip) |
-| [KnotMemo](skills/knotmemo/SKILL.md) | Convert fictional contacts between vCard, JSON and CSV | [ZIP](https://github.com/arbx10/openai/raw/refs/heads/main/downloads/knotmemo.zip) |
-| [Founder Research](skills/research-founder-wiki/SKILL.md) | Verify founder, investor and startup evidence | [ZIP](https://github.com/arbx10/openai/raw/refs/heads/main/downloads/research-founder-wiki.zip) |
-| [Startup Naming Hunter](skills/startup-naming-hunter/SKILL.md) | Screen brand, language, domain and handle risks | [ZIP](https://github.com/arbx10/openai/raw/refs/heads/main/downloads/startup-naming-hunter.zip) |
-| [Maintain Open Core](skills/maintain-open-core/SKILL.md) | Build public software with private settings | [ZIP](https://github.com/arbx10/openai/raw/refs/heads/main/downloads/maintain-open-core.zip) |
+| <img src="skills/flight-hunter/assets/icon.svg" width="24" height="24" alt=""> [Flight Hunter](skills/flight-hunter/SKILL.md) | Compare fares and journey costs offline | [ZIP](https://github.com/arbx10/openai/raw/refs/heads/main/downloads/flight-hunter.zip) |
+| <img src="skills/live-flight-hunter/assets/icon.svg" width="24" height="24" alt=""> [Live Flight Hunter](skills/live-flight-hunter/SKILL.md) | Recheck live fares and define expiring alerts | [ZIP](https://github.com/arbx10/openai/raw/refs/heads/main/downloads/live-flight-hunter.zip) |
+| <img src="skills/knotmemo/assets/icon.svg" width="24" height="24" alt=""> [KnotMemo](skills/knotmemo/SKILL.md) | Convert fictional contacts between vCard, JSON and CSV | [ZIP](https://github.com/arbx10/openai/raw/refs/heads/main/downloads/knotmemo.zip) |
+| <img src="skills/research-founder-wiki/assets/icon.svg" width="24" height="24" alt=""> [Founder Research](skills/research-founder-wiki/SKILL.md) | Verify founder, investor and startup evidence | [ZIP](https://github.com/arbx10/openai/raw/refs/heads/main/downloads/research-founder-wiki.zip) |
+| <img src="skills/startup-naming-hunter/assets/icon.svg" width="24" height="24" alt=""> [Startup Naming Hunter](skills/startup-naming-hunter/SKILL.md) | Screen brand, language, domain and handle risks | [ZIP](https://github.com/arbx10/openai/raw/refs/heads/main/downloads/startup-naming-hunter.zip) |
+| <img src="skills/maintain-open-core/assets/icon.svg" width="24" height="24" alt=""> [Maintain Open Core](skills/maintain-open-core/SKILL.md) | Build public software with private settings | [ZIP](https://github.com/arbx10/openai/raw/refs/heads/main/downloads/maintain-open-core.zip) |
 
 ## Offline apps
 

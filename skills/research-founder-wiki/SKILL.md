@@ -15,3 +15,9 @@ Use [portable exchange](references/portable.md) for requested machine-readable e
 Keep working records private. Default to read-only unless persistence is requested.
 Require authorized storage for saving profiles. Verify any writes by reading results back.
 Never claim access to a workspace or service without checking.
+
+## Visual output
+
+For designed pages and reports, follow [Favstar Forever](references/skill-style.md).
+Use the [project icon](assets/icon.svg) for visual exports. Keep text-only results compact.
+Group evidence by claim. Keep each source, date and uncertainty beside its claim.

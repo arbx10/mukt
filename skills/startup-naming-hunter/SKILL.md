@@ -31,3 +31,9 @@ Never use scoring to override failed or missing evidence.
 Present up to three finalists, pronunciation, positioning, risks, and strongest competing names.
 Include evidence tables, checked totals, denominators, timestamp, unresolved issues and next verification steps.
 Recheck volatile facts before action. Recommend local counsel before major brand expenditure.
+
+## Visual output
+
+For designed pages and reports, follow [Favstar Forever](references/skill-style.md).
+Use the [project icon](assets/icon.svg) for visual exports. Keep text-only results compact.
+List each spelling with dated evidence. Mark unchecked names and territories explicitly.

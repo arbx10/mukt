@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" role="img" aria-label="Fare alerts">
+  <rect width="24" height="24" rx="4" fill="#FFFFFF"/>
+  <g fill="none" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">
+    <path stroke="#0B1F3A" d="M12 3v2m-7 12h14l-1.5-3v-3.5a5.5 5.5 0 0 0-11 0V14Zm5.3 3a2 2 0 0 0 3.4 0"/>
+    <path stroke="#1A70CA" d="M3 10a9 9 0 0 1 2.5-6M21 10a9 9 0 0 0-2.5-6"/>
+  </g>
+</svg>

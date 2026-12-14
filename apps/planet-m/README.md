@@ -21,15 +21,38 @@ No downloaded recordings, external crates or audio plugins are required.
 The browser copies each synthesized track into a Web Audio buffer.
 The player keeps only the most recently rendered track.
 
-Run native tests with Rust. Build the module with the WebAssembly target installed.
+This edition has no account, streaming integrations, submissions or editorial server.
+
+## Rebuild offline
+
+Run from this app’s folder with Bash, GNU coreutils, awk and cmp.
+Keep source files in UTF-8 with LF line endings.
+Replace `/*FOREVER*/` with all of `forever.css`, including its final newline.
+The stylesheet embeds Ubuntu. Keep `UBUNTU-LICENCE.txt` with redistributed copies.
+
+Use Rust 1.100.1 with `wasm32-unknown-unknown` already installed for the reference build.
+Other compiler versions may produce different bytes.
+Replace `__WASM_BASE64__` with the compiled module’s unwrapped Base64.
 
 ```sh
-rustc --edition=2021 --test -O core.rs -o planet-tests
-./planet-tests
-rustc --edition=2021 --target wasm32-unknown-unknown --crate-type=cdylib -C opt-level=z -C panic=abort -C strip=symbols core.rs -o planet.wasm
+set -eu
+tmp="$(mktemp -d)"
+rustc --edition=2021 --test -O core.rs -o "$tmp/test"
+"$tmp/test"
+rustc --edition=2021 --target wasm32-unknown-unknown --crate-type=cdylib \
+  -C opt-level=z -C panic=abort -C strip=symbols core.rs -o "$tmp/core.wasm"
+encoded="$(base64 -w0 "$tmp/core.wasm")"
+LC_ALL=C awk -v wasm="$encoded" -v marker='/*FOREVER*/' '
+  NR == FNR { css = css $0 ORS; next }
+  {
+    p = index($0, marker)
+    if (p) $0 = substr($0, 1, p - 1) css substr($0, p + length(marker))
+    sub(/__WASM_BASE64__/, wasm)
+    print
+  }
+' forever.css index.template.html > "$tmp/index.html"
+cmp index.html "$tmp/index.html"
 ```
 
-Replace `__WASM_BASE64__` in the template with single-line base64 of `planet.wasm`.
-Write that result to `index.html`. Keep the template intact.
-
-This edition has no account, streaming integrations, submissions or editorial server.
+A silent `cmp` confirms an exact match. The original page stays untouched.
+After editing sources, review `$tmp/index.html` before replacing the distributed page.
