@@ -1,0 +1,4 @@
+interface:
+  display_name: "Founder Research"
+  short_description: "Verify founder, investor and startup evidence"
+  default_prompt: "Use $research-founder-wiki to compare public startup funding evidence."

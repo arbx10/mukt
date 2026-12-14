@@ -1,0 +1,4 @@
+interface:
+  display_name: "KnotMemo"
+  short_description: "Convert fictional contacts between vCard, JSON and CSV"
+  default_prompt: "Use $knotmemo to convert the fictional sample into a vCard."

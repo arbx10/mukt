@@ -1,0 +1,4 @@
+interface:
+  display_name: "Flight Hunter"
+  short_description: "Compare fares and journey costs offline"
+  default_prompt: "Use $flight-hunter to compare two quotes, including fees and baggage."

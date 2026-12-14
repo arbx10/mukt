@@ -1,0 +1,4 @@
+interface:
+  display_name: "Startup Naming Hunter"
+  short_description: "Screen brand, language, domain and handle risks"
+  default_prompt: "Use $startup-naming-hunter to compare candidate names and flag gaps."

@@ -1,0 +1,4 @@
+LICENSE
+SKILL.md
+agents/openai.yaml
+references/checklist.md

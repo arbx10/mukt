@@ -1,0 +1,39 @@
+---
+name: flight-hunter
+description: Compare flight quotes and route alternatives by verified whole-party costs and travel times. Use for one-time searches, fare breakdowns and offline comparison.
+---
+
+# Flight Hunter
+
+Read [comparison rules](references/compare.md) before searching or ranking.
+For monitoring requests, use Live Flight Hunter when available.
+Otherwise provide a reusable check with explicit limits.
+
+## Optional offline calculation
+
+Use [Rust calculator](scripts/compare.rs) for reviewed whole-party cash quotes in integer INR.
+No provider connection or live verification occurs. Text comparison works independently.
+Run from this directory in a private workspace.
+
+```sh
+rustc --edition=2021 -O scripts/compare.rs -o fares
+./fares --help
+./fares --demo
+./fares --template > sample.tsv
+```
+
+Replace synthetic rows with reviewed quotes. Keep sources and timestamps separately.
+Use unique anonymous IDs. Set evidence to manual for reviewed entries.
+Use ? for unknown, 0 for included charges. Reject stale quotes.
+Check fare rules, route eligibility, timing and every uncovered constraint manually.
+Supply --allow once per approved alternative route when comparing different itineraries.
+Use --first-row only if required. Budget excludes ground costs.
+Never pass currencies, fractions or reward fares unsupported by this calculator.
+
+```sh
+./fares --max-stops 0 --min-checked 15 < quotes.tsv
+```
+
+Demo result should show agency payable 5300 and direct payable 5400.
+Direct wins including ground travel at 5600 versus 5800.
+The command reads TSV. Convert legacy JSON fields explicitly before use.

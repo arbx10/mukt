@@ -1,0 +1,4 @@
+interface:
+  display_name: "Maintain Open Core"
+  short_description: "Build public software with private settings"
+  default_prompt: "Use $maintain-open-core to review public release files and recovery plans."
