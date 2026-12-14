@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f4f6f9">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' 'wasm-unsafe-eval'; style-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>KnotMemo · Fictional contact book</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#12283b;--muted:#536a7c;--blue:#005e97;--rule:#dae2ea;--wash:#eaf5fe}
+body{margin:0;background:#f4f6f9;color:var(--ink);font:15px/1.5 system-ui,-apple-system,sans-serif}
+button,input{font:inherit;color:inherit}
+button{display:inline-flex;align-items:center;justify-content:center;gap:9px;cursor:pointer;background:white;border:1px solid var(--rule);padding:9px 15px;font-size:14px;font-weight:630;min-height:44px;border-radius:10px}
+button:hover{background:#eef6ff;border-color:#86afd1}
+button:disabled{cursor:default;opacity:.6}
+:focus-visible{outline:3px solid #216fd4;outline-offset:3px}
+button.primary{color:white;background:var(--blue);border-color:var(--blue)}
+button.primary:hover{background:#004f80}
+button.plain{border-color:transparent;color:var(--blue);background:transparent;padding-inline:9px}
+button.plain:hover{background:var(--wash)}
+svg{width:19px;height:19px;flex:none}
+header{background:white;border-bottom:1px solid var(--rule)}
+.wrap,main,footer{width:min(1060px,94%);margin:auto}
+.wrap,.brand,.bar,.actions,.title,.search,.choice,footer,.memo b{display:flex;align-items:center;gap:12px}
+.wrap,.bar,.title,footer{justify-content:space-between}
+.wrap{min-height:84px}
+.brand{font-weight:740;letter-spacing:-1px;font-size:24px}
+.brand svg{width:39px;height:39px;color:var(--blue)}
+.tag{font-weight:630;border-radius:7px;font-size:12px;letter-spacing:.15px;padding:4px 9px;background:var(--wash);color:var(--blue)}
+main{display:grid;grid-template-columns:minmax(280px,34%) 1fr;gap:22px;margin-top:28px;align-items:start}
+aside,article,dialog{margin:0;min-width:0;border:1px solid var(--rule);border-radius:19px;background:white;box-shadow:0 2px 3px #23375306}
+aside{padding:19px}
+article{padding:24px}
+h1,h2,h3,p{margin:0}
+h1,h2,h3{letter-spacing:-.6px;line-height:1.23}
+h1{font-size:23px}
+h2{font-size:24px}
+h3{font-size:19px}
+small,footer,.muted{color:var(--muted);font-weight:400;font-size:13px}
+#count{vertical-align:middle;margin-left:6px}
+.search{background:#f4f6f9;border-radius:10px;margin:13px 0 18px;padding:0 12px;color:var(--muted)}
+.search input{border:0;outline:0;background:none;min-width:0;width:100%;padding:12px 0;font-size:15px;color:var(--ink)}
+.search:focus-within{outline:2px solid var(--blue)}
+#list{display:grid;gap:3px;max-height:63vh;overflow-y:auto}
+.person{width:100%;justify-content:flex-start;text-align:left;gap:13px;padding:12px 10px;border:1px solid transparent;font-size:15px;font-weight:640}
+.person[aria-pressed=true]{background:var(--wash);border-color:#c2e3ff;color:#004c80}
+.person small{display:block;margin-top:2px}
+.avatar{display:grid;place-items:center;width:43px;height:43px;border-radius:50%;background:#d8eaff;color:#154883;font-weight:680;font-size:14px}
+.c1{background:#efe7fc;color:#643096}
+.c2{background:#d5f0ee;color:#105e58}
+.c3{background:#ffe6d9;color:#813c0d}
+.c4{background:#ffebc8;color:#704109}
+.c5{background:#f7dfea;color:#822e64}
+.person svg{margin-left:auto}
+.person:focus-visible{outline-offset:-3px}
+.card{position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(125deg,#dff4ff,#baddff);color:#063e6d;display:flex;flex-direction:column;justify-content:space-between;gap:34px;border-radius:14px;padding:29px 32px;min-height:222px}
+.card .art{position:absolute;width:56%;height:auto;right:-10%;top:50%;transform:translateY(-50%);z-index:-1;color:#1979c0}
+.eyebrow{font:650 12px/1.4 ui-monospace,monospace;letter-spacing:1.7px;text-transform:uppercase}
+.card h2{font:normal clamp(32px,3.45vw,46px)/1.08 Georgia,serif;letter-spacing:-1.6px;margin-bottom:9px}
+.card h2,.card p{max-width:63%}
+.card p{font-size:15px}
+.card p strong{display:block}
+.title{margin:20px 0 10px}
+.title small{display:block;margin-top:4px}
+.choices{display:grid;grid-template-columns:1fr 1fr;column-gap:18px}
+.choice{display:flex;cursor:pointer;border-top:1px solid var(--rule);padding:12px 1px;font-weight:550;overflow-wrap:anywhere}
+.choice small{display:block;font-size:12px;margin-bottom:1px}
+input[type=checkbox],input[type=radio]{width:20px;height:20px;accent-color:var(--blue);flex:none;margin:0;cursor:pointer}
+.choice:has(:checked){color:var(--blue)}
+.actions{flex-wrap:wrap;margin:12px 0}
+.actions .primary{flex:1}
+.memo{border-radius:11px;background:#f4f6f9;padding:14px 18px;font-size:14px;line-height:1.5}
+.memo b{font-size:13px;color:var(--muted);margin-bottom:5px;gap:7px}
+.memo svg{width:15px;height:15px}
+footer{padding:18px 2px 26px}
+#back{display:none}
+dialog{margin:auto;color:var(--ink);width:min(475px,94%);padding:24px;max-height:92dvh}
+dialog::backdrop{background:#081e3677;backdrop-filter:blur(3px)}
+dialog .muted{font-size:14px;margin:8px 0 15px}
+dialog .primary{margin-top:14px;width:100%}
+dialog fieldset{border:0;margin:18px 0 0;padding:0}
+legend{font-weight:670;margin-bottom:7px}
+.paper{background:linear-gradient(135deg,#fbf7ed,#f5eedf);padding:23px;border-radius:9px;color:#493920}
+.paper strong{font:normal 28px/1.12 Georgia,serif;display:block;margin-bottom:4px}
+.paper p{font-size:14px}
+.paper p+p{margin:15px 0 2px}
+.paper del{text-decoration-thickness:2px;color:#705846}
+.paper em{margin-left:8px;font:italic 18px Georgia,serif;color:#175591;display:inline-block;transform:rotate(-4deg)}
+#toast:not(:empty){position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#10293f;color:white;border-radius:9px;padding:11px 20px;max-width:min(90%,450px);width:max-content;font-size:14px}
+.empty{padding:25px 10px;color:var(--muted)}
+[hidden]{display:none!important}
+@media(max-width:850px){main{gap:13px}article,aside{padding:15px}.card{padding:23px}.choice{font-size:14px;gap:8px}.choices{column-gap:10px}.actions{gap:6px}.actions button{padding-inline:10px}}
+@media(max-width:725px){
+.wrap,main,footer{width:calc(100% - 28px)}
+.wrap{min-height:71px;gap:7px}.brand{font-size:21px;gap:7px}.brand svg{width:32px;height:32px}
+.brand .tag{display:none}
+#scan{padding-inline:11px;font-size:13px}
+main{display:block;margin-top:14px}
+body:not(.detail) article,.detail aside{display:none}
+#list{max-height:none}
+#back{display:inline-flex;margin-bottom:6px}
+article{padding-top:6px}
+footer{align-items:flex-start;gap:4px;flex-direction:column}
+.search input{font-size:16px}
+.person{padding:11px 9px}
+.card{min-height:190px;padding:22px;gap:25px}
+.card h2{font-size:31px}
+.card p{font-size:14px}
+.card .art{right:-13%}
+.actions .primary{flex-basis:100%}
+.actions button:not(.primary){flex:1}
+dialog{padding:17px}
+}
+@media(max-width:480px){.choices{grid-template-columns:1fr}.choice{gap:13px}.title{align-items:flex-start}.title small{max-width:215px}.wrap{flex-wrap:wrap;padding-block:12px}.paper em{display:block;margin:3px 0 0}.title button{font-size:13px;white-space:nowrap}}
+</style>
+</head>
+<body>
+<header>
+<div class="wrap">
+<div class="brand">
+<svg aria-hidden="true" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="3.5"><rect x="4" y="11" width="32" height="18" rx="9" transform="rotate(45 20 20)"/><rect x="4" y="11" width="32" height="18" rx="9" transform="rotate(-45 20 20)"/></svg>
+KnotMemo <span class="tag">Fictional demo</span>
+</div>
+<button class="primary" id="scan" disabled><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 8V4h5m8 0h5v4M3 16v4h5m8 0h5v-4M3 12h18"/></svg>Scan sample</button>
+</div>
+</header>
+<main>
+<aside>
+<div class="bar"><h1>Contacts <span id="count" class="tag"></span></h1><button id="sort" class="plain" aria-label="Sort descending">A to Z</button></div>
+<label class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/></svg><input id="query" type="search" aria-label="Search fictional contacts" placeholder="Search people or studios" autocomplete="off" spellcheck="false"></label>
+<div id="list"><p role="status">Loading fictional cards…</p></div>
+<noscript>Enable JavaScript and WebAssembly to use this offline demo.</noscript>
+</aside>
+<article>
+<button class="plain" id="back">‹ All contacts</button>
+<div id="profile"></div>
+</article>
+</main>
+<footer><span>Fictional cards only. Everything runs offline.</span><span>Reload to reset your contact book.</span></footer>
+<dialog id="modal" aria-labelledby="heading">
+<div class="bar"><h2 id="heading"></h2><button class="plain" id="close" aria-label="Close dialog">Close</button></div>
+<div id="content"></div>
+</dialog>
+<div id="toast" role="status"></div>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+async function start(){
+  const bytes=Uint8Array.from(atob('__WASM_BASE64__'),c=>c.charCodeAt(0));
+  const {instance}=await WebAssembly.instantiate(bytes,{});
+  const core=instance.exports, decoder=new TextDecoder();
+  let state=core.initial(), current=0, direction=1, timer;
+  const ids=Array.from({length:core.count()},(_,i)=>i);
+  const mobile=()=>matchMedia('(max-width:725px)').matches;
+  const text=(id,key,view=0,mask=0)=>{
+    const args=[state,id,view,key,mask];
+    return decoder.decode(new Uint8Array(core.memory.buffer,core.pointer(...args),core.length(...args)));
+  };
+  const notice=message=>{
+    $('toast').textContent=message;
+    clearTimeout(timer);
+    timer=setTimeout(()=>$('toast').textContent='',3000);
+  };
+  const show=(title,html)=>{
+    $('heading').textContent=title;
+    $('content').innerHTML=html;
+    $('modal').showModal();
+  };
+  $('close').onclick=()=>$('modal').close();
+  $('modal').onclose=()=>$('content').replaceChildren();
+  // Every interpolated string comes from a built-in fixture or a fixed UI label.
+  // Search input is only a local filter. Never copy its contents into markup.
+  const labels=['Name','Role','Studio','Email','Phone'];
+  const arrow='<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 5l7 7-7 7"/></svg>';
+  const rosette='<svg class="art" aria-hidden="true" viewBox="0 0 320 320" fill="none" stroke="currentColor" stroke-width="1.05">'+Array.from({length:43},(_,i)=>'<ellipse cx="160" cy="160" rx="146" ry="67" transform="rotate('+(180*i/43)+' 160 160)"/>').join('')+'</svg>';
+  function renderList(){
+    const q=$('query').value.trim().toLowerCase();
+    const found=ids.filter(id=>core.visible(state,id)&&labels.some((_,i)=>text(id,i).toLowerCase().includes(q)));
+    if(direction<0)found.reverse();
+    $('count').textContent=found.length;
+    $('list').innerHTML=found.map(id=>{
+      const name=text(id,0);
+      const initials=name.split(' ').map(s=>s[0]).join('');
+      return '<button class="person" id="person'+id+'" aria-pressed="'+(id===current)+'"><span class="avatar c'+(id%6)+'" aria-hidden="true">'+initials+'</span><span>'+name+'<small>'+text(id,2)+'</small></span>'+(id===current?arrow:'')+'</button>';
+    }).join('')||'<p class="empty">'+(q?'No matches. Try another studio or name.':'Scan a sample to add a contact.')+'</p>';
+    found.forEach(id=>$('person'+id).onclick=()=>choose(id));
+    $('scan').disabled=false;
+    $('scan').lastChild.textContent=core.next_sample(state)===ids.length?'Review sample':'Scan sample';
+  }
+  function choose(id){
+    current=id;
+    $('query').value='';
+    document.body.classList.add('detail');
+    render();
+    if(mobile()){window.scrollTo(0,0);$('back').focus()}
+    else $('person'+id).focus({preventScroll:true});
+  }
+  function render(){
+    renderList();
+    if(current===undefined){
+      $('profile').innerHTML='<div class="empty">Scan a sample to start your contact book.</div>';
+      document.body.classList.remove('detail');
+      return;
+    }
+    const id=current, read=i=>text(id,i);
+    const choices=labels.map((label,key)=>!key||!read(key)?'':'<label class="choice"><input type="checkbox" data-key="'+key+'"><span><small>'+label+'</small>'+read(key)+'</span></label>').join('');
+    $('profile').innerHTML=
+      '<section class="card">'+rosette+'<span class="eyebrow">Contact card / 0'+(id+1)+'</span><div><h2>'+read(0)+'</h2><p>'+read(1)+'<strong>'+read(2)+'</strong></p></div></section>'+
+      '<div class="title"><div><h3>Choose export fields</h3><small>Name always included. Select any extras.</small></div><button class="plain" id="all">Select all</button></div>'+
+      '<div class="choices">'+choices+'</div>'+
+      '<div class="actions"><button class="primary" id="download"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12l-5-5m5 5 5-5M4 16v5h16v-5"/></svg>Download VCF</button><button id="edit">Review card</button><button class="plain" id="remove">Remove</button></div>'+
+      '<div class="memo"><b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 10h14v11H5zM8 10V7a4 4 0 1 1 8 0v3M12 14v3"/></svg>Sample note · Never exported</b>'+read(5)+'</div>';
+    const boxes=Array.from(document.querySelectorAll('.choice input'));
+    const refresh=()=>$('all').textContent=boxes.every(b=>b.checked)?'Clear extras':'Select all';
+    boxes.forEach(b=>b.onchange=refresh);
+    $('all').onclick=()=>{
+      const select=boxes.some(b=>!b.checked);
+      boxes.forEach(b=>b.checked=select);refresh();
+    };
+    $('download').onclick=()=>{
+      const mask=boxes.reduce((bits,b)=>bits|(b.checked?1<<Number(b.dataset.key):0),0);
+      const vcf=[0,1,2,3,4,5].map(key=>text(id,key,2,mask)).join('');
+      const a=document.createElement('a');
+      a.href=URL.createObjectURL(new Blob([vcf],{type:'text/vcard;charset=utf-8'}));
+      a.download='KnotMemo-sample-'+(id+1)+'.vcf';
+      document.body.appendChild(a);a.click();a.remove();
+      setTimeout(()=>URL.revokeObjectURL(a.href),15000);
+      notice('VCF prepared with '+(boxes.filter(b=>b.checked).length+1)+' selected field(s).');
+    };
+    $('edit').onclick=()=>review(id);
+    $('remove').onclick=()=>{
+      show('Remove '+read(0)+'?','<p class="muted">This removes the fictional card for this session. Reload to restore the initial set.</p><button id="confirm" class="primary">Remove contact</button>');
+      $('confirm').onclick=()=>{
+        state=core.apply(state,id,0);
+        $('modal').close();
+        current=ids.find(i=>core.visible(state,i));
+        document.body.classList.remove('detail');
+        $('query').value='';render();$('query').focus();notice('Sample removed.');
+      };
+    };
+  }
+  function review(id){
+    const read=i=>text(id,i,1);
+    show('Review sample scan',
+      '<p class="muted">Simulated scan. Compare the handwritten correction with the crossed-out number.</p>'+
+      '<div class="paper"><strong>'+read(0)+'</strong><p>'+read(1)+' · '+read(2)+'</p><p>'+read(3)+'</p><del>'+read(6)+'</del><em>'+read(4)+'</em></div>'+
+      '<fieldset><legend>Which phone should this card keep?</legend>'+
+      '<label class="choice"><input type="radio" name="decision" value="2"><span><small>Handwritten correction</small>'+read(4)+'</span></label>'+
+      '<label class="choice"><input type="radio" name="decision" value="1">Leave phone out</label></fieldset>'+
+      '<button class="primary" disabled id="save">Save contact</button>');
+    const decisions=document.querySelectorAll('input[name=decision]');
+    decisions.forEach(el=>el.onchange=()=>$('save').disabled=false);
+    $('save').onclick=()=>{
+      const choice=document.querySelector('input[name=decision]:checked');
+      if(!choice)return;
+      state=core.apply(state,id,Number(choice.value));
+      $('modal').close();choose(id);notice('Saved for this session.');
+    };
+  }
+  $('scan').onclick=()=>{
+    const next=core.next_sample(state);
+    review(next===ids.length?current:next);
+  };
+  $('query').oninput=renderList;
+  $('sort').onclick=()=>{
+    direction*=-1;
+    $('sort').textContent=direction>0?'A to Z':'Z to A';
+    $('sort').setAttribute('aria-label',direction>0?'Sort descending':'Sort ascending');
+    renderList();
+  };
+  $('back').onclick=()=>{
+    document.body.classList.remove('detail');
+    $('person'+current).focus();
+  };
+  render();
+}
+start().catch(()=>{
+  $('list').innerHTML='<p class="empty">Open the downloaded index.html in a browser with JavaScript and WebAssembly enabled.</p>';
+});
+</script>
+</body>
+</html>

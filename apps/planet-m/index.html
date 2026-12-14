@@ -1,0 +1,317 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' 'wasm-unsafe-eval'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Planet M · Listening room</title>
+<style>
+:root{--paper:#f5efe3;--ink:#181815;--blue:#3029ed;--red:#f24f34;--lime:#d7ff49;--line:2px solid var(--ink)}
+*{box-sizing:border-box}
+body{color:var(--ink);background:var(--paper);font:16px Arial,Helvetica,sans-serif;margin:0;padding-bottom:124px}
+button,input{font:inherit;color:inherit}
+button{background:none;border:0;cursor:pointer;padding:0;font-weight:700}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #15836a;outline-offset:3px}
+[hidden]{display:none!important}
+.wrap{width:min(1200px,92%);margin:auto}
+.skip{position:absolute;top:-60px;background:white;color:black;z-index:5;padding:12px}
+.skip:focus{top:0}
+header{border-bottom:var(--line)}
+header .wrap,.line,.actions,nav,.controller,.meta,.tabs,.track,.filter{display:flex;align-items:center}
+header .wrap,.line,.meta,.filter{justify-content:space-between;gap:12px}
+header .wrap{min-height:76px}
+.wordmark{font-weight:1000;letter-spacing:-2px;font-size:26px;line-height:1}
+.wordmark b{display:inline-block;color:var(--red);font-weight:1000;font-size:38px;position:relative}
+.wordmark b:after{content:"";position:absolute;left:-4px;bottom:4px;border:2px solid var(--blue);border-radius:50%;width:42px;height:8px;transform:rotate(-21deg)}
+nav,.tabs{gap:5px}
+nav button,.tabs button{border-radius:40px;padding:11px 16px;font-size:14px}
+nav button[aria-pressed=true],.tabs button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+nav button:hover,.tabs button:hover{box-shadow:inset 0 0 0 2px var(--ink)}
+.micro{font:700 12px/1.3 'Courier New',monospace;letter-spacing:.075em;text-transform:uppercase}
+.led{display:inline-block;width:11px;height:11px;border:var(--line);border-radius:50%;background:var(--lime);margin-right:8px}
+.feature{display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:center;margin:30px auto 35px}
+h1,h2,h3,p{margin:0}
+h1,h2,h3{letter-spacing:-.065em;line-height:.97}
+h1{font-size:clamp(54px,6.6vw,94px);font-weight:900;margin:16px 0 12px;max-width:9em;text-wrap:balance}
+h2{font-size:clamp(35px,3.5vw,52px)}
+h3{font-size:23px}
+#byline{font-size:clamp(18px,2vw,24px);font-weight:700;letter-spacing:-.045em}
+#note{font:italic clamp(19px,1.75vw,23px)/1.3 Georgia,serif;max-width:38ch;margin:20px 0}
+.kicker{display:flex;align-items:center;gap:10px}
+.kicker span{padding:6px 9px;color:white;background:var(--blue)}
+.actions{gap:8px;flex-wrap:wrap}
+.actions button,.empty button{border:var(--line);padding:13px 17px;border-radius:30px;font-size:14px}
+.actions button:first-child{background:var(--lime);box-shadow:3px 3px var(--ink);display:flex;gap:8px;align-items:center}
+.actions button[aria-pressed=true],.toggle[aria-pressed=true]{background:var(--blue);color:white}
+.actions button:hover,.empty button:hover{transform:translateY(-2px)}
+.poster{display:grid;place-items:center;position:relative;isolation:isolate;padding:5% 0;overflow:hidden;border:var(--line);background:#e6dcc9;background-image:radial-gradient(#28221640 .8px,transparent .9px);background-size:6px 6px}
+.sleeve{display:block;width:53%;margin-right:23%;transform:rotate(-5deg);border:var(--line);box-shadow:5px 5px 0 var(--ink)}
+svg{display:block;width:100%;height:auto}
+.record{position:absolute;width:51%;aspect-ratio:1;left:38%;border-radius:100%;background:repeating-radial-gradient(#181815 0 3px,#393936 3px 4px);border:4px solid var(--ink);z-index:-1;display:grid;place-items:center}
+.record:after{content:"";border-radius:100%;width:36%;height:36%;background:radial-gradient(var(--paper) 4%,transparent 5%),conic-gradient(var(--red),var(--lime),var(--red))}
+.playing .record{animation:spin 4s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+#stamp{position:absolute;right:10px;bottom:10px;padding:5px 8px;background:var(--paper);border:var(--line)}
+#library{border-top:3px solid var(--ink);padding:22px 0}
+.search{display:flex;align-items:center;gap:10px;border:var(--line);padding:0 16px;border-radius:40px;min-height:44px;width:min(340px,100%)}
+.search svg{width:19px}
+input[type=search]{border:0;background:none;width:100%;min-width:0;font-size:16px;padding:8px 0}
+input::placeholder{color:#554f48}
+.filter{margin:17px 0 20px}
+.tabs button{padding:9px 12px;border:1px solid var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px 20px}
+.card{min-width:0}
+.art{position:relative;border:var(--line);display:block;width:100%;overflow:hidden}
+.playbadge,.toggle,.controller button{display:grid;place-items:center;width:43px;height:43px;border-radius:50%;border:var(--line);background:var(--paper);color:var(--ink);flex:none}
+.playbadge{position:absolute;right:9px;bottom:9px;background:var(--paper)}
+.playbadge svg,.controller button svg,.toggle svg,.actions svg{width:18px}
+.art:hover .playbadge,.card.active .playbadge,.toggle:hover,.controller button:hover{background:var(--lime);color:var(--ink)}
+.meta{margin:14px 0 4px;gap:6px}
+.name{font-size:15px;padding:6px 0}
+.name:hover,#byline:hover{text-decoration:underline}
+.card .micro{font-size:11px}
+.toggle{width:38px;height:38px}
+.empty{padding:25px 0;display:flex;gap:20px;align-items:center;flex-wrap:wrap}
+footer{border-top:var(--line);padding:20px 0;font:15px/1.45 Georgia,serif}
+.player{position:fixed;bottom:0;left:0;width:100%;background:var(--ink);color:var(--paper);padding:15px 0 max(15px,env(safe-area-inset-bottom));z-index:3}
+.player .wrap{display:grid;grid-template-columns:25% auto 1fr 110px;gap:26px;align-items:center}
+.track,.controller{gap:10px}
+.track{text-align:left}
+#thumbnail{width:50px;flex:none}
+.track small{display:block;font-weight:400;margin-top:5px}
+.controller button{background:var(--ink);color:var(--paper);border-color:var(--paper);width:38px;height:38px}
+.controller button:hover{color:var(--ink)}
+#toggle{background:var(--lime);color:var(--ink);border-color:var(--lime);width:48px;height:48px}
+.seek,.volume{display:flex;gap:10px;align-items:center;font:13px monospace}
+.volume svg{width:23px;flex:none}
+input[type=range]{width:100%;min-width:0;accent-color:var(--lime);margin:0;height:34px;cursor:pointer}
+#status{color:#8a1d12;font-weight:700;margin:12px 0}
+@media(max-width:950px){
+.grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+.player .wrap{grid-template-columns:30% auto 1fr;gap:12px}.volume{display:none}
+.actions button{padding:11px 12px}
+.feature{gap:16px}.poster{padding:13% 0}.sleeve{width:61%;margin-right:18%}.record{width:55%}
+}
+@media(max-width:740px){
+header .wrap{flex-wrap:wrap;padding:12px 0;gap:10px}nav{order:3;width:100%;justify-content:space-between}
+nav button{font-size:13px;padding:10px 14px}
+.feature{grid-template-columns:1fr;margin:18px auto 24px;gap:18px}
+.poster{order:-1;padding:4% 0}.sleeve{width:42%}.record{width:41%;left:42%}
+#stamp{font-size:10px;bottom:6px;right:6px}
+h1{max-width:none;font-size:clamp(40px,10vw,60px);margin:12px 0 6px}
+#note{margin:10px 0 15px;max-width:48ch;font-size:18px}
+.line,.filter{align-items:flex-start;flex-direction:column}.search{width:100%}
+.filter{gap:12px;margin:12px 0}
+.tabs{flex-wrap:wrap}.tabs button{padding:9px 11px;font-size:13px}
+.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 12px}
+.meta{margin-top:8px;align-items:flex-start}
+h3{font-size:19px}.name{font-size:14px;text-align:left}.card .micro{font-size:10px}
+.toggle{width:34px;height:34px}.playbadge{width:37px;height:37px;bottom:6px;right:6px}
+.player{padding:9px 0 max(4px,env(safe-area-inset-bottom))}
+.player .wrap{grid-template-columns:1fr auto;gap:3px}.seek{grid-column:1/-1}
+#thumbnail{width:39px}.controller,.track{gap:6px}.track{font-size:14px}.track small{font-size:12px}
+body{padding-bottom:calc(110px + env(safe-area-inset-bottom))}
+}
+@media(max-width:380px){.wrap{width:94%}#thumbnail{display:none}.actions button{padding:11px 10px}.tabs button{padding:9px}.controller button{width:36px;height:36px}.meta{display:block;position:relative}.meta h3{padding-right:29px}.toggle{position:absolute;right:0;top:0;width:30px;height:30px}.name{max-width:77%}}
+@media(prefers-reduced-motion:reduce){.playing .record{animation:none}}
+</style>
+</head>
+<body>
+<a href="#library" class="skip">Skip to catalogue</a>
+<header><div class="wrap">
+<div class="wordmark">PLANET <b>M</b></div>
+<nav aria-label="Your collection"><button aria-pressed="true">Discover</button><button aria-pressed="false">Saved</button><button aria-pressed="false">Following</button></nav>
+<span class="micro"><i class="led"></i>Offline edition</span>
+</div></header>
+<main class="wrap">
+<p id="status" role="status">Loading listening room…</p>
+<noscript>Enable JavaScript to play this offline edition.</noscript>
+<section class="feature" aria-label="Featured track">
+<div>
+<div class="kicker micro"><span id="tag">Staff pick</span><b id="genre"></b></div>
+<h1 id="title"></h1>
+<button id="byline" title="Browse artist"></button>
+<p id="note"></p>
+<div class="actions"><button id="listen">Play</button><button id="save">Save</button><button id="follow">Follow artist</button></div>
+</div>
+<div class="poster" aria-hidden="true"><div class="record"></div><div class="sleeve"></div><div id="stamp" class="micro"></div></div>
+</section>
+<section id="library" tabindex="-1" aria-labelledby="heading">
+<div class="line"><h2 id="heading">Record shelf</h2>
+<label class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="10" cy="10" r="7"/><path d="m15 15 7 7"/></svg>
+<input type="search" id="query" aria-label="Search music" placeholder="Track, artist or city" autocomplete="off" maxlength="80"></label></div>
+<div class="filter"><div class="tabs" aria-label="Genre"><button>All</button><button>Groove</button><button>Ambient</button><button>Dance</button></div><span id="count" class="micro" role="status"></span></div>
+<div class="grid"></div>
+<div class="empty" hidden><p id="hint"></p><button id="reset">Show all tracks</button></div>
+</section>
+</main>
+<footer class="wrap">Eight original instrumental sketches with fictional artists. Your saves and follows last until this page closes or reloads.</footer>
+<section class="player" aria-label="Player"><div class="wrap">
+<button class="track" title="Back to featured track"><span id="thumbnail"></span><span id="current"></span></button>
+<div class="controller"><button id="prev" aria-label="Previous track"></button><button id="toggle" aria-label="Play"></button><button id="next" aria-label="Next track"></button></div>
+<div class="seek"><span id="elapsed">0:00</span><input type="range" id="position" min="0" value="0" step=".01" aria-label="Track position"><span id="duration"></span></div>
+<label class="volume"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M2 9h4l6-5v16l-6-5H2z"/><path d="M15 8q4 4 0 8M18 5q7 7 0 14" fill="none" stroke="currentColor" stroke-width="2"/></svg><input type="range" id="volume" aria-label="Volume" min="0" max="1" step=".01" value=".64"></label>
+</div></section>
+<script>
+'use strict';
+const $=q=>document.querySelector(q), all=q=>Array.from(document.querySelectorAll(q));
+const tracks=[
+ ['Neon Ferry','A slow bass pulse carries bright bells across the water.','#3327ed','#ff6847','#ffdd9a'],
+ ['Window Seat','Small notes hang in the air like droplets on a train window.','#ffc8d8','#242630','#ed553e'],
+ ['Brass Circuit','Two clipped phrases chase each other through a skipping beat.','#dcff52','#17181b','#ff7551'],
+ ['Late Tram','The bass takes the long way home. Listen for the answer on beat three.','#ee522d','#362994','#f5dd9f'],
+ ['Paper Rain','A chord opens slowly. Three high notes slip through the gap.','#173a34','#d5ff6e','#f4e7cc'],
+ ['Signal Bloom','A bright arpeggio breaks loose halfway through the second turn.','#7f35df','#fe8b98','#fae757'],
+ ['Salt Lantern','A little wobble in the chords keeps the melody afloat.','#ffc54e','#213fd7','#fff4dc'],
+ ['Indigo Hour','An offbeat bell winds between soft chords and a steady kick.','#bfc7fa','#17171e','#ff6847']
+];
+const artists=[['Dusk Relay','Kochi'],['Ribbon Index','Pune'],['Loop Atlas','Chennai'],['Copper Jetty','Kolkata']];
+const paths={play:'M6 3v18l15-9z',pause:'M5 3h5v18H5zm9 0h5v18h-5z',next:'M3 3v18l13-9zM17 3h4v18h-4z',prev:'M21 3v18L8 12zM3 3h4v18H3z',add:'M10 3h4v7h7v4h-7v7h-4v-7H3v-4h7z',yes:'M2 13l3-3 5 5L20 4l3 3-13 14z'};
+const icon=k=>'<svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="'+paths[k]+'"/></svg>';
+const repeat=(n,fn)=>Array.from({length:n},(_,i)=>fn(i)).join('');
+function cover(i){
+ const [title,_,a,b,c]=tracks[i],circle=(x,y,r,color)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+color+'"/>';
+ const shape=[
+  ()=>circle(161,123,92,b)+circle(161,123,55,c)+repeat(13,j=>'<path d="M0 '+(151+12*j)+'q80 -32 160 0t160 0v9q-80 32 -160 0t-160 0z" fill="'+(j%3?c:b)+'"/>'),
+  ()=>repeat(9,j=>'<rect x="'+(22+13*j)+'" y="'+(24+11*j)+'" width="'+(276-26*j)+'" height="'+(272-22*j)+'" rx="'+(110-10*j)+'" fill="'+[b,c,a][j%3]+'"/>'),
+  ()=>repeat(16,j=>circle(40+j%4*80,40+Math.floor(j/4)*80,40,j%3?b:c)+circle(28+j%4*80,32+Math.floor(j/4)*80,15,a)),
+  ()=>repeat(14,j=>'<rect x="'+(j*24-10)+'" y="'+(95+64*Math.cos(j*.5))+'" width="17" height="300" rx="8" fill="'+(j%2?c:b)+'"/>')+circle(128,89,52,c),
+  ()=>repeat(14,j=>circle(0,320,315-21*j,[c,b,a][j%3]))+circle(240,80,44,b),
+  ()=>repeat(16,j=>'<ellipse cx="160" cy="82" rx="24" ry="75" fill="'+(j%2?c:b)+'" transform="rotate('+22.5*j+' 160 160)"/>')+circle(160,160,56,a)+circle(160,160,32,c),
+  ()=>repeat(8,j=>'<path d="M0 '+(j*40)+'l320 40H0z" fill="'+(j%2?c:b)+'"/>')+circle(146,134,94,b)+circle(146,134,60,a)+circle(146,134,30,c),
+  ()=>repeat(16,j=>circle(160+80*Math.cos(j*.39),160+80*Math.sin(j*.39),69,j%3?b:c)+circle(160+80*Math.cos(j*.39),160+80*Math.sin(j*.39),59,a))
+ ][i]();
+ return '<svg viewBox="0 0 320 320" aria-hidden="true"><rect width="320" height="320" fill="'+a+'"/>'+shape+'<rect x="10" y="10" width="58" height="22" fill="#181815"/><text x="17" y="25" fill="white" font-size="12" font-weight="bold" font-family="monospace">PM / '+(i+1)+'</text></svg>';
+}
+function startup(engine){
+ let view=0,style=0,saved=0,followed=0,mask=255,id=0;
+ let ctx,gain,source,buffer,bufferId=-1,offset=0,start=0;
+ const artist=i=>artists[engine.artist(i)],styleName=i=>all('.tabs button')[engine.genre(i)].textContent;
+ const length=()=>engine.sample_count(id)/engine.sample_rate();
+ const time=t=>Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0');
+ const position=()=>source?Math.min(length(),ctx.currentTime-start):offset;
+ const pressed=(b,flag)=>b.setAttribute('aria-pressed',String(!!flag));
+ const status=t=>{$('#status').textContent=t;$('#status').hidden=!t};
+ const cards=tracks.map(([title],i)=>{
+   const card=document.createElement('article');card.className='card';
+   card.innerHTML='<button class="art">'+cover(i)+'<span class="playbadge"></span></button><div class="meta"><div><h3>'+title+'</h3><button class="name">'+artist(i)[0]+'</button></div><button class="toggle"></button></div><div class="micro">'+styleName(i)+' · '+artist(i)[1]+'</div>';
+   card.querySelector('.art').onclick=()=>play(i);
+   card.querySelector('.name').onclick=()=>browse(i);
+   card.querySelector('.toggle').onclick=()=>save(i);
+   $('.grid').append(card);return card;
+ });
+ function filter(){
+   const terms=$('#query').value.trim().toLowerCase().split(/\s+/);
+   const search=tracks.reduce((m,[title],i)=>{
+     const text=[title,...artist(i),styleName(i)].join(' ').toLowerCase();
+     return terms.every(t=>text.includes(t))?m|(1<<i):m;
+   },0);
+   mask=engine.catalogue(style,saved,followed,view,search);
+   let count=0;
+   cards.forEach((c,i)=>{c.hidden=!(mask&(1<<i));if(!c.hidden)count++});
+   all('nav button').forEach((b,i)=>pressed(b,i===view));
+   all('.tabs button').forEach((b,i)=>pressed(b,i===style));
+   $('#heading').textContent=['Record shelf','Saved tracks','From artists you follow'][view];
+   $('#count').textContent=count+(count===1?' track':' tracks');
+   $('.empty').hidden=!!count;
+   $('#hint').textContent=view===1&&!saved?'Save any track to find it here.':view===2&&!followed?'Follow an artist to collect their tracks.':'No results. Try another search.';
+   $('#prev').disabled=$('#next').disabled=!mask;
+ }
+ function browse(i){
+   view=style=0;$('#query').value=artist(i)[0];filter();$('#library').focus();
+ }
+ function save(i){saved^=1<<i;refresh()}
+ function updateTime(){
+   const pos=position();
+   $('#position').value=pos;$('#elapsed').textContent=time(pos);
+   $('#position').setAttribute('aria-valuetext',time(pos)+' of '+time(length()));
+ }
+ function refresh(){
+   const [name,city]=artist(id),[title,note]=tracks[id];
+   const playing=!!source, action=playing?'Pause':'Play';
+   const isSaved=saved&(1<<id), isFollowed=followed&(1<<engine.artist(id));
+   $('.poster').classList.toggle('playing',playing);
+   $('#tag').textContent=playing?'Now playing':offset?'Paused':'Staff pick';
+   $('#title').textContent=title;$('#byline').textContent=name+' · '+city;
+   $('#note').textContent=note;
+   $('#genre').textContent=styleName(id)+' / '+engine.tempo(id)+' BPM';
+   $('#stamp').textContent='Side '+(id+1)+' / 8';
+   $('.sleeve').innerHTML=$('#thumbnail').innerHTML=cover(id);
+   $('#current').innerHTML=title+'<small>'+name+'</small>';
+   $('#toggle').innerHTML=icon(action.toLowerCase());$('#toggle').setAttribute('aria-label',action);
+   $('#listen').innerHTML=icon(action.toLowerCase())+action;
+   $('#save').textContent=isSaved?'Saved':'Save';pressed($('#save'),isSaved);
+   $('#follow').textContent=isFollowed?'Following':'Follow artist';pressed($('#follow'),isFollowed);
+   $('#position').max=length();$('#duration').textContent=time(length());
+   cards.forEach((c,i)=>{
+     const yes=saved&(1<<i),active=i===id,btn=c.querySelector('.toggle');
+     c.classList.toggle('active',active);
+     const label=active&&playing?'Pause':'Play';
+     c.querySelector('.playbadge').innerHTML=icon(label.toLowerCase());
+     c.querySelector('.art').setAttribute('aria-label',label+' '+tracks[i][0]);
+     btn.innerHTML=icon(yes?'yes':'add');pressed(btn,yes);
+     btn.setAttribute('aria-label',(yes?'Remove from saved: ':'Save ')+tracks[i][0]);
+   });
+   updateTime();filter();
+ }
+ function stop(){
+   if(!source)return;
+   offset=position();source.onended=null;source.stop();source.disconnect();source=null;
+ }
+ function begin(){
+   try{
+     if(!ctx){
+       ctx=new AudioContext();gain=ctx.createGain();gain.connect(ctx.destination);gain.gain.value=Number($('#volume').value);
+     }
+     if(ctx.state==='suspended')ctx.resume().catch(()=>{stop();status('Audio blocked. Allow sound and press Play.');refresh()});
+     status('');
+     if(bufferId!==id){
+       const ptr=engine.render(id),size=engine.sample_count(id);
+       const pcm=new Int16Array(engine.memory.buffer,ptr,size);
+       buffer=ctx.createBuffer(1,size,engine.sample_rate());
+       const channel=buffer.getChannelData(0);
+       for(let j=0;j<size;j++)channel[j]=pcm[j]/32768;
+       bufferId=id;
+     }
+     const s=ctx.createBufferSource();s.buffer=buffer;s.connect(gain);
+     s.onended=()=>{if(source!==s)return;source=null;offset=0;
+       const later=mask & ~((1<<(id+1))-1);
+       if(later){id=engine.advance(id,later,0);begin()}else refresh();
+     };
+     if(offset>=length())offset=0;
+     start=ctx.currentTime-offset;s.start(0,offset);source=s;
+   }catch(e){source=null;status('Audio unavailable. Try a browser with Web Audio enabled.')}
+   refresh();
+ }
+ function play(i){
+   const pause=i===id&&source;
+   stop();
+   if(pause){refresh();return}
+   if(i!==id){id=i;offset=0}
+   begin();
+ }
+ function step(back){stop();offset=0;id=engine.advance(id,mask,back);begin()}
+ $('#prev').innerHTML=icon('prev');$('#next').innerHTML=icon('next');
+ $('#prev').onclick=()=>step(1);$('#next').onclick=()=>step(0);
+ $('#listen').onclick=$('#toggle').onclick=()=>play(id);
+ $('#byline').onclick=()=>browse(id);
+ $('#save').onclick=()=>save(id);
+ $('#follow').onclick=()=>{followed^=1<<engine.artist(id);refresh()};
+ $('.track').onclick=()=>{window.scrollTo(0,0);$('#listen').focus()};
+ $('#volume').oninput=e=>{if(gain)gain.gain.value=Number(e.target.value)};
+ $('#position').oninput=e=>{const resume=!!source;stop();offset=Number(e.target.value);if(resume)begin();else updateTime()};
+ $('#query').oninput=filter;
+ all('.tabs button').forEach((b,i)=>b.onclick=()=>{style=i;filter()});
+ function openShelf(i){view=i;style=0;$('#query').value='';filter();$('#library').focus();$('#library').scrollIntoView()}
+ all('nav button').forEach((b,i)=>b.onclick=()=>openShelf(i));
+ $('#reset').onclick=()=>openShelf(0);
+ setInterval(()=>{if(source)updateTime()},200);
+ status('');refresh();
+}
+try{
+ const bytes=Uint8Array.from(atob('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'),c=>c.charCodeAt(0));
+ startup(new WebAssembly.Instance(new WebAssembly.Module(bytes)).exports);
+}catch(e){$('#status').textContent='Open the built index.html in a browser supporting WebAssembly.'}
+</script>
+</body>
+</html>
