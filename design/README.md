@@ -1,13 +1,16 @@
 # Favstar Forever for the web
 
-[Download the offline catalogue](https://github.com/arbx10/openai/raw/refs/heads/main/design/catalogue.html).
+> Made for India, the USA, the UK, the EU and Singapore only. We do not offer it for use in any other place. This is a notice, not a licence term.
+
+[Download the offline catalogue](https://github.com/arbx10/public-core/raw/refs/heads/main/design/catalogue.html).
 Open it locally. Each entry links to its source and ZIP on GitHub.
 
 ## Use the foundation
 
 Add [forever.css](forever.css) and [ubuntu.css](ubuntu.css) before the component styles.
 The first file defines colours, typography, spacing and corners.
-The second embeds local Ubuntu Latin in regular and bold.
+The second embeds the Ubuntu regular and bold TTF files, unmodified.
+The same files sit here as Ubuntu-R.ttf and Ubuntu-B.ttf, byte for byte from Canonical.
 Keep the [Ubuntu Font Licence](UBUNTU-LICENCE.txt) with the fonts.
 
 Use one 640px reading column with at least 16px side margins.

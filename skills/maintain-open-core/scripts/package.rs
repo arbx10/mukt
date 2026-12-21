@@ -96,7 +96,7 @@ fn safe_name(s: &str) -> bool {
 }
 
 fn allowed(s: &str) -> bool {
-    matches!(s, "SKILL.md" | "LICENSE" | "agents/openai.yaml" | "assets/icon.svg")
+    matches!(s, "SKILL.md" | "LICENSE" | "CREDITS.md" | "agents/openai.yaml" | "assets/icon.svg")
         || [("references/", ".md"), ("scripts/", ".rs")]
             .iter()
             .any(|(dir, ext)| {
@@ -290,6 +290,8 @@ mod tests {
             "scripts/aux.rs",
             "SKILL.md",
             "agents/other.yaml",
+            "CREDITS.txt",
+            "credits.md",
             "assets/other.svg",
             "scripts/x.md",
             "",
@@ -298,7 +300,7 @@ mod tests {
         }
         assert!(approve("SKILL.md").is_err());
         assert!(approve(&format!(
-            "{base}scripts/parse_json.rs\nreferences/example.md\nagents/openai.yaml\nassets/icon.svg"
+            "{base}CREDITS.md\nscripts/parse_json.rs\nreferences/example.md\nagents/openai.yaml\nassets/icon.svg"
         ))
         .is_ok());
     }

@@ -1,17 +1,17 @@
 # Open skills and offline apps
 
-[Try all five apps](https://open-builds.arbx.chatgpt.site) · [Download the catalogue](https://github.com/arbx10/openai/raw/refs/heads/main/design/catalogue.html) · [Offline apps](apps/) · [Favstar Forever design files](design/)
+> Made for India, the USA, the UK, the EU and Singapore only. We do not offer it for use in any other place. This is a notice, not a licence term.
 
-Six portable skills and five offline apps. Start with any ZIP below.
+[Try all five apps](https://open-builds.arbx.chatgpt.site) · [Download the catalogue](https://github.com/arbx10/public-core/raw/refs/heads/main/design/catalogue.html) · [Offline apps](apps/) · [Favstar Forever design files](design/)
+
+Four portable skills and five offline apps. Start with any ZIP below.
 
 | Skill | Main use | Download |
 | --- | --- | --- |
-| <img src="skills/flight-hunter/assets/icon.svg" width="24" height="24" alt=""> [Flight Hunter](skills/flight-hunter/SKILL.md) | Compare fares and journey costs offline | [ZIP](https://github.com/arbx10/openai/raw/refs/heads/main/downloads/flight-hunter.zip) |
-| <img src="skills/live-flight-hunter/assets/icon.svg" width="24" height="24" alt=""> [Live Flight Hunter](skills/live-flight-hunter/SKILL.md) | Recheck live fares and define expiring alerts | [ZIP](https://github.com/arbx10/openai/raw/refs/heads/main/downloads/live-flight-hunter.zip) |
-| <img src="skills/knotmemo/assets/icon.svg" width="24" height="24" alt=""> [KnotMemo](skills/knotmemo/SKILL.md) | Convert fictional contacts between vCard, JSON and CSV | [ZIP](https://github.com/arbx10/openai/raw/refs/heads/main/downloads/knotmemo.zip) |
-| <img src="skills/research-founder-wiki/assets/icon.svg" width="24" height="24" alt=""> [Founder Research](skills/research-founder-wiki/SKILL.md) | Verify founder, investor and startup evidence | [ZIP](https://github.com/arbx10/openai/raw/refs/heads/main/downloads/research-founder-wiki.zip) |
-| <img src="skills/startup-naming-hunter/assets/icon.svg" width="24" height="24" alt=""> [Startup Naming Hunter](skills/startup-naming-hunter/SKILL.md) | Screen brand, language, domain and handle risks | [ZIP](https://github.com/arbx10/openai/raw/refs/heads/main/downloads/startup-naming-hunter.zip) |
-| <img src="skills/maintain-open-core/assets/icon.svg" width="24" height="24" alt=""> [Maintain Open Core](skills/maintain-open-core/SKILL.md) | Build public software with private settings | [ZIP](https://github.com/arbx10/openai/raw/refs/heads/main/downloads/maintain-open-core.zip) |
+| <img src="skills/flight-hunter/assets/icon.svg" width="24" height="24" alt=""> [Flight Hunter](skills/flight-hunter/SKILL.md) | Compare fares and journey costs offline | [ZIP](https://github.com/arbx10/public-core/raw/refs/heads/main/downloads/flight-hunter.zip) |
+| <img src="skills/live-flight-hunter/assets/icon.svg" width="24" height="24" alt=""> [Live Flight Hunter](skills/live-flight-hunter/SKILL.md) | Recheck live fares and define expiring alerts | [ZIP](https://github.com/arbx10/public-core/raw/refs/heads/main/downloads/live-flight-hunter.zip) |
+| <img src="skills/knotmemo/assets/icon.svg" width="24" height="24" alt=""> [KnotMemo](skills/knotmemo/SKILL.md) | Convert fictional contacts between vCard, JSON and CSV | [ZIP](https://github.com/arbx10/public-core/raw/refs/heads/main/downloads/knotmemo.zip) |
+| <img src="skills/maintain-open-core/assets/icon.svg" width="24" height="24" alt=""> [Maintain Open Core](skills/maintain-open-core/SKILL.md) | Build public software with private settings | [ZIP](https://github.com/arbx10/public-core/raw/refs/heads/main/downloads/maintain-open-core.zip) |
 
 ## Offline apps
 
@@ -61,5 +61,25 @@ Check every changed file, including examples and archive metadata, before publis
 Keep deployment settings and personal data outside this repository.
 Read [release and recovery](skills/maintain-open-core/references/release.md) for maintenance guidance.
 
-Independent community project. No vendor endorsement implied.
-[MIT license](LICENSE).
+<!-- credits:start (made by tools/credits.py from credits.json, do not edit) -->
+## Credits
+
+Made by Raj Basu (Aparajit Basu).
+
+- LinkedIn: <https://www.linkedin.com/in/rajbasu>
+
+Free and open source, under the MIT licence. See [CREDITS.md](CREDITS.md).
+
+Made for India, the USA, the UK, the EU and Singapore only. We do not offer it for use in any other place. This is a notice, not a licence term.
+<!-- credits:end -->
+
+## Notice
+
+This is an independent project.
+It is not affiliated with, endorsed by or sponsored by OpenAI or Anthropic.
+ChatGPT and OpenAI are trade marks of OpenAI.
+Claude is a trade mark of Anthropic.
+
+## Licence
+
+[MIT license](LICENSE). Free and open source.
