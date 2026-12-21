@@ -1,5 +1,7 @@
 # Founder Atlas
 
+> Made for India, the USA, the UK, the EU and Singapore only. We do not offer it for use in any other place. This is a notice, not a licence term.
+
 Offline notebook for tracing startup claims, founders, and investment relationships.
 
 ## Start
@@ -22,6 +24,7 @@ Explore fictional profiles or select **New notebook** for an empty collection.
 Records stay in memory until exported. Reloading discards session changes.
 Exports contain unencrypted notes, citations, claim revisions, and review history.
 Keep exports separate from distributed files. Avoid sensitive personal information.
+If you record real people, you are responsible for those notes.
 Editing a profile replaces its details in place.
 Review dates use whole UTC days. Review requests require manual action.
 No automated research, identity verification, cloud sync, or collaboration.

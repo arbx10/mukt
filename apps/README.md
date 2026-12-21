@@ -1,23 +1,25 @@
 # Offline apps
 
+> Made for India, the USA, the UK, the EU and Singapore only. We do not offer it for use in any other place. This is a notice, not a licence term.
+
 [Try all five apps online](https://open-builds.arbx.chatgpt.site). Or download any archive and extract it. Open index.html in a modern browser.
 Each archive includes the working page, editable source, instructions and licences.
 No hosted account or API key required. Use fictional examples only.
 
 | Source | Features | Preview | Download |
 | --- | --- | --- | --- |
-| [Founder Atlas](founder-atlas/) | Track evidence, revise claims and export JSON | [Try](https://open-builds.arbx.chatgpt.site/founder-atlas.html) | [ZIP](https://github.com/arbx10/openai/raw/refs/heads/main/apps/downloads/founder-atlas.zip) |
-| [Freedom Grants](freedom-grants/) | Explore a fictional scholarship proposal and whitepaper | [Try](https://open-builds.arbx.chatgpt.site/freedom-grants.html) | [ZIP](https://github.com/arbx10/openai/raw/refs/heads/main/apps/downloads/freedom-grants.zip) |
-| [KnotMemo](knotmemo/) | Review sample cards and export selected fields as vCards | [Try](https://open-builds.arbx.chatgpt.site/knotmemo.html) | [ZIP](https://github.com/arbx10/openai/raw/refs/heads/main/apps/downloads/knotmemo.zip) |
-| [KnotMemo for chat](knotmemo-chat/) | Try the review widget and local Erlang MCP adapter | [Try](https://open-builds.arbx.chatgpt.site/knotmemo-chat.html) | [ZIP](https://github.com/arbx10/openai/raw/refs/heads/main/apps/downloads/knotmemo-chat.zip) |
-| [Planet M](planet-m/) | Discover and play eight original synthesized tracks | [Try](https://open-builds.arbx.chatgpt.site/planet-m.html) | [ZIP](https://github.com/arbx10/openai/raw/refs/heads/main/apps/downloads/planet-m.zip) |
+| [Founder Atlas](founder-atlas/) | Track evidence, revise claims and export JSON | [Try](https://open-builds.arbx.chatgpt.site/founder-atlas.html) | [ZIP](https://github.com/arbx10/public-core/raw/refs/heads/main/apps/downloads/founder-atlas.zip) |
+| [Freedom Grants](freedom-grants/) | Explore a fictional scholarship proposal and whitepaper | [Try](https://open-builds.arbx.chatgpt.site/freedom-grants.html) | [ZIP](https://github.com/arbx10/public-core/raw/refs/heads/main/apps/downloads/freedom-grants.zip) |
+| [KnotMemo](knotmemo/) | Review sample cards and export selected fields as vCards | [Try](https://open-builds.arbx.chatgpt.site/knotmemo.html) | [ZIP](https://github.com/arbx10/public-core/raw/refs/heads/main/apps/downloads/knotmemo.zip) |
+| [KnotMemo for chat](knotmemo-chat/) | Try the review widget and local Erlang MCP adapter | [Try](https://open-builds.arbx.chatgpt.site/knotmemo-chat.html) | [ZIP](https://github.com/arbx10/public-core/raw/refs/heads/main/apps/downloads/knotmemo-chat.zip) |
+| [Album Shelf](album-shelf/) | Discover and play eight original synthesized tracks | [Try](https://open-builds.arbx.chatgpt.site/album-shelf.html) | [ZIP](https://github.com/arbx10/public-core/raw/refs/heads/main/apps/downloads/album-shelf.zip) |
 
 ## Scope
 
 These standalone editions use fictional content and no live backends.
 Changes live in memory. Keep any local exports separate from distributed files.
 Founder Atlas exports unencrypted JSON. KnotMemo simulates card scans.
-Freedom Grants accepts no applications. Planet M synthesizes audio locally.
+Freedom Grants accepts no applications. Album Shelf synthesizes audio locally.
 The chat widget runs standalone or through a local Erlang/OTP 27+ adapter.
 It does not include a hosted ChatGPT integration.
 
@@ -28,7 +30,7 @@ Keep source files in UTF-8 with LF line endings.
 Replace `/*FOREVER*/` with all of `forever.css`, including its final newline.
 The stylesheet embeds Ubuntu. Keep `UBUNTU-LICENCE.txt` with redistributed copies.
 
-Founder Atlas, KnotMemo and Planet M also embed WebAssembly.
+Founder Atlas, KnotMemo and Album Shelf also embed WebAssembly.
 Use Rust 1.100.1 with `wasm32-unknown-unknown` already installed for the reference build.
 Other compiler versions may produce different bytes.
 Replace `__WASM_BASE64__` with the compiled module’s unwrapped Base64.
