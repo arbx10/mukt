@@ -1,6 +1,6 @@
 # Founder Atlas
 
-> Made for India, the USA, the UK, the EU and Singapore only. We do not offer it for use in any other place. This is a notice, not a licence term.
+> Made for India, the USA, the UK, the EU and Singapore only. We do not offer it for use in any other place. This notice does not change the MIT licence.
 
 Offline notebook for tracing startup claims, founders, and investment relationships.
 
