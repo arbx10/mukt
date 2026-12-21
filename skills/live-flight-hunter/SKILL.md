@@ -14,6 +14,7 @@ Record provider, fare family, exact itinerary, conditions, observation time and 
 Confirm availability and final compulsory charges together before assigning live status.
 Separate verified inventory from price sightings, user entries and stale history.
 Recheck direct and aggregator leaders. Report access failures and coverage.
+Use only official APIs or sites whose terms allow automated checks.
 A failed recheck removes current verification. Never invent a fare or link.
 Compare history only for matching itineraries, fare rules, party and costs.
 Show source, window, sample size, range and actual change.
@@ -28,6 +29,7 @@ Keep forecasts separate. Avoid predicting a purchase deadline without evidence.
 5. Verify active schedule, next check and expiry before claiming monitoring.
 6. If scheduling fails, return reusable instructions and state that alerts remain inactive.
 
+Recurring checks need the site's permission, not only the user's.
 Each check must verify fresh evidence. Stop at expiry or departure, whichever comes first.
 Deduplicate by route, flight, date, fare family, total, currency and triggering condition.
 Notify on first qualifying observation, new crossing or requested material change.

@@ -1,6 +1,0 @@
-LICENSE
-SKILL.md
-agents/openai.yaml
-assets/icon.svg
-references/checklist.md
-references/skill-style.md

@@ -1,5 +1,7 @@
 # Freedom Grants
 
+> Made for India, the USA, the UK, the EU and Singapore only. We do not offer it for use in any other place. This is a notice, not a licence term.
+
 Open `index.html` directly in any modern browser. All sections work offline.
 
 This fictional scholarship demo includes an overview, sample proposal and short whitepaper.

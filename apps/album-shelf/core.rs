@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: MIT
-//! Planet M. A deterministic eight-track sequencer and catalogue.
+//! Album Shelf. A deterministic eight-track sequencer and catalogue.
 #![cfg_attr(not(test), no_std)]
 #[cfg(not(test))]
 #[panic_handler]
