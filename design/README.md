@@ -2,7 +2,7 @@
 
 > Made for India, the USA, the UK, the EU and Singapore only. We do not offer it for use in any other place. This is a notice, not a licence term.
 
-[Download the offline catalogue](https://github.com/arbx10/public-core/raw/refs/heads/main/design/catalogue.html).
+[Download the offline catalogue](https://github.com/arbx10/koto/raw/refs/heads/main/design/catalogue.html).
 Open it locally. Each entry links to its source and ZIP on GitHub.
 
 ## Use the foundation
