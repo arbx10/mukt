@@ -1,4 +1,4 @@
-# KOTO
+# MUKT
 
 Open skills and offline apps.
 
@@ -79,7 +79,7 @@ Made for India, the USA, the UK, the EU and Singapore only. We do not offer it f
 
 ## Notice
 
-KOTO is an independent project.
+MUKT is an independent project.
 It is not affiliated with, endorsed by or sponsored by OpenAI or Anthropic.
 ChatGPT and OpenAI are trade marks of OpenAI.
 Claude is a trade mark of Anthropic.
