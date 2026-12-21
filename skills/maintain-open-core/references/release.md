@@ -2,7 +2,7 @@
 
 ## Before building
 
-Record intended audience, supported targets, license, redistribution rights and dependency inventory.
+Record intended audience, supported targets, licence, redistribution rights and dependency inventory.
 Document version, build inputs, toolchain, commands, expected outputs and rollback point.
 Keep the public repository independently buildable. Never fork from private history.
 Use synthetic data. Exclude owner identifiers, contact details, private links and credentials.
@@ -18,10 +18,10 @@ For text skills, include SKILL.md, LICENSE, CREDITS.md and selected resources.
 Approved optional paths include reviewed assets/icon.svg, agents/openai.yaml, references/*.md and scripts/*.rs.
 Reject active content and external references in SVG icons.
 Build twice in isolated directories. Compare bytes and list SHA-256 digests.
-Test clean extraction and offline examples. Verify paths, licenses and dependencies.
+Test clean extraction and offline examples. Verify paths, licences and dependencies.
 Check that private settings are absent and missing secrets cannot activate integrations.
 Test personal settings separately with least privilege, using explicit authorization.
-Record measured cold start, memory, storage, transfer costs and slow-network behavior where applicable.
+Record measured cold start, memory, storage, transfer costs and slow-network behaviour where applicable.
 Prefer bounded queues, timeouts, cancellation and backoff over unlimited retries.
 
 For chat, supervise Erlang processes. Test restart, overload, delivery order and deduplication.
@@ -42,10 +42,10 @@ Revoke exposed credentials through authorized channels. Do not assume history re
 
 Maintain human-readable specifications, fixtures and versioned, open export formats.
 Record UTF-8 encoding, date conventions, units and stable identifiers.
-Keep necessary source, licenses and rebuild information independently of any hosting vendor.
+Keep necessary source, licences and rebuild information independently of any hosting vendor.
 Retain a verified offline copy and a separate recovery copy under authorized control.
 Encrypt private backups. Test restoration without access to the original service.
-Compare counts, hashes, relationships and representative behavior before accepting migrations.
+Compare counts, hashes, relationships and representative behaviour before accepting migrations.
 Retain original data until recovery and user acceptance are verified.
 Review dependencies and supported runtimes regularly. Prioritize confirmed security fixes promptly.
 Rehearse restoration annually and reassess formats and infrastructure every five years.

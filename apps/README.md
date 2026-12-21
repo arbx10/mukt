@@ -1,6 +1,6 @@
 # Offline apps
 
-> Made for India, the USA, the UK, the EU and Singapore only. We do not offer it for use in any other place. This is a notice, not a licence term.
+> Made for India, the USA, the UK, the EU and Singapore only. We do not offer it for use in any other place. This notice does not change the MIT licence.
 
 [Try all five apps online](https://open-builds.arbx.chatgpt.site). Or download any archive and extract it. Open index.html in a modern browser.
 Each archive includes the working page, editable source, instructions and licences.
