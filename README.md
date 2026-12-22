@@ -4,7 +4,7 @@ Open skills and offline apps.
 
 > Made for India, the USA, the UK, the EU and Singapore only. We do not offer it for use in any other place. This notice does not change the MIT licence.
 
-[Try all five apps](https://open-builds.arbx.chatgpt.site) · [Download the catalogue](https://github.com/arbx10/mukt/raw/refs/heads/main/design/catalogue.html) · [Offline apps](apps/) · [Favstar Forever design files](design/)
+[Try all five apps](https://open-builds.arbx.chatgpt.site) · [Download the catalogue](https://github.com/arbx10/mukt/raw/refs/heads/main/design/catalogue.html) · [Offline apps](apps/) · [Forever Design System files](design/)
 
 Four portable skills and five offline apps. Start with any ZIP below.
 

@@ -7,7 +7,7 @@ description: Use when creating, updating, packaging or publishing apps and perso
 
 ## Design
 
-Apply [Favstar Forever](references/skill-style.md) to apps, icons and user-facing interfaces.
+Apply the [Forever Design System](references/skill-style.md) to apps, icons and user-facing interfaces.
 
 Start with user requirements and existing licences. Preserve public interfaces during upgrades.
 Use Erlang/OTP for chat applications. Use Rust for other application logic and tools.
@@ -51,6 +51,6 @@ Use project-native reproducible tooling for applications and other layouts.
 
 ## Visual output
 
-For designed pages and reports, follow [Favstar Forever](references/skill-style.md).
+For designed pages and reports, follow the [Forever Design System](references/skill-style.md).
 Use the [project icon](assets/icon.svg) for visual exports. Keep text-only results compact.
 Show the release, download, checksums and recovery path together.
