@@ -14,7 +14,7 @@ Classify evidence separately from confidence and lifecycle.
 
 | Class | Test |
 |---|---|
-| Observed | An inspected artifact directly establishes this narrow fact. |
+| Observed | An inspected artefact directly establishes this narrow fact. |
 | Attributed | An identified source asserts it without independent confirmation. |
 | Corroborated | Independent evidence establishes the same fact. |
 | Inferred | Evidence supports interpretation. Explain assumptions and alternatives. |
@@ -45,7 +45,7 @@ Cover disclosed clients, services, storage, hosting, authentication, payments, a
 Separate model training, fine-tuning, retrieval, and orchestration. Check model and vendor dependence.
 Assess evaluation quality, reproducibility, data rights, and intellectual property from published evidence.
 Limit cost, reliability, and differentiation claims to what evidence supports.
-Avoid probing systems or inspecting nonpublic infrastructure.
+Avoid probing systems or inspecting non-public infrastructure.
 
 ## Funding
 
