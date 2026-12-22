@@ -1,6 +1,8 @@
-# Open skills and offline apps
+# MUKT
 
-> Made for India, the USA, the UK, the EU and Singapore only. We do not offer it for use in any other place. This is a notice, not a licence term.
+Open skills and offline apps.
+
+> Made for India, the USA, the UK, the EU and Singapore only. We do not offer it for use in any other place. This notice does not change the MIT licence.
 
 [Try all five apps](https://open-builds.arbx.chatgpt.site) · [Download the catalogue](https://github.com/arbx10/mukt/raw/refs/heads/main/design/catalogue.html) · [Offline apps](apps/) · [Favstar Forever design files](design/)
 
@@ -24,7 +26,7 @@ Four portable skills and five offline apps. Start with any ZIP below.
 3. Open SKILL.md or place the folder in your compatible agent's skills directory.
 4. Inspect scripts before running them. Try the synthetic examples first.
 
-The Markdown workflows need no installation. Each ZIP includes its own MIT license.
+The Markdown workflows need no installation. Each ZIP includes its own MIT licence.
 Live research requires authorized sources. Monitoring requires a separate scheduler.
 No booking, workspace credentials, contact sync or hosted service comes bundled.
 KnotMemo supports fictional contacts only. Flight calculations accept whole-party INR cash in TSV.
@@ -72,16 +74,16 @@ Made by Raj Basu (Aparajit Basu).
 
 Free and open source, under the MIT licence. See [CREDITS.md](CREDITS.md).
 
-Made for India, the USA, the UK, the EU and Singapore only. We do not offer it for use in any other place. This is a notice, not a licence term.
+Made for India, the USA, the UK, the EU and Singapore only. We do not offer it for use in any other place. This notice does not change the MIT licence.
 <!-- credits:end -->
 
 ## Notice
 
-This is an independent project.
+MUKT is an independent project.
 It is not affiliated with, endorsed by or sponsored by OpenAI or Anthropic.
 ChatGPT and OpenAI are trade marks of OpenAI.
 Claude is a trade mark of Anthropic.
 
 ## Licence
 
-[MIT license](LICENSE). Free and open source.
+[MIT licence](LICENSE). Free and open source.

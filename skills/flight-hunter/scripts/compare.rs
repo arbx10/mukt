@@ -17,7 +17,7 @@ Offline only. No provider, freshness or availability checks.
 Use --template to generate UTF-8 TSV, preserving header and column order.
 Replace every example row. Keep seller names, sources and timestamps separately.
 Use a unique anonymous ID per quote. Do not include personal information.
-Evidence: manual (reviewed traveler entry) or demo (synthetic batch only).
+Evidence: manual (reviewed traveller entry) or demo (synthetic batch only).
 Other evidence stays unranked. Mark stale quotes expired.
 ROUTE: AAA-BBB@2030-01-01. Join return or multi-city legs with commas.
 One route by default. For alternatives, repeat --allow for EACH approved route.
@@ -27,8 +27,8 @@ Base includes tax. Enter only additional fees, bags, seat and ground costs.
 Use 0 for included or inapplicable charges. Use ? for unknowns.
 Set confirmed=yes only for eligible instant discounts absent from other prices.
 Flight and road minutes cover the full itinerary, excluding check-in buffers.
-Stops: highest number per leg. Bag limits: lowest per traveler and leg.
-Set first_row=yes only when confirmed for every traveler on every flight.
+Stops: highest number per leg. Bag limits: lowest per traveller and leg.
+Set first_row=yes only when confirmed for every traveller on every flight.
 Limits are inclusive. Budget covers seller payable, excluding ground.
 Verify fare rules, timing, passenger eligibility and all other constraints first.
 Use --demo alone to exercise the built-in example.";

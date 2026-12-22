@@ -9,7 +9,7 @@ description: Use when creating, updating, packaging or publishing apps and perso
 
 Apply [Favstar Forever](references/skill-style.md) to apps, icons and user-facing interfaces.
 
-Start with user requirements and existing licenses. Preserve public interfaces during upgrades.
+Start with user requirements and existing licences. Preserve public interfaces during upgrades.
 Use Erlang/OTP for chat applications. Use Rust for other application logic and tools.
 Keep skill instructions readable as Markdown. Isolate necessary platform adapters.
 Prefer small standard-library implementations, measured performance and low idle cost.
@@ -21,7 +21,7 @@ Make private integrations optional for public workflows. Include a working synth
 2. Reference that exact revision from an owner-only installation.
 3. Keep private settings, state, accounts, service endpoints and credentials outside public history.
 4. Deny unconfigured access by default. Never infer authorization from a URL.
-5. Exercise public behavior without accounts or private files. Test private integration separately.
+5. Exercise public behaviour without accounts or private files. Test private integration separately.
 6. Migrate private settings through explicit schema versions. Verify backups before switching.
 7. Verify owner-only access after changes. Report unknowns and preserve prior working state.
 

@@ -1,6 +1,6 @@
 ---
 name: knotmemo
-description: Preview fictional visiting cards and handwritten corrections, or convert synthetic fixtures between vCard, Google CSV and JSON. Use invented examples only.
+description: Preview fictional visiting cards and handwritten corrections. Convert synthetic fixtures between vCard, Google CSV and JSON. Use invented examples only.
 ---
 
 # KnotMemo

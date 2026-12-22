@@ -1,6 +1,6 @@
 # Freedom Grants
 
-> Made for India, the USA, the UK, the EU and Singapore only. We do not offer it for use in any other place. This is a notice, not a licence term.
+> Made for India, the USA, the UK, the EU and Singapore only. We do not offer it for use in any other place. This notice does not change the MIT licence.
 
 Open `index.html` directly in any modern browser. All sections work offline.
 
