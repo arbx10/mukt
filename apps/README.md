@@ -10,15 +10,15 @@ No hosted account or API key required. Use fictional examples only.
 | --- | --- | --- | --- |
 | [Founder Atlas](founder-atlas/) | Track evidence, revise claims and export JSON | [Try](https://open-builds.arbx.chatgpt.site/founder-atlas.html) | [ZIP](https://github.com/arbx10/mukt/raw/refs/heads/main/apps/downloads/founder-atlas.zip) |
 | [Freedom Grants](freedom-grants/) | Explore a fictional scholarship proposal and whitepaper | [Try](https://open-builds.arbx.chatgpt.site/freedom-grants.html) | [ZIP](https://github.com/arbx10/mukt/raw/refs/heads/main/apps/downloads/freedom-grants.zip) |
-| [KnotMemo](knotmemo/) | Review sample cards and export selected fields as vCards | [Try](https://open-builds.arbx.chatgpt.site/knotmemo.html) | [ZIP](https://github.com/arbx10/mukt/raw/refs/heads/main/apps/downloads/knotmemo.zip) |
-| [KnotMemo for chat](knotmemo-chat/) | Try the review widget and local Erlang MCP adapter | [Try](https://open-builds.arbx.chatgpt.site/knotmemo-chat.html) | [ZIP](https://github.com/arbx10/mukt/raw/refs/heads/main/apps/downloads/knotmemo-chat.zip) |
+| [NODO](nodo/) | Review sample cards and export selected fields as vCards | [Try](https://open-builds.arbx.chatgpt.site/knotmemo.html) | [ZIP](https://github.com/arbx10/mukt/raw/refs/heads/main/apps/downloads/nodo.zip) |
+| [NODO for chat](nodo-chat/) | Try the review widget and local Erlang MCP adapter | [Try](https://open-builds.arbx.chatgpt.site/knotmemo-chat.html) | [ZIP](https://github.com/arbx10/mukt/raw/refs/heads/main/apps/downloads/nodo-chat.zip) |
 | [Album Shelf](album-shelf/) | Discover and play eight original synthesized tracks | [Try](https://open-builds.arbx.chatgpt.site/album-shelf.html) | [ZIP](https://github.com/arbx10/mukt/raw/refs/heads/main/apps/downloads/album-shelf.zip) |
 
 ## Scope
 
 These standalone editions use fictional content and no live backends.
 Changes live in memory. Keep any local exports separate from distributed files.
-Founder Atlas exports unencrypted JSON. KnotMemo simulates card scans.
+Founder Atlas exports unencrypted JSON. NODO simulates card scans.
 Freedom Grants accepts no applications. Album Shelf synthesizes audio locally.
 The chat widget runs standalone or through a local Erlang/OTP 27+ adapter.
 It does not include a hosted ChatGPT integration.
@@ -30,11 +30,11 @@ Keep source files in UTF-8 with LF line endings.
 Replace `/*FOREVER*/` with all of `forever.css`, including its final newline.
 The stylesheet embeds Ubuntu. Keep `UBUNTU-LICENCE.txt` with redistributed copies.
 
-Founder Atlas, KnotMemo and Album Shelf also embed WebAssembly.
+Founder Atlas, NODO and Album Shelf also embed WebAssembly.
 Use Rust 1.100.1 with `wasm32-unknown-unknown` already installed for the reference build.
 Other compiler versions may produce different bytes.
 Replace `__WASM_BASE64__` with the compiled module’s unwrapped Base64.
-Freedom Grants and KnotMemo for chat only need the stylesheet step.
+Freedom Grants and NODO for chat only need the stylesheet step.
 The optional chat adapter targets Erlang/OTP 27 or later.
 
 ```sh

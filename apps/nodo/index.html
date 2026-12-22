@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#dce2e6">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' 'wasm-unsafe-eval'; style-src 'unsafe-inline'; font-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
-<title>KnotMemo · Fictional contact book</title>
+<title>NODO · Fictional contact book</title>
 <style>
 /* Forever Design System (FDS) | Web foundation */
 :root {
@@ -401,7 +401,7 @@ async function start(){
       const vcf=[0,1,2,3,4,5].map(key=>text(id,key,2,mask)).join('');
       const a=document.createElement('a');
       a.href=URL.createObjectURL(new Blob([vcf],{type:'text/vcard;charset=utf-8'}));
-      a.download='KnotMemo-sample-'+(id+1)+'.vcf';
+      a.download='nodo-sample-'+(id+1)+'.vcf';
       document.body.appendChild(a);a.click();a.remove();
       setTimeout(()=>URL.revokeObjectURL(a.href),15000);
       notice(mask?'VCF prepared with selected details.':'Name-only VCF prepared.');

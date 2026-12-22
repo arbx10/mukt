@@ -1,4 +1,4 @@
-# KnotMemo for chat
+# NODO for chat
 
 > Made for India, the USA, the UK, the EU and Singapore only. We do not offer it for use in any other place. This notice does not change the MIT licence.
 
@@ -36,8 +36,8 @@ Use Erlang/OTP 27 or later with its built-in JSON module.
 From this directory run the self-test, then start the local stdio adapter.
 
 ```sh
-escript knotmemo.escript --test
-escript knotmemo.escript
+escript nodo.escript --test
+escript nodo.escript
 ```
 
 Use a local MCP client supporting stdio. Pass the absolute script path to escript.

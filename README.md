@@ -12,7 +12,7 @@ Four portable skills and five offline apps. Start with any ZIP below.
 | --- | --- | --- |
 | <img src="skills/flight-hunter/assets/icon.svg" width="24" height="24" alt=""> [Flight Hunter](skills/flight-hunter/SKILL.md) | Compare fares and journey costs offline | [ZIP](https://github.com/arbx10/mukt/raw/refs/heads/main/downloads/flight-hunter.zip) |
 | <img src="skills/live-flight-hunter/assets/icon.svg" width="24" height="24" alt=""> [Live Flight Hunter](skills/live-flight-hunter/SKILL.md) | Recheck live fares and define expiring alerts | [ZIP](https://github.com/arbx10/mukt/raw/refs/heads/main/downloads/live-flight-hunter.zip) |
-| <img src="skills/knotmemo/assets/icon.svg" width="24" height="24" alt=""> [KnotMemo](skills/knotmemo/SKILL.md) | Convert fictional contacts between vCard, JSON and CSV | [ZIP](https://github.com/arbx10/mukt/raw/refs/heads/main/downloads/knotmemo.zip) |
+| <img src="skills/nodo/assets/icon.svg" width="24" height="24" alt=""> [NODO](skills/nodo/SKILL.md) | Convert fictional contacts between vCard, JSON and CSV | [ZIP](https://github.com/arbx10/mukt/raw/refs/heads/main/downloads/nodo.zip) |
 | <img src="skills/maintain-open-core/assets/icon.svg" width="24" height="24" alt=""> [Maintain Open Core](skills/maintain-open-core/SKILL.md) | Build public software with private settings | [ZIP](https://github.com/arbx10/mukt/raw/refs/heads/main/downloads/maintain-open-core.zip) |
 
 ## Offline apps
@@ -29,7 +29,7 @@ Four portable skills and five offline apps. Start with any ZIP below.
 The Markdown workflows need no installation. Each ZIP includes its own MIT licence.
 Live research requires authorized sources. Monitoring requires a separate scheduler.
 No booking, workspace credentials, contact sync or hosted service comes bundled.
-KnotMemo supports fictional contacts only. Flight calculations accept whole-party INR cash in TSV.
+NODO supports fictional contacts only. Flight calculations accept whole-party INR cash in TSV.
 Legacy JSON fare files need explicit field conversion.
 
 ## Rebuild and check
@@ -41,7 +41,7 @@ The three utilities use only the standard library. No registry downloads are nee
 ```sh
 set -eu
 tmp="$(mktemp -d)"
-for f in skills/flight-hunter/scripts/compare.rs skills/knotmemo/scripts/contacts.rs skills/maintain-open-core/scripts/package.rs
+for f in skills/flight-hunter/scripts/compare.rs skills/nodo/scripts/contacts.rs skills/maintain-open-core/scripts/package.rs
 do
   rustc --edition=2021 -Dwarnings --test "$f" -o "$tmp/test"
   "$tmp/test"
