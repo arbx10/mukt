@@ -2,7 +2,7 @@
 %% SPDX-License-Identifier: MIT
 %% Local JSON-RPC over standard input and output. Requires Erlang/OTP 27+.
 -mode(compile).
--define(URI, <<"ui://knotmemo/review-v1.html">>).
+-define(URI, <<"ui://nodo/review-v1.html">>).
 -define(MIME, <<"text/html;profile=mcp-app">>).
 main(Args) ->
     Path=filename:join(filename:dirname(escript:script_name()),"index.html"),
@@ -46,7 +46,7 @@ handle(_,_) -> failure(null,-32600,<<"Invalid request">>).
 
 request(<<"initialize">>,_,_) ->
     #{protocolVersion => <<"2025-11-25">>, capabilities => #{tools => #{}, resources => #{}},
-      serverInfo => #{name => <<"knotmemo-sample">>, version => <<"1.0.0">>}};
+      serverInfo => #{name => <<"nodo-sample">>, version => <<"1.0.0">>}};
 request(<<"ping">>,_,_) -> #{};
 request(<<"resources/list">>,_,_) ->
     #{resources => [#{uri => ?URI, name => <<"Fictional card">>, mimeType => ?MIME}]};
@@ -77,7 +77,7 @@ sample(Choice) ->
         <<"work">> -> <<"Fictional card. Mira Sample, Design lead, Example Studio, mira@example.com. Phone excluded by default.">>
     end,
     #{content => [#{type => <<"text">>,text => Text}],
-      structuredContent => #{demo => <<"knotmemo-v1">>,preset => Choice},
+      structuredContent => #{demo => <<"nodo-v1">>,preset => Choice},
       '_meta' => #{'openai/outputTemplate' => ?URI}}.
 
 test(Html) ->

@@ -1,4 +1,4 @@
-//! KnotMemo's closed set of fictional fixtures and export rules.
+//! NODO's closed set of fictional fixtures and export rules.
 #![cfg_attr(not(test), no_std)]
 
 #[cfg(not(test))]
