@@ -40,6 +40,6 @@ The command reads TSV. Convert legacy JSON fields explicitly before use.
 
 ## Visual output
 
-For designed pages and reports, follow [Favstar Forever](references/skill-style.md).
+For designed pages and reports, follow the [Forever Design System](references/skill-style.md).
 Use the [project icon](assets/icon.svg) for visual exports. Keep text-only results compact.
 Align total costs, journey times and baggage by route. Mark unknown costs explicitly.
