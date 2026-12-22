@@ -9,7 +9,7 @@ main(Args) ->
     {ok, Html}=file:read_file(Path),
     case Args of
         ["--test"] -> test(Html);
-        [] -> io:setopts(standard_io,[binary,{encoding,latin1}]), loop(Html);
+        [] -> io:setopts(standard_io,[binary,{encoding,unicode}]), loop(Html);
         _ -> halt(2)
     end.
 

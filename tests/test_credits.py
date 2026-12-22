@@ -25,6 +25,12 @@ OLD_ZIPS = {
     os.path.join('apps', 'downloads', 'knotmemo.zip'): os.path.join('apps', 'downloads', 'nodo.zip'),
     os.path.join('apps', 'downloads', 'knotmemo-chat.zip'): os.path.join('apps', 'downloads', 'nodo-chat.zip'),
 }
+# Old folder pages stay too. Each one links to its NODO folder.
+OLD_PAGES = {
+    os.path.join('skills', 'knotmemo', 'SKILL.md'): '../nodo/SKILL.md',
+    os.path.join('apps', 'knotmemo', 'README.md'): '../nodo/',
+    os.path.join('apps', 'knotmemo-chat', 'README.md'): '../nodo-chat/',
+}
 
 
 def read(path):
@@ -100,17 +106,14 @@ class Credits(unittest.TestCase):
         self.assertIn('free of charge, to any person', licence)
 
     def test_app_footers(self):
-        """Each app footer is written by hand. It must still match credits.json."""
+        """Each app footer, and the catalogue's, is written by hand. It must still match credits.json."""
         c = C.load()
         apps = [d for d in C.folders() if d.split(os.sep)[0] == 'apps']
         self.assertTrue(apps)
         lines = (c['places'], 'Made by %s.' % c['name'])
-        stale = []
-        for d in apps:
-            for page in ('index.template.html', 'index.html'):
-                text = read(os.path.join(ROOT, d, page))
-                if not all(line in text for line in lines):
-                    stale.append(os.path.join(d, page))
+        pages = [os.path.join(d, page) for d in apps for page in ('index.template.html', 'index.html')]
+        pages.append(os.path.join('design', 'catalogue.html'))
+        stale = [p for p in pages if not all(line in read(os.path.join(ROOT, p)) for line in lines)]
         self.assertEqual(stale, [], 'edit these footers to match credits.json, then rebuild each page')
 
     def test_empty_places_drops(self):
@@ -151,6 +154,12 @@ class Packs(unittest.TestCase):
         for old, new in OLD_ZIPS.items():
             with open(os.path.join(ROOT, old), 'rb') as a, open(os.path.join(ROOT, new), 'rb') as b:
                 self.assertEqual(a.read(), b.read(), 'copy %s over %s' % (new, old))
+
+    def test_old_pages_point_to_nodo(self):
+        for old, link in OLD_PAGES.items():
+            page = os.path.join(ROOT, old)
+            self.assertIn('](%s)' % link, read(page), old)
+            self.assertTrue(os.path.exists(os.path.join(os.path.dirname(page), link)), old)
 
 
 if __name__ == '__main__':
