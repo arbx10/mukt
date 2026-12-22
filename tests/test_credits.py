@@ -19,6 +19,12 @@ sys.path.insert(0, os.path.join(ROOT, 'tools'))
 import credits as C   # noqa: E402
 
 HOLDER = 'Copyright (c) 2026 Aparajit Basu'
+# Old KnotMemo links must keep working. Each old ZIP is a copy of its NODO ZIP.
+OLD_ZIPS = {
+    os.path.join('downloads', 'knotmemo.zip'): os.path.join('downloads', 'nodo.zip'),
+    os.path.join('apps', 'downloads', 'knotmemo.zip'): os.path.join('apps', 'downloads', 'nodo.zip'),
+    os.path.join('apps', 'downloads', 'knotmemo-chat.zip'): os.path.join('apps', 'downloads', 'nodo-chat.zip'),
+}
 
 
 def read(path):
@@ -133,12 +139,18 @@ class Packs(unittest.TestCase):
         zips = glob.glob(os.path.join(ROOT, 'downloads', '*.zip')) + glob.glob(os.path.join(ROOT, 'apps', 'downloads', '*.zip'))
         self.assertTrue(zips)
         for z in zips:
-            name = os.path.basename(z)[:-4]
+            rel = os.path.relpath(z, ROOT)
+            name = os.path.basename(OLD_ZIPS.get(rel, rel))[:-4]
             with zipfile.ZipFile(z) as f:
                 for extra in ('CREDITS.md', 'LICENSE'):
                     member = '%s/%s' % (name, extra)
                     self.assertIn(member, f.namelist(), z)
                     self.assertEqual(f.read(member).decode('utf-8'), read(os.path.join(ROOT, extra)), member)
+
+    def test_old_zips_match(self):
+        for old, new in OLD_ZIPS.items():
+            with open(os.path.join(ROOT, old), 'rb') as a, open(os.path.join(ROOT, new), 'rb') as b:
+                self.assertEqual(a.read(), b.read(), 'copy %s over %s' % (new, old))
 
 
 if __name__ == '__main__':
