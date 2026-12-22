@@ -12,7 +12,7 @@ No hosted account or API key required. Use fictional examples only.
 | [Freedom Grants](freedom-grants/) | Explore a fictional scholarship proposal and whitepaper | [Try](https://open-builds.arbx.chatgpt.site/freedom-grants.html) | [ZIP](https://github.com/arbx10/mukt/raw/refs/heads/main/apps/downloads/freedom-grants.zip) |
 | [NODO](nodo/) | Review sample cards and export selected fields as vCards | [Try](https://open-builds.arbx.chatgpt.site/knotmemo.html) | [ZIP](https://github.com/arbx10/mukt/raw/refs/heads/main/apps/downloads/nodo.zip) |
 | [NODO for chat](nodo-chat/) | Try the review widget and local Erlang MCP adapter | [Try](https://open-builds.arbx.chatgpt.site/knotmemo-chat.html) | [ZIP](https://github.com/arbx10/mukt/raw/refs/heads/main/apps/downloads/nodo-chat.zip) |
-| [Album Shelf](album-shelf/) | Discover and play eight original synthesized tracks | [Try](https://open-builds.arbx.chatgpt.site/album-shelf.html) | [ZIP](https://github.com/arbx10/mukt/raw/refs/heads/main/apps/downloads/album-shelf.zip) |
+| [Album Shelf](album-shelf/) | Discover and play eight original synthesized tracks | [Try](https://open-builds.arbx.chatgpt.site/#apps) | [ZIP](https://github.com/arbx10/mukt/raw/refs/heads/main/apps/downloads/album-shelf.zip) |
 
 KnotMemo is now NODO. Old KnotMemo ZIP links still work and give the NODO ZIPs.
 
