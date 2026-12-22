@@ -1,6 +1,7 @@
 """Credits tests. Standard library only. Run: python3 -m unittest discover -s tests
 
 credits.json is the one source. CREDITS.md, its folder copies and the README block must match it.
+Each app page and template footer must show the places notice and name.
 Every shipped ZIP must carry CREDITS.md and LICENSE, equal to the repo root copies.
 """
 import glob
@@ -87,10 +88,24 @@ class Credits(unittest.TestCase):
         self.assertTrue(c['places'])
         for place in ('India', 'USA', 'UK', 'EU', 'Singapore'):
             self.assertIn(place, c['places'], place)
-        self.assertIn('not a licence term', c['places'])
+        self.assertIn('does not change the MIT licence', c['places'])
         licence = read(os.path.join(ROOT, 'LICENSE'))
         self.assertNotIn(c['places'], licence)
         self.assertIn('free of charge, to any person', licence)
+
+    def test_app_footers(self):
+        """Each app footer is written by hand. It must still match credits.json."""
+        c = C.load()
+        apps = [d for d in C.folders() if d.split(os.sep)[0] == 'apps']
+        self.assertTrue(apps)
+        lines = (c['places'], 'Made by %s.' % c['name'])
+        stale = []
+        for d in apps:
+            for page in ('index.template.html', 'index.html'):
+                text = read(os.path.join(ROOT, d, page))
+                if not all(line in text for line in lines):
+                    stale.append(os.path.join(d, page))
+        self.assertEqual(stale, [], 'edit these footers to match credits.json, then rebuild each page')
 
     def test_empty_places_drops(self):
         c = dict(C.load(), places='')
