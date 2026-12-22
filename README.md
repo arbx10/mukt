@@ -70,6 +70,8 @@ Read [release and recovery](skills/maintain-open-core/references/release.md) for
 
 Made by Raj Basu (Aparajit Basu).
 
+Raj is a pretty weird and goofy guy. Raj keeps trying different things: daydreaming, design, business and building silly little things. Raj keeps having good luck.
+
 - LinkedIn: <https://www.linkedin.com/in/rajbasu>
 
 Free and open source, under the MIT licence. See [CREDITS.md](CREDITS.md).
