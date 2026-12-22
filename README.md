@@ -15,6 +15,8 @@ Four portable skills and five offline apps. Start with any ZIP below.
 | <img src="skills/nodo/assets/icon.svg" width="24" height="24" alt=""> [NODO](skills/nodo/SKILL.md) | Convert fictional contacts between vCard, JSON and CSV | [ZIP](https://github.com/arbx10/mukt/raw/refs/heads/main/downloads/nodo.zip) |
 | <img src="skills/maintain-open-core/assets/icon.svg" width="24" height="24" alt=""> [Maintain Open Core](skills/maintain-open-core/SKILL.md) | Build public software with private settings | [ZIP](https://github.com/arbx10/mukt/raw/refs/heads/main/downloads/maintain-open-core.zip) |
 
+KnotMemo is now NODO. Old KnotMemo ZIP links still work and give the NODO ZIPs.
+
 ## Offline apps
 
 [Download five standalone apps with source](apps/README.md). Extract any ZIP and open index.html.
