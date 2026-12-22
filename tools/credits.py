@@ -5,6 +5,7 @@ Python 3 standard library only. credits.json at the repo root is the one source.
 Every skill and app folder with a LICENSE gets the same CREDITS.md, so each ZIP carries it.
 An empty "phone" drops the phone line everywhere.
 An empty "places" drops the places notice everywhere.
+An empty "about" drops the line under "Made by" in README.md.
 
 Usage: python3 tools/credits.py          write every file
        python3 tools/credits.py --check  exit 1 when any file is out of step
@@ -18,12 +19,13 @@ ROOT = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)),
 START = '<!-- credits:start (made by tools/credits.py from credits.json, do not edit) -->'
 END = '<!-- credits:end -->'
 FIELDS = ('name', 'full_name', 'linkedin', 'email', 'phone', 'places')
+README_FIELDS = ('about',)  # shown in the README block only
 
 
 def load(root=ROOT):
     with open(os.path.join(root, 'credits.json'), encoding='utf-8') as f:
         data = json.load(f)
-    for k in FIELDS:
+    for k in FIELDS + README_FIELDS:
         data.setdefault(k, '')
         if not isinstance(data[k], str):
             raise ValueError('credits.json: %s must be text' % k)
@@ -68,6 +70,8 @@ def render_credits(c):
 def render_block(c):
     out = [START, '## Credits', '',
            'Made by %s.' % who(c), '']
+    if c['about']:
+        out += [c['about'], '']
     out += contact_lines(c)
     out += ['', 'Free and open source, under the MIT licence. See [CREDITS.md](CREDITS.md).']
     if c['places']:
