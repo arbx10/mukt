@@ -2,17 +2,17 @@
 
 > Made for India, the USA, the UK, the EU and Singapore only. We do not offer it for use in any other place. This notice does not change the MIT licence.
 
-[Try all five apps online](https://open-builds.arbx.chatgpt.site). Or download any archive and extract it. Open index.html in a modern browser.
+[Try all five apps online](https://arbx10.github.io/favstar-christmas/apps/). Or download any archive and extract it. Open index.html in a modern browser.
 Each archive includes the working page, editable source, instructions and licences.
 No hosted account or API key required. Use fictional examples only.
 
 | Source | Features | Preview | Download |
 | --- | --- | --- | --- |
-| [Founder Atlas](founder-atlas/) | Track evidence, revise claims and export JSON | [Try](https://open-builds.arbx.chatgpt.site/founder-atlas.html) | [ZIP](https://github.com/arbx10/mukt/raw/refs/heads/main/apps/downloads/founder-atlas.zip) |
-| [Freedom Grants](freedom-grants/) | Explore a fictional scholarship proposal and whitepaper | [Try](https://open-builds.arbx.chatgpt.site/freedom-grants.html) | [ZIP](https://github.com/arbx10/mukt/raw/refs/heads/main/apps/downloads/freedom-grants.zip) |
-| [NODO](nodo/) | Review sample cards and export selected fields as vCards | [Try](https://open-builds.arbx.chatgpt.site/knotmemo.html) | [ZIP](https://github.com/arbx10/mukt/raw/refs/heads/main/apps/downloads/nodo.zip) |
-| [NODO for chat](nodo-chat/) | Try the review widget and local Erlang MCP adapter | [Try](https://open-builds.arbx.chatgpt.site/knotmemo-chat.html) | [ZIP](https://github.com/arbx10/mukt/raw/refs/heads/main/apps/downloads/nodo-chat.zip) |
-| [Album Shelf](album-shelf/) | Discover and play eight original synthesized tracks | [Try](https://open-builds.arbx.chatgpt.site/#apps) | [ZIP](https://github.com/arbx10/mukt/raw/refs/heads/main/apps/downloads/album-shelf.zip) |
+| [Founder Atlas](founder-atlas/) | Track evidence, revise claims and export JSON | [Try](https://arbx10.github.io/favstar-christmas/apps/founder-atlas.html) | [ZIP](https://github.com/arbx10/mukt/raw/refs/heads/main/apps/downloads/founder-atlas.zip) |
+| [Freedom Grants](freedom-grants/) | Explore a fictional scholarship proposal and whitepaper | [Try](https://arbx10.github.io/favstar-christmas/apps/freedom-grants.html) | [ZIP](https://github.com/arbx10/mukt/raw/refs/heads/main/apps/downloads/freedom-grants.zip) |
+| [NODO](nodo/) | Review sample cards and export selected fields as vCards | [Try](https://arbx10.github.io/favstar-christmas/apps/nodo.html) | [ZIP](https://github.com/arbx10/mukt/raw/refs/heads/main/apps/downloads/nodo.zip) |
+| [NODO for chat](nodo-chat/) | Try the review widget and local Erlang MCP adapter | [Try](https://arbx10.github.io/favstar-christmas/apps/nodo-chat.html) | [ZIP](https://github.com/arbx10/mukt/raw/refs/heads/main/apps/downloads/nodo-chat.zip) |
+| [Album Shelf](album-shelf/) | Discover and play eight original synthesized tracks | [Try](https://arbx10.github.io/favstar-christmas/apps/album-shelf.html) | [ZIP](https://github.com/arbx10/mukt/raw/refs/heads/main/apps/downloads/album-shelf.zip) |
 
 KnotMemo is now NODO. Old KnotMemo ZIP links still work and give the NODO ZIPs.
 
