@@ -38,7 +38,7 @@ Notify on first qualifying observation, new crossing or requested material chang
 Never treat unknown prices as zero or outages as savings.
 Retain only authorized minimum state. Keep alert history out of public examples.
 For price alerts, include itinerary, verified total, restrictions, source and timestamp.
-Never reserve, book or pay. Never ask for passport numbers or payment details. If the user shares one anyway, do not use it or repeat it. Do not send external notifications without explicit authorization.
+Never reserve, book or pay. Never ask for booking references, passport numbers or payment details. If the user shares one anyway, do not use it or repeat it. Do not send external notifications without explicit authorization.
 An alert sent to another person may fall under anti-spam law.
 
 ## Visual output

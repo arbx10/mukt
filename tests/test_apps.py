@@ -53,7 +53,9 @@ class Build(unittest.TestCase):
 # Calls that would reach the network or keep data in the browser.
 CALLS = (r'\bfetch\s*\(', r'\bXMLHttpRequest\b', r'\bWebSocket\b', r'\bEventSource\b', r'\bsendBeacon\b',
          r'\blocalStorage\b', r'\bsessionStorage\b', r'\bindexedDB\b', r'\bdocument\s*\.\s*cookie\b',
-         r'\bcookieStore\b', r'\bcaches\b', r'\bserviceWorker\b', r'\bimportScripts\b', r'\bimport\s*\(')
+         r'\bcookieStore\b', r'\bcaches\b', r'\bserviceWorker\b', r'\bimportScripts\b', r'\bimport\s*\(',
+         r'\bRTCPeerConnection\b', r'\bwindow\s*\.\s*open\s*\(', r'\blocation\s*\.\s*(?:assign|replace)\s*\(',
+         r'\blocation(?:\s*\.\s*href)?\s*=(?!=)')
 # The only web addresses in any page. Neither is ever loaded.
 ADDRESSES = {
     'http://www.w3.org/2000/svg',  # the name of the SVG format, on the Freedom Grants drawing
@@ -70,6 +72,11 @@ class Reader(html.parser.HTMLParser):
     def handle_starttag(self, tag, attrs):
         self.inside = tag
         self.links += [value or '' for name, value in attrs if name in LINKS]
+        # A frame, an embedded page or a timed redirect could load something else.
+        if tag in ('iframe', 'frame', 'object', 'embed') or any(name == 'srcdoc' for name, value in attrs):
+            self.links.append('<%s>' % tag)
+        if tag == 'meta' and any(name == 'http-equiv' and (value or '').lower() == 'refresh' for name, value in attrs):
+            self.links.append('meta refresh')
         self.styles += ''.join(value or '' for name, value in attrs if name == 'style')
         self.scripts += ''.join('\n%s' % value for name, value in attrs if name.startswith('on'))
 
@@ -116,11 +123,14 @@ class Offline(unittest.TestCase):
     def test_the_check_sees_each_kind(self):
         calls = ("fetch('x')", 'new XMLHttpRequest', 'new WebSocket(x)', 'new EventSource(x)', 'navigator.sendBeacon(x)',
                  'localStorage.x=1', 'sessionStorage.x=1', 'indexedDB.open(x)', 'document.cookie=1', 'cookieStore.set(x)',
-                 'caches.open(x)', 'navigator.serviceWorker', 'importScripts(x)', 'import(x)', "a.src='x.png'")
+                 'caches.open(x)', 'navigator.serviceWorker', 'importScripts(x)', 'import(x)', "a.src='x.png'",
+                 'new RTCPeerConnection()', "window.open('x')", "location.assign('x')", "location.replace('x')",
+                 "location.href='x'", "location='x'")
         bad = ['<script>%s</script>' % call for call in calls]
         bad += ['<button onclick="%s">x</button>' % calls[0], '<script src="x.js"></script>', '<img src="//example.com/x">',
                 '<link href="http://example.com/x.css">', '<style>a{background:url(x.png)}</style>',
-                '<style>@import "x.css"</style>', '<p>https://example.com/other</p>']
+                '<style>@import "x.css"</style>', '<p>https://example.com/other</p>',
+                '<meta http-equiv="refresh" content="0;url=x">', '<iframe srcdoc="x"></iframe>', '<embed>']
         for page in bad:
             self.assertNotEqual(reaches_out(page), [], page)
         self.assertEqual(reaches_out('<a href="#top">x</a><script>a.href=URL.createObjectURL(b)</script>'), [])
