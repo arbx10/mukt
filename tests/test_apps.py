@@ -15,6 +15,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
+import time
 import unittest
 
 ROOT = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
@@ -170,6 +171,33 @@ class Adapter(unittest.TestCase):
         self.assertEqual(run.returncode, 0)
 
 
+class Backpressure(Adapter):
+    """A client that never reads its replies must not fill the adapter's memory."""
+    test_self_test = test_long_lines_are_refused = None
+
+    @unittest.skipIf(os.name == 'nt', 'needs POSIX pipes')
+    def test_a_stalled_client_is_held_back(self):
+        ping, limit = b'{"jsonrpc":"2.0","method":"ping","id":1}\n' * 1500, 8 * 1024 * 1024
+        run = subprocess.Popen(self.command, stdin=subprocess.PIPE, stdout=subprocess.PIPE)
+        try:
+            os.set_blocking(run.stdin.fileno(), False)
+            sent, moved = 0, time.monotonic()
+            while sent < limit and time.monotonic() - moved < 4:
+                try:
+                    sent += os.write(run.stdin.fileno(), ping)
+                    moved = time.monotonic()
+                except BlockingIOError:
+                    time.sleep(0.05)
+            self.assertIsNone(run.poll())
+            self.assertGreater(sent, 0)
+            self.assertLess(sent, limit)
+        finally:
+            run.kill()
+            run.stdout.close()
+            run.stdin.close()
+            run.wait()
+
+
 class Pages(unittest.TestCase):
     def test_nodo_sort_button_says_what_it_shows(self):
         page = read('apps', 'nodo', 'index.html').decode('utf-8')
@@ -188,6 +216,11 @@ class Pages(unittest.TestCase):
         card = page[page.index("$('profile').innerHTML="):page.index("const boxes=")]
         self.assertEqual(re.findall(r'<(h[1-6])', card), ['h1', 'h2'])
         self.assertIn('<h1 id="name" tabindex="-1">', card)
+
+    def test_founder_atlas_tabs_skip_no_heading_level(self):
+        for name in ('index.template.html', 'index.html'):
+            page = read('apps', 'founder-atlas', name).decode('utf-8')
+            self.assertNotRegex(page, r'<h[3-6]')
 
     def test_founder_atlas_landmarks(self):
         page = read('apps', 'founder-atlas', 'index.html').decode('utf-8')
@@ -214,7 +247,7 @@ class Fill(unittest.TestCase):
         self.root, self.wasm = os.path.join(temp.name, 'tree'), os.path.join(temp.name, 'wasm')
         os.mkdir(self.root)
         os.mkdir(self.wasm)
-        for name in ('apps', 'downloads', 'tools'):
+        for name in ('apps', 'downloads', 'manifests', 'skills', 'tools'):
             shutil.copytree(os.path.join(ROOT, name), os.path.join(self.root, name))
         shutil.copy(os.path.join(ROOT, 'SHA256SUMS'), self.root)
         for core in glob.glob(os.path.join(ROOT, 'apps', '*', 'core.rs')):

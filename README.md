@@ -62,6 +62,17 @@ done
 sha256sum -c SHA256SUMS
 ```
 
+After editing a skill, copy its new ZIP over the one in `downloads`. For NODO, copy it to `knotmemo.zip` too.
+Then run `sh tools/build-apps.sh`. It refuses any skill ZIP that differs from its folder.
+Run the Python tests last:
+
+```sh
+python3 -m unittest discover -s tests
+```
+
+A skipped rebuild test means that Rust 1.100.1 is missing. Then nothing has tied `core.rs` to its WebAssembly.
+Do not release on a skip. The chat adapter tests need Erlang/OTP 27 or later.
+
 ## Contribute
 
 Use synthetic fixtures and small focused changes. Update tests and manifests together.

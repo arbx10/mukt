@@ -117,6 +117,17 @@ class Credits(unittest.TestCase):
         stale = [p for p in pages if not all(line in read(os.path.join(ROOT, p)) for line in lines)]
         self.assertEqual(stale, [], 'edit these footers to match credits.json, then rebuild each page')
 
+    def test_readme_notices(self):
+        """Each README notice near the top is written by hand too."""
+        line = '\n> %s\n' % C.load()['places']
+        paths = ['README.md', os.path.join('apps', 'README.md'), os.path.join('design', 'README.md')]
+        paths += [os.path.join(d, 'README.md') for d in C.folders() if d.split(os.sep)[0] == 'apps']
+        self.assertEqual(len(paths), 8)
+        for path in paths:
+            text = read(os.path.join(ROOT, path))
+            self.assertIn(line, text[:1500], path)
+            self.assertEqual(text.count('Made for India'), text.count(C.load()['places']), path)
+
     def test_empty_places_drops(self):
         c = dict(C.load(), places='')
         for text in (C.render_credits(c), C.render_block(c)):

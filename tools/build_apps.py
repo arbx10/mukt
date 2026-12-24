@@ -4,6 +4,8 @@ Python 3 standard library only. tools/build-apps.sh compiles the cores, then run
 Each ZIP holds one app folder in name order, with fixed times and modes.
 Compressed bytes depend on the zlib inside Python, so they can differ between machines.
 So a ZIP that already holds the right files is kept as it is.
+Skill ZIPs come from the Rust packager. This tool never makes them.
+It signs one only when every byte is what the packager makes from its folder.
 
 Usage: python3 tools/build_apps.py WASM_DIR [--check]
 """
@@ -93,6 +95,32 @@ def holds(raw, files):
     return container(items) == raw
 
 
+def stored(files):
+    """Return the ZIP that skills/maintain-open-core/scripts/package.rs makes: stored, no host details."""
+    data, index = b'', b''
+    for name, body in files:
+        name = name.encode('ascii')
+        common = struct.pack('<HHHHHIIIHH', 20, 0, 0, 0, 33, zlib.crc32(body), len(body), len(body), len(name), 0)
+        index += b'PK\1\2' + struct.pack('<H', 20) + common + bytes(10) + struct.pack('<I', len(data)) + name
+        data += b'PK\3\4' + common + name + body
+    return data + index + b'PK\5\6' + struct.pack('<HHHHIIH', 0, 0, len(files), len(files), len(index), len(data), 0)
+
+
+def skill_zips(root):
+    """Return the skill ZIPs as {name: bytes}. Stop at any that differs from its folder."""
+    zips = {}
+    for path in sorted(glob.glob(os.path.join(root, 'downloads', '*.zip'))):
+        name = os.path.basename(path)[:-4]
+        skill = OLD.get(name, name)
+        listed = read(os.path.join(root, 'manifests', skill + '.txt'))
+        need(listed is not None, 'downloads/%s.zip: no manifest' % name)
+        files = [('%s/%s' % (skill, n), read(os.path.join(root, 'skills', skill, n))) for n in sorted(listed.decode('ascii').split())]
+        need(all(body is not None for _, body in files), 'downloads/%s.zip: a listed file is missing' % name)
+        zips[name + '.zip'] = read(path)
+        need(zips[name + '.zip'] == stored(files), 'downloads/%s.zip differs from its folder. Pack it again, as in README.md' % name)
+    return zips
+
+
 def sums(zips):
     return ''.join('%s  downloads/%s\n' % (hashlib.sha256(zips[n]).hexdigest(), n) for n in sorted(zips)).encode('ascii')
 
@@ -124,8 +152,7 @@ def build(root, wasm_dir):
     for name in zips:
         out['apps/downloads/' + name] = zips[name]
     out['apps/SHA256SUMS'] = sums(zips)
-    skills = glob.glob(os.path.join(root, 'downloads', '*.zip'))
-    out['SHA256SUMS'] = sums({os.path.basename(p): read(p) for p in skills})
+    out['SHA256SUMS'] = sums(skill_zips(root))
     return out
 
 

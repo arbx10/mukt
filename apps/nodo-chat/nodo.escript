@@ -12,28 +12,56 @@ main(Args) ->
     case Args of
         ["--test"] -> test(Html);
         [] -> io:setopts(standard_io,[binary,{encoding,unicode}]),
-            loop(open_port({fd,0,1},[in,binary,eof,{line,?MAX}]),Html);
+            loop({input(),<<>>},Html);
         _ -> halt(2)
     end.
 
+%% Read standard input only when the last request is done, so a fast client cannot fill memory.
+%% prim_file is internal to OTP. If it ever changes, a port reads instead, without that limit.
+input() ->
+    try prim_file:file_desc_to_ref(0,[raw,read,binary]) of
+        {ok,File} -> {file,File};
+        _ -> port()
+    catch _:_ -> port() end.
+port() -> {port,open_port({fd,0,1},[in,stream,binary,eof])}.
+more({file,File}=In) ->
+    case prim_file:read(File,?MAX) of
+        {ok,Data} -> Data;
+        eof -> eof;
+        {error,eagain} -> timer:sleep(10), more(In);
+        {error,_} -> eof
+    end;
+more({port,Port}) ->
+    receive {Port,{data,Data}} -> Data; {Port,eof} -> self() ! {Port,eof}, eof end.
+
 %% One line of at most ?MAX bytes. The rest of a longer line is dropped as it arrives.
-line(Port) ->
-    receive
-        {Port,{data,{eol,Line}}} -> Line;
-        {Port,{data,{noeol,Part}}} -> rest(Port,Part);
-        {Port,eof} -> eof
+line({In,Held}) -> line(In,Held).
+line(In,Held) ->
+    case binary:split(Held,<<"\n">>) of
+        [Line,Left] when byte_size(Line) =< ?MAX -> {Line,{In,Left}};
+        [_,Left] -> {too_long,{In,Left}};
+        [_] when byte_size(Held) > ?MAX -> skip(In);
+        [_] ->
+            case more(In) of
+                eof when Held =:= <<>> -> eof;
+                eof -> {Held,{In,<<>>}};
+                Data -> line(In,<<Held/binary,Data/binary>>)
+            end
     end.
-rest(Port,Part) ->
-    receive
-        {Port,{data,{eol,_}}} -> too_long;
-        {Port,{data,{noeol,_}}} -> rest(Port,too_long);
-        {Port,eof} -> self() ! {Port,eof}, Part
+skip(In) ->
+    case more(In) of
+        eof -> {too_long,{In,<<>>}};
+        Data ->
+            case binary:split(Data,<<"\n">>) of
+                [_,Left] -> {too_long,{In,Left}};
+                [_] -> skip(In)
+            end
     end.
 
-loop(Port,Html) ->
-    case line(Port) of
+loop(From,Html) ->
+    case line(From) of
         eof -> ok;
-        Line ->
+        {Line,Next} ->
             Reply = case Line of
                 too_long -> failure(null,-32600,<<"Request too large">>);
                 _ ->
@@ -44,7 +72,7 @@ loop(Port,Html) ->
                 silent -> ok;
                 _ -> io:put_chars(standard_io,[json:encode(Reply),10])
             end,
-            loop(Port,Html)
+            loop(Next,Html)
     end.
 
 failure(Id,Code,Msg) -> #{jsonrpc => <<"2.0">>, id => Id, error => #{code => Code, message => Msg}}.
@@ -105,7 +133,8 @@ test(Html) ->
     {bad,-32602,_}=request(<<"tools/call">>,M#{<<"arguments">> => #{<<"extra">> => true}},Html),
     silent=handle(#{<<"jsonrpc">> => <<"2.0">>,<<"method">> => <<"notifications/initialized">>},Html),
     P=make_ref(),
-    [self() ! {P,X} || X <- [{data,{eol,<<"a">>}},{data,{noeol,<<"b">>}},{data,{noeol,<<"c">>}},{data,{eol,<<"d">>}},
-        {data,{noeol,<<"e">>}},eof]],
-    [<<"a">>,too_long,<<"e">>,eof]=[line(P) || _ <- [1,2,3,4]],
+    Big=binary:copy(<<"b">>,?MAX+1),
+    [self() ! {P,X} || X <- [{data,<<"a\n",Big/binary>>},{data,<<"c\n\ne">>},eof]],
+    Lines=fun F(From) -> case line(From) of eof -> []; {Line,Next} -> [Line|F(Next)] end end,
+    [<<"a">>,too_long,<<>>,<<"e">>]=Lines({{port,P},<<>>}),
     io:format("Seven checks passed.~n").
