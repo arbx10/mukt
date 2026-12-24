@@ -3,7 +3,7 @@
 
 Python 3 standard library only. credits.json at the repo root is the one source.
 Every skill and app folder with a LICENSE gets the same CREDITS.md, so each ZIP carries it.
-An empty "phone" drops the phone line everywhere.
+An empty "email" or "phone" drops that line everywhere.
 An empty "places" drops the places notice everywhere.
 An empty "about" drops the line under "Made by" in README.md.
 
@@ -37,7 +37,7 @@ def load(root=ROOT):
 def contact_lines(c):
     lines = []
     if c['linkedin']:
-        lines.append('- LinkedIn: <%s>' % c['linkedin'])
+        lines.append('- Contact: DM Raj on LinkedIn: <%s>' % c['linkedin'])
     if c['email']:
         lines.append('- Email: <%s>' % c['email'])
     if c['phone']:
