@@ -13,7 +13,9 @@ Follow service limits. Never submit confidential projects to unapproved third pa
 List target languages, scripts and dialects. Include common code-switching and slang.
 Check transliterations, soundalikes, plural forms, initials, word boundaries and typical misspellings.
 Check offensive, discriminatory, sensitive and misleading interpretations.
-Drop any name with a sensitive reading. Record only the word "sensitive".
+Treat an offensive or discriminatory reading about a group of people as sensitive.
+Drop any name with a sensitive reading, suspected ones too.
+Give only the name and the word "sensitive". Count it as failed.
 Never write what the sensitive reading is, in any note, table or report.
 For other risks, record language, form, risk, evidence quality and unresolved native review.
 Keep documented speaker judgments distinct from dictionary checks or automated inference.

@@ -30,8 +30,9 @@ Explain scores for recall, relevance, linguistic risk, distinctiveness, domains,
 Never use scoring to override failed or missing evidence.
 Present up to three finalists, pronunciation, positioning, risks, and strongest competing names.
 Include evidence tables, checked totals, denominators, timestamp, unresolved issues and next verification steps.
-Exception: for a name dropped as sensitive, write only the word "sensitive".
-Give no score, reason or detail for that name anywhere.
+Exception: a name dropped as sensitive. Give only the name and the word "sensitive".
+Count it as failed. Give no score, reason or detail for it anywhere.
+This holds for every table, note and report.
 Recheck volatile facts before action. Recommend local counsel before major brand expenditure.
 
 ## Visual output
