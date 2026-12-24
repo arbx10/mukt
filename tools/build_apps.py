@@ -5,7 +5,8 @@ Each ZIP holds one app folder in name order, with fixed times and modes.
 Compressed bytes depend on the zlib inside Python, so they can differ between machines.
 So a ZIP that already holds the right files is kept as it is.
 Skill ZIPs come from the Rust packager. This tool never makes them.
-It signs one only when every byte is what the packager makes from its folder.
+It signs one only when every byte matches its folder and manifest.
+The packager alone checks the text inside.
 
 Usage: python3 tools/build_apps.py WASM_DIR [--check]
 """
@@ -107,17 +108,23 @@ def stored(files):
 
 
 def skill_zips(root):
-    """Return the skill ZIPs as {name: bytes}. Stop at any that differs from its folder."""
-    zips = {}
-    for path in sorted(glob.glob(os.path.join(root, 'downloads', '*.zip'))):
-        name = os.path.basename(path)[:-4]
-        skill = OLD.get(name, name)
-        listed = read(os.path.join(root, 'manifests', skill + '.txt'))
-        need(listed is not None, 'downloads/%s.zip: no manifest' % name)
-        files = [('%s/%s' % (skill, n), read(os.path.join(root, 'skills', skill, n))) for n in sorted(listed.decode('ascii').split())]
-        need(all(body is not None for _, body in files), 'downloads/%s.zip: a listed file is missing' % name)
-        zips[name + '.zip'] = read(path)
-        need(zips[name + '.zip'] == stored(files), 'downloads/%s.zip differs from its folder. Pack it again, as in README.md' % name)
+    """Return the skill ZIPs as {name: bytes}. Stop at any that is missing or differs from its folder."""
+    zips, skills = {}, {}
+    for path in sorted(glob.glob(os.path.join(root, 'manifests', '*.txt'))):
+        skill = os.path.basename(path)[:-4]
+        folder = os.path.join(root, 'skills', skill)
+        listed = sorted(read(path).decode('ascii').split())
+        found = [os.path.join(base, n) for base, _, names in os.walk(folder) for n in names]
+        need(not any(os.path.islink(f) for f in found), 'skills/%s: symlink forbidden' % skill)
+        need(sorted(os.path.relpath(f, folder).replace(os.sep, '/') for f in found) == listed,
+             'skills/%s differs from its manifest' % skill)
+        skills[skill] = stored([('%s/%s' % (skill, n), read(os.path.join(folder, n))) for n in listed])
+    on_disk = {os.path.basename(p)[:-4] for p in glob.glob(os.path.join(root, 'downloads', '*.zip'))}
+    need(on_disk <= set(skills) | set(OLD), 'no skill for %s' % ', '.join(sorted(on_disk - set(skills) - set(OLD))))
+    for name in sorted(skills) + [old for old, new in OLD.items() if new in skills]:
+        zips[name + '.zip'] = read(os.path.join(root, 'downloads', name + '.zip'))
+        need(zips[name + '.zip'] == skills[OLD.get(name, name)],
+             'downloads/%s.zip is missing or differs from its folder' % name)
     return zips
 
 
@@ -146,8 +153,7 @@ def build(root, wasm_dir):
     need(zips, 'no apps found')
     on_disk = {os.path.basename(p) for p in glob.glob(os.path.join(root, 'apps', 'downloads', '*.zip'))}
     for old, new in OLD.items():
-        if old + '.zip' in on_disk:
-            zips[old + '.zip'] = zips[new + '.zip']
+        zips[old + '.zip'] = zips[new + '.zip']
     need(on_disk <= set(zips), 'no app folder for %s' % ', '.join(sorted(on_disk - set(zips))))
     for name in zips:
         out['apps/downloads/' + name] = zips[name]

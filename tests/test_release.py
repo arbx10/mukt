@@ -58,14 +58,28 @@ class Policy(html.parser.HTMLParser):
 
     def __init__(self):
         super().__init__()
-        self.found, self.early = [], []
+        self.found, self.early, self.title = [], [], False
 
     def handle_starttag(self, tag, attrs):
+        names = [name for name, _ in attrs]
         attrs = dict(attrs)
-        if tag == 'meta' and (attrs.get('http-equiv') or '').lower() == 'content-security-policy':
+        if tag == 'meta' and len(names) != len(set(names)):
+            self.early.append('meta with a repeated attribute')
+        elif tag == 'meta' and (attrs.get('http-equiv') or '').lower() == 'content-security-policy':
             self.found.append(attrs.get('content') or '')
         elif not self.found and tag not in ('html', 'head', 'meta', 'title'):
             self.early.append(tag)
+        self.title = tag == 'title'
+
+    # Loose text or a stray end tag closes the head. A browser then ignores the policy.
+    def handle_data(self, data):
+        if not self.found and data.strip() and not self.title:
+            self.early.append(data)
+
+    def handle_endtag(self, tag):
+        if not self.found and tag != 'title':
+            self.early.append(tag)
+        self.title = False
 
 
 def policy(page):
@@ -155,7 +169,10 @@ class Release(unittest.TestCase):
             'img-src evil.test', 'img-src *', 'frame-src data:', "connect-src 'self'", 'style-src https:',
             "script-src 'unsafe-inline'", "font-src 'none'", 'default-src *')]
         bad += [page % good.replace("; base-uri 'none'", ''), '<!--' + page % good + '-->', page % good + page % good,
-                '<script>x</script>' + page % good]
+                '<script>x</script>' + page % good, 'x' + page % good, page.replace('<head>', '<head>x') % good,
+                page.replace('<head>', '<head></head><body></body>') % good, page.replace('<head>', '<head></br>') % good,
+                page.replace('content=', 'content="" content=') % good,
+                page.replace('http-equiv=', 'http-equiv="x" http-equiv=') % good]
         for text in bad:
             with self.subTest(text):
                 self.assertRaises(ValueError, policy, text)
@@ -171,6 +188,14 @@ class Release(unittest.TestCase):
                 with open(path, 'wb') as f:
                     f.write(changed)
                 self.assertRaises(build_apps.Stop, build_apps.skill_zips, t)
+            os.remove(path)
+            self.assertRaises(build_apps.Stop, build_apps.skill_zips, t)
+            with open(path, 'wb') as f:
+                f.write(zips['nodo.zip'])
+            self.assertEqual(build_apps.skill_zips(t), zips)
+            with open(os.path.join(t, 'skills', 'nodo', 'references', 'new.md'), 'w') as f:
+                f.write('x')
+            self.assertRaises(build_apps.Stop, build_apps.skill_zips, t)
 
     def test_policy_names_each_script(self):
         scripted = 0

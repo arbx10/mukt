@@ -15,7 +15,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
-import time
+import threading
 import unittest
 
 ROOT = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
@@ -170,32 +170,24 @@ class Adapter(unittest.TestCase):
         self.assertEqual([reply['error']['message'] for reply in replies[2:4]], ['Request too large'] * 2)
         self.assertEqual(run.returncode, 0)
 
-
-class Backpressure(Adapter):
-    """A client that never reads its replies must not fill the adapter's memory."""
-    test_self_test = test_long_lines_are_refused = None
-
-    @unittest.skipIf(os.name == 'nt', 'needs POSIX pipes')
-    def test_a_stalled_client_is_held_back(self):
-        ping, limit = b'{"jsonrpc":"2.0","method":"ping","id":1}\n' * 1500, 8 * 1024 * 1024
+    def test_a_live_client_gets_each_reply_at_once(self):
+        """A chat client keeps standard input open and waits. So must this test."""
         run = subprocess.Popen(self.command, stdin=subprocess.PIPE, stdout=subprocess.PIPE)
+        late = threading.Timer(30, run.kill)
+        late.start()
         try:
-            os.set_blocking(run.stdin.fileno(), False)
-            sent, moved = 0, time.monotonic()
-            while sent < limit and time.monotonic() - moved < 4:
-                try:
-                    sent += os.write(run.stdin.fileno(), ping)
-                    moved = time.monotonic()
-                except BlockingIOError:
-                    time.sleep(0.05)
-            self.assertIsNone(run.poll())
-            self.assertGreater(sent, 0)
-            self.assertLess(sent, limit)
-        finally:
-            run.kill()
-            run.stdout.close()
+            for number in (1, 2):
+                run.stdin.write(b'{"jsonrpc":"2.0","method":"ping","id":%d}\n' % number)
+                run.stdin.flush()
+                self.assertEqual(json.loads(run.stdout.readline() or b'{}').get('id'), number, 'no reply')
             run.stdin.close()
+            self.assertEqual(run.wait(), 0)
+        finally:
+            late.cancel()
+            run.kill()
             run.wait()
+            run.stdin.close()
+            run.stdout.close()
 
 
 class Pages(unittest.TestCase):

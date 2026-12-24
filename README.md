@@ -62,8 +62,7 @@ done
 sha256sum -c SHA256SUMS
 ```
 
-After editing a skill, copy its new ZIP over the one in `downloads`. For NODO, copy it to `knotmemo.zip` too.
-Then run `sh tools/build-apps.sh`. It refuses any skill ZIP that differs from its folder.
+After any edit, run `sh tools/build-apps.sh`. It packs the skills, builds the apps and writes the checksums.
 Run the Python tests last:
 
 ```sh
