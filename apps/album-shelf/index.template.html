@@ -269,9 +269,13 @@ function startup(engine){
  function begin(){
    try{
      if(!ctx){
+       // On iPhone this lets music play with the silent switch on.
+       if(navigator.audioSession)navigator.audioSession.type='playback';
        ctx=new AudioContext();gain=ctx.createGain();gain.connect(ctx.destination);gain.gain.value=Number($('#volume').value);
+       // A phone call stops the sound. Show Play, so one press carries on.
+       ctx.onstatechange=()=>{if(source&&ctx.state!=='running'){stop();refresh()}};
      }
-     if(ctx.state==='suspended')ctx.resume().catch(()=>{stop();status('Audio blocked. Allow sound and press Play.');refresh()});
+     if(ctx.state!=='running')ctx.resume().catch(()=>{stop();status('Audio blocked. Allow sound and press Play.');refresh()});
      status('');
      if(bufferId!==id){
        const ptr=engine.render(id),size=engine.sample_count(id);
@@ -316,10 +320,13 @@ function startup(engine){
  setInterval(()=>{if(source)updateTime()},200);
  status('');refresh();
 }
+(async()=>{
 try{
  const bytes=Uint8Array.from(atob('__WASM_BASE64__'),c=>c.charCodeAt(0));
- startup(new WebAssembly.Instance(new WebAssembly.Module(bytes)).exports);
+ // Chrome before 115 refuses to compile this much on the page's own thread.
+ startup((await WebAssembly.instantiate(bytes)).instance.exports);
 }catch(e){$('#status').textContent='Open the built index.html in a browser supporting WebAssembly.'}
+})();
 </script>
 </body>
 </html>

@@ -3,6 +3,7 @@
 > Made for India, the USA, the UK, the EU, Singapore and Canada only. We do not offer it for use in any other place. We do not offer it for use in Quebec. This notice does not change the MIT licence.
 
 [Try all five apps online](https://arbx10.github.io/favstar-christmas/apps/). Or download any archive and extract it. Open index.html in a modern browser.
+On an iPhone or iPad, use the online links. The Files preview does not run the pages.
 Each archive includes the working page, editable source, instructions and licences.
 No hosted account or API key required. Use fictional examples only.
 

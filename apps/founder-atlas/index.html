@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-CshBYlWK/3/zrvrbFEbkRPeOxPJDnQKBkFHT8RmwWkA=' 'wasm-unsafe-eval'; style-src 'unsafe-inline'; font-src data:; base-uri 'none'; form-action 'none'; connect-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-2HGrxbuyQkbgeW88n+vWEjZjNmIdNCGzjZeKqm3l/Zg=' 'wasm-unsafe-eval'; style-src 'unsafe-inline'; font-src data:; base-uri 'none'; form-action 'none'; connect-src 'none'">
 <title>Founder Atlas | Offline research</title>
 <style>/* Forever Design System (FDS) | Web foundation */
 :root {
@@ -192,6 +192,8 @@ main{outline:none}
 #view{padding-top:18px}
 main:focus{outline:none}
 .notice{margin:10px 0 0}
+html{scroll-padding-top:72px}
+#mode.unsaved{position:sticky;top:0;z-index:1;background:var(--surface);border:1px solid var(--rule);padding:8px 12px;border-radius:var(--radius-sm);color:var(--ink)}
 #notice:empty,#error:empty{display:none}
 #notice{background:var(--surface);padding:8px 12px;border-radius:var(--radius-sm)}
 .stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin:0 0 18px}
@@ -407,6 +409,8 @@ function page(rows,q){
 function draw(){
  const q=el('find').value.trim().toLowerCase();
  el('mode').textContent=(db.example?'Fictional examples. ':'')+(dirty?'Export JSON to keep edits.':'Offline. Export before closing.');
+ // iPhone and iPad browsers give no warning on closing, so this line stays in view.
+ el('mode').classList.toggle('unsaved',dirty);
  el('tabs').innerHTML=[0,5,4,6].map(i=>{
   const active=(tab<4?0:tab)===i&&!q;
   return `<button data-do="tab" data-n="${i}" ${active?'aria-current="page" class="active"':''}>${['Profiles','','','','Sources','Queue','Method'][i]}</button>`;
@@ -456,7 +460,8 @@ function action(a,n){
  if(a==='export'){
   const link=document.createElement('a');link.download='founder-atlas-'+new Date().toISOString().slice(0,10)+'.json';
   link.href=URL.createObjectURL(new Blob([JSON.stringify(db)],{type:'application/json'}));link.click();
-  setTimeout(()=>URL.revokeObjectURL(link.href),2000);el('notice').textContent='Download requested. Confirm file was saved before closing.';return;
+  // iPhone asks before it saves, so the file must wait for the answer.
+  setTimeout(()=>URL.revokeObjectURL(link.href),60000);el('notice').textContent='Download requested. Confirm file was saved before closing.';return;
  }
  if(a==='profile'){
   const p=profile(n)||{name:'',kind:tab>0&&tab<=3?tab-1:0,notes:'',interval:30,watch:true};

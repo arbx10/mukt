@@ -22,6 +22,8 @@ Explore fictional profiles or select **New notebook** for an empty collection.
 ## Data and limits
 
 Records stay in memory until exported. Reloading discards session changes.
+After any edit a reminder stays in view, even once exported. The page cannot tell whether a file was saved.
+iPhone and iPad browsers give no other warning on closing.
 Exports contain unencrypted notes, citations, claim revisions, and review history.
 Keep exports separate from distributed files. Avoid sensitive personal information.
 If you record real people, you are responsible for those notes.
