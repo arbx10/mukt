@@ -28,6 +28,8 @@ Keep forecasts separate. Avoid predicting a purchase deadline without evidence.
 4. Check existing matching schedules. Avoid duplicates and unintended changes.
 5. Verify active schedule, next check and expiry before claiming monitoring.
 6. If scheduling fails, return reusable instructions and state that alerts remain inactive.
+7. Put the site permission and fresh evidence rules inside every alert instruction.
+8. Beside it, list any missing check time, timezone, end time or destination.
 
 Recurring checks need the site's permission, not only the user's.
 Each check must verify fresh evidence. Stop at expiry or departure, whichever comes first.
@@ -36,7 +38,8 @@ Notify on first qualifying observation, new crossing or requested material chang
 Never treat unknown prices as zero or outages as savings.
 Retain only authorized minimum state. Keep alert history out of public examples.
 For price alerts, include itinerary, verified total, restrictions, source and timestamp.
-Never book. Do not send external notifications without explicit authorization.
+Never reserve, book or pay. Never ask for passport numbers or payment details. If the user shares one anyway, do not use it or repeat it. Do not send external notifications without explicit authorization.
+An alert sent to another person may fall under anti-spam law.
 
 ## Visual output
 

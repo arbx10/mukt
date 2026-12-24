@@ -7,7 +7,7 @@ Keep fixed airports fixed. Verify route service for travel dates.
 Check local dates, time zones, overnight connections and actual travel duration.
 Require consent for self-transfers, separate tickets, international crossings or expanded airports.
 Flag baggage rechecks, connection risk, border requirements and transfer costs.
-Check current official requirements before giving border or transit guidance.
+Check current official rules before giving border, transit, refund or compensation guidance. Never state a compensation amount from memory.
 
 Use permitted public sources, free documented APIs and redacted user quotes.
 Compare airline-direct and aggregator offers where accessible. Never scrape or bypass access controls.

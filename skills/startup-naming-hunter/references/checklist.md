@@ -24,6 +24,7 @@ Use national sources and relevant international databases such as WIPO.
 Check exact, phonetic, translated, spaced and visually similar names.
 Inspect relevant goods, services, adjacent classes, mark status and territory.
 Record match, jurisdiction, class, conflict reason and source. Report screening limits.
+Check company and business name registers too. A name free on one register clears nothing on another.
 Never promise registrability or legal clearance.
 
 ## Domains

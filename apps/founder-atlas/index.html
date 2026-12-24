@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' 'wasm-unsafe-eval'; style-src 'unsafe-inline'; font-src data:; base-uri 'none'; form-action 'none'; connect-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-zhzQts+vCIb/IIj0B8wDEZ42XzJYe9LsSX/Vev3h/Ww=' 'wasm-unsafe-eval'; style-src 'unsafe-inline'; font-src data:; base-uri 'none'; form-action 'none'; connect-src 'none'">
 <title>Founder Atlas | Offline research</title>
 <style>/* Forever Design System (FDS) | Web foundation */
 :root {
@@ -188,7 +188,8 @@ nav button.active{font-weight:700}
 .tools{padding-top:16px}
 .tools input{flex:1 1 180px}
 :focus-visible{outline:3px solid var(--rule);outline-offset:3px}
-main{padding-top:18px;outline:none}
+main{outline:none}
+#view{padding-top:18px}
 main:focus{outline:none}
 .notice{margin:10px 0 0}
 #notice:empty,#error:empty{display:none}
@@ -254,20 +255,22 @@ fieldset label{margin:0;font-weight:400;padding:10px 0}
 </div>
 </header>
 <div class="wrap">
-<div class="tools">
+<div class="tools" role="search">
 <input id="find" type="search" aria-label="Search profiles, claims and sources" placeholder="Search notebook">
 <button class="primary" data-do="profile">New profile</button>
 </div>
+<main id="main" tabindex="-1">
 <div class="notice" id="mode"></div>
 <div class="notice" id="notice" role="status"></div>
-<main id="main" tabindex="-1">Open this notebook with JavaScript and WebAssembly enabled.</main>
+<div id="view">Open this notebook with JavaScript and WebAssembly enabled.</div>
+</main>
 <footer>
 <div class="row">
 <button data-do="import">Open JSON</button>
 <button data-do="blank">New notebook</button>
 <button data-do="sample">Load example</button>
 </div>
-<p>Exports include claim and review history in plain text.</p>
+<p>Exports include claim and review history in plain text. If you record real people, privacy law may apply to your notes.</p>
 <p>Made for India, the USA, the UK, the EU and Singapore only. We do not offer it for use in any other place. This notice does not change the MIT licence.</p>
 <p>Made by Raj Basu. Free and open source, MIT licence.</p>
 <input hidden type="file" accept=".json,application/json" id="file">
@@ -407,7 +410,7 @@ function draw(){
   const active=(tab<4?0:tab)===i&&!q;
   return `<button data-do="tab" data-n="${i}" ${active?'aria-current="page" class="active"':''}>${['Profiles','','','','Sources','Queue','Method'][i]}</button>`;
  }).join('');
- el('main').innerHTML=page(index(),q);
+ el('view').innerHTML=page(index(),q);
  for(const id of ['kind','filter']){
   const field=el(id);
   if(field)field.onchange=()=>{if(id==='kind')tab=+field.value;else filter=+field.value;draw();el(id).focus()};
@@ -489,6 +492,6 @@ async function start(){
  };
  window.addEventListener('beforeunload',event=>{if(dirty){event.preventDefault();event.returnValue=true}});
 }
-start().catch(()=>{el('main').textContent='Cannot load offline engine. Open the built file in a browser supporting WebAssembly.'});
+start().catch(()=>{el('view').textContent='Cannot load offline engine. Open the built file in a browser supporting WebAssembly.'});
 </script>
 </body></html>

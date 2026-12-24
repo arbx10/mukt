@@ -6,6 +6,9 @@ description: Compare flight quotes and route alternatives by verified whole-part
 # Flight Hunter
 
 Read [comparison rules](references/compare.md) before searching or ranking.
+Never reserve, book or pay, even with access or permission.
+Never ask for booking references, passport numbers or payment details.
+If the user shares one anyway, do not use it or repeat it.
 For monitoring requests, use Live Flight Hunter when available.
 Otherwise provide a reusable check with explicit limits.
 

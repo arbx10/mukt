@@ -5,7 +5,7 @@
 use std::{
     collections::BTreeSet,
     env,
-    io::{self, Read},
+    io::{self, Read, Write},
     process,
 };
 
@@ -355,9 +355,21 @@ fn run() -> Result<String> {
     }
     compare(&input, &limits)
 }
+// A closed pipe, as with head, is a normal end. Other write errors are reported.
+fn emit(out: &mut impl Write, text: &str) -> io::Result<()> {
+    match out.write_all(text.as_bytes()).and_then(|_| out.flush()) {
+        Err(e) if e.kind() == io::ErrorKind::BrokenPipe => Ok(()),
+        done => done,
+    }
+}
 fn main() {
     match run() {
-        Ok(output) => print!("{output}"),
+        Ok(output) => {
+            if let Err(err) = emit(&mut io::stdout().lock(), &output) {
+                eprintln!("fares: cannot write output: {err}");
+                process::exit(1)
+            }
+        }
         Err(err) => {
             eprintln!("fares: {err}. See --help.");
             process::exit(2)
@@ -469,6 +481,23 @@ mod tests {
         ] {
             assert!(!valid_route(route));
         }
+    }
+    #[test]
+    fn output_errors_do_not_panic() {
+        struct Sink(io::ErrorKind);
+        impl Write for Sink {
+            fn write(&mut self, _: &[u8]) -> io::Result<usize> {
+                Err(self.0.into())
+            }
+            fn flush(&mut self) -> io::Result<()> {
+                Ok(())
+            }
+        }
+        assert!(emit(&mut Sink(io::ErrorKind::BrokenPipe), "x").is_ok());
+        assert!(emit(&mut Sink(io::ErrorKind::Other), "x").is_err());
+        let mut kept = Vec::new();
+        emit(&mut kept, "x").unwrap();
+        assert_eq!(kept, b"x");
     }
     #[test]
     fn ties() {

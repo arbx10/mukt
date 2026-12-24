@@ -14,6 +14,7 @@ Return a concise Markdown brief with evidence, coverage and gaps.
 Use [portable exchange](references/portable.md) for requested machine-readable exports.
 Use only public sources whose terms allow your use.
 Follow the privacy law where you work and where each person lives.
+Public information is not always free to use. For business use, get consent or check that the law allows it.
 Keep working records private. Default to read-only unless persistence is requested.
 Require authorized storage for saving profiles. Verify any writes by reading results back.
 Never claim access to a workspace or service without checking.

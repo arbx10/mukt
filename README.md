@@ -10,7 +10,7 @@ Six portable skills and five offline apps. Start with any ZIP below.
 
 | Skill | Main use | Download |
 | --- | --- | --- |
-| <img src="skills/flight-hunter/assets/icon.svg" width="24" height="24" alt=""> [Flight Hunter](skills/flight-hunter/SKILL.md) | Compare fares and journey costs offline | [ZIP](https://github.com/arbx10/mukt/raw/refs/heads/main/downloads/flight-hunter.zip) |
+| <img src="skills/flight-hunter/assets/icon.svg" width="24" height="24" alt=""> [Flight Hunter](skills/flight-hunter/SKILL.md) | Compare fares and journey costs | [ZIP](https://github.com/arbx10/mukt/raw/refs/heads/main/downloads/flight-hunter.zip) |
 | <img src="skills/live-flight-hunter/assets/icon.svg" width="24" height="24" alt=""> [Live Flight Hunter](skills/live-flight-hunter/SKILL.md) | Recheck live fares and define expiring alerts | [ZIP](https://github.com/arbx10/mukt/raw/refs/heads/main/downloads/live-flight-hunter.zip) |
 | <img src="skills/nodo/assets/icon.svg" width="24" height="24" alt=""> [NODO](skills/nodo/SKILL.md) | Convert fictional contacts between vCard, JSON and CSV | [ZIP](https://github.com/arbx10/mukt/raw/refs/heads/main/downloads/nodo.zip) |
 | <img src="skills/research-founder-wiki/assets/icon.svg" width="24" height="24" alt=""> [Founder Research](skills/research-founder-wiki/SKILL.md) | Verify founder, investor and startup evidence | [ZIP](https://github.com/arbx10/mukt/raw/refs/heads/main/downloads/research-founder-wiki.zip) |
@@ -35,6 +35,8 @@ Live research requires authorized sources. Monitoring requires a separate schedu
 No booking, workspace credentials, contact sync or hosted service comes bundled.
 NODO supports fictional contacts only. Flight calculations accept whole-party INR cash in TSV.
 Legacy JSON fare files need explicit field conversion.
+
+A skill is a set of written instructions. An assistant can still get things wrong. Check its work before you rely on it. These skills and apps are not legal, tax or financial advice.
 
 ## Rebuild and check
 
