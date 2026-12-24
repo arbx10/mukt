@@ -15,7 +15,7 @@ Otherwise provide a reusable check with explicit limits.
 ## Optional offline calculation
 
 Use [Rust calculator](scripts/compare.rs) for reviewed whole-party cash quotes in integer INR.
-No provider connection or live verification occurs. Text comparison works independently.
+No provider connection or live verification occurs. For Canadian dollars or any other currency, skip the calculator. Compare in text and name the currency.
 Run from this directory in a private workspace.
 
 ```sh
