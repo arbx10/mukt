@@ -2,7 +2,7 @@
 
 Open skills and offline apps.
 
-> Made for India, the USA, the UK, the EU and Singapore only. We do not offer it for use in any other place. This notice does not change the MIT licence.
+> Made for India, the USA, the UK, the EU, Singapore and Canada only. We do not offer it for use in any other place. We do not offer it for use in Quebec. This notice does not change the MIT licence.
 
 [Try all five apps](https://arbx10.github.io/favstar-christmas/apps/) · [Download the catalogue](https://github.com/arbx10/mukt/raw/refs/heads/main/design/catalogue.html) · [Offline apps](apps/) · [Forever Design System files](design/)
 
@@ -80,7 +80,7 @@ Raj is a pretty weird and goofy guy. Raj keeps trying different things: daydream
 
 Free and open source, under the MIT licence. See [CREDITS.md](CREDITS.md).
 
-Made for India, the USA, the UK, the EU and Singapore only. We do not offer it for use in any other place. This notice does not change the MIT licence.
+Made for India, the USA, the UK, the EU, Singapore and Canada only. We do not offer it for use in any other place. We do not offer it for use in Quebec. This notice does not change the MIT licence.
 <!-- credits:end -->
 
 ## Notice

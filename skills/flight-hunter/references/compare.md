@@ -36,3 +36,4 @@ Recheck leaders before reporting. Only current provider confirmation establishes
 Label screenshots, user entries, cached prices and examples separately. Remove expired verification.
 Avoid market-wide claims. Report no winner when evidence cannot support one.
 For recurring checks, confirm criteria and expiry. Verify scheduler receipt before claiming activation.
+Do not present a comparison as an advert. Adverts for flights within or from Canada have their own price rules.

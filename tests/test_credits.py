@@ -95,11 +95,12 @@ class Credits(unittest.TestCase):
             self.assertNotIn('phone', text.lower())
 
     def test_places_notice(self):
-        """The places notice names the five places and never touches a licence text."""
+        """The places notice names the six places and never touches a licence text."""
         c = C.load()
         self.assertTrue(c['places'])
-        for place in ('India', 'USA', 'UK', 'EU', 'Singapore'):
+        for place in ('India', 'USA', 'UK', 'EU', 'Singapore', 'Canada'):
             self.assertIn(place, c['places'], place)
+        self.assertIn('We do not offer it for use in Quebec.', c['places'])
         self.assertIn('does not change the MIT licence', c['places'])
         licence = read(os.path.join(ROOT, 'LICENSE'))
         self.assertNotIn(c['places'], licence)
@@ -120,6 +121,7 @@ class Credits(unittest.TestCase):
         c = dict(C.load(), places='')
         for text in (C.render_credits(c), C.render_block(c)):
             self.assertNotIn('Singapore', text)
+            self.assertNotIn('Canada', text)
 
     def test_about_line(self):
         """A filled about line sits once in README.md, right under "Made by". CREDITS.md never carries it."""
