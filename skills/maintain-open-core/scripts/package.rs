@@ -46,9 +46,10 @@ fn clean_path(p: &Path) -> Result<PathBuf> {
 
 // Direction controls make a file read differently from its real bytes.
 // Tag characters are invisible. Both can hide content from a human reviewer.
-// Joiners stay, as Indic scripts need them.
+// Joiners stay, as Indic scripts need them. Other invisible characters can still pass.
 fn hides_order(c: char) -> bool {
-    matches!(c, '\u{202a}'..='\u{202e}' | '\u{2066}'..='\u{2069}' | '\u{e0000}'..='\u{e007f}')
+    matches!(c, '\u{61c}' | '\u{200e}' | '\u{200f}' | '\u{202a}'..='\u{202e}'
+        | '\u{2066}'..='\u{2069}' | '\u{e0000}'..='\u{e007f}')
 }
 
 fn text(path: &Path, limit: usize) -> Result<String> {
@@ -341,7 +342,7 @@ mod tests {
             fs::write(&license, input)?;
             assert!(build(&dir, &manifest).is_err());
         }
-        for hidden in ["a\u{202e}b", "a\u{2066}b", "a\u{e0041}b"] {
+        for hidden in ["a\u{61c}b", "a\u{200e}b", "a\u{200f}b", "a\u{202e}b", "a\u{2066}b", "a\u{e0041}b"] {
             fs::write(&license, hidden)?;
             assert!(build(&dir, &manifest).is_err());
         }

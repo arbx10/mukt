@@ -35,7 +35,7 @@ sh tools/build-apps.sh
 ```
 
 It needs Python 3 and Rust 1.100.1 with `wasm32-unknown-unknown`.
-It runs the core tests, then builds the pages, ZIPs and checksum files.
+It runs the core tests, then packs the skills and builds the pages, ZIPs and checksum files.
 Add `--check` to compare the tree without writing. Any drift gives exit code 1.
 Compressed bytes can differ between Python builds.
 So the tool keeps any ZIP that already holds the right files.

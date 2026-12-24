@@ -23,7 +23,7 @@ Never use guessed identities or fictional examples in real records.
 Use public professional evidence only. Keep research records private by default.
 Exclude personal contact details, home addresses, family, and unrelated personal information.
 Exclude personal wealth, health, politics and other sensitive private facts.
-If a subject asks for correction or deletion, tell the profile owner. Change or delete the profile only when the owner confirms.
+If a subject asks for correction or deletion, tell the profile owner. Say that privacy law may require the change and may set a deadline. Change or delete the profile only when the owner confirms.
 Reject leaked material, access circumvention, and requests for unrelated personal profiling.
 Send only necessary public search terms outside the research environment.
 Keep credentials, private URLs, draft conclusions, and confidential watchlists out of searches.
