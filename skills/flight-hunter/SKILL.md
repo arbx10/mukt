@@ -22,7 +22,7 @@ Run from this directory in a private workspace.
 rustc --edition=2021 -O scripts/compare.rs -o fares
 ./fares --help
 ./fares --demo
-./fares --template > quotes.tsv
+[ -e quotes.tsv ] || ./fares --template > quotes.tsv
 ```
 
 Replace synthetic rows with reviewed quotes. Keep sources and timestamps separately.
