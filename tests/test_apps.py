@@ -188,6 +188,12 @@ class Pages(unittest.TestCase):
         # Drawing a view must not wipe the notices.
         self.assertNotRegex(page, r"el\('main'\)\.(innerHTML|textContent)")
 
+    def test_founder_atlas_refuses_a_damaged_file(self):
+        page = read('apps', 'founder-atlas', 'index.html').decode('utf-8')
+        # f.text() would swap each bad byte for a filler letter and open the file.
+        self.assertIn("new TextDecoder('utf-8',{fatal:true}).decode(await f.arrayBuffer())", page)
+        self.assertNotIn('f.text()', page)
+
 
 class Fill(unittest.TestCase):
     """Runs tools/build_apps.py on a copy of the tree."""

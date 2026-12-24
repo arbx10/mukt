@@ -31,6 +31,7 @@ No automated research, identity verification, cloud sync, or collaboration.
 The browser displays references as text and never opens them automatically.
 
 Notebook version 1 uses UTF-8 JSON with four ordered lists.
+A file that is not valid UTF-8 is refused, so no letter is swapped.
 Preserve list order because references use one-based positions.
 Zero means no linked record or an outstanding review request.
 Each list supports 2,000 records. File limit is 3,000,000 bytes.
