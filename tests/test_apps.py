@@ -15,6 +15,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
+import threading
 import unittest
 
 ROOT = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
@@ -169,6 +170,25 @@ class Adapter(unittest.TestCase):
         self.assertEqual([reply['error']['message'] for reply in replies[2:4]], ['Request too large'] * 2)
         self.assertEqual(run.returncode, 0)
 
+    def test_a_live_client_gets_each_reply_at_once(self):
+        """A chat client keeps standard input open and waits. So must this test."""
+        run = subprocess.Popen(self.command, stdin=subprocess.PIPE, stdout=subprocess.PIPE)
+        late = threading.Timer(30, run.kill)
+        late.start()
+        try:
+            for number in (1, 2):
+                run.stdin.write(b'{"jsonrpc":"2.0","method":"ping","id":%d}\n' % number)
+                run.stdin.flush()
+                self.assertEqual(json.loads(run.stdout.readline() or b'{}').get('id'), number, 'no reply')
+            run.stdin.close()
+            self.assertEqual(run.wait(), 0)
+        finally:
+            late.cancel()
+            run.kill()
+            run.wait()
+            run.stdin.close()
+            run.stdout.close()
+
 
 class Pages(unittest.TestCase):
     def test_nodo_sort_button_says_what_it_shows(self):
@@ -188,6 +208,11 @@ class Pages(unittest.TestCase):
         card = page[page.index("$('profile').innerHTML="):page.index("const boxes=")]
         self.assertEqual(re.findall(r'<(h[1-6])', card), ['h1', 'h2'])
         self.assertIn('<h1 id="name" tabindex="-1">', card)
+
+    def test_founder_atlas_tabs_skip_no_heading_level(self):
+        for name in ('index.template.html', 'index.html'):
+            page = read('apps', 'founder-atlas', name).decode('utf-8')
+            self.assertNotRegex(page, r'<h[3-6]')
 
     def test_founder_atlas_landmarks(self):
         page = read('apps', 'founder-atlas', 'index.html').decode('utf-8')
@@ -214,7 +239,7 @@ class Fill(unittest.TestCase):
         self.root, self.wasm = os.path.join(temp.name, 'tree'), os.path.join(temp.name, 'wasm')
         os.mkdir(self.root)
         os.mkdir(self.wasm)
-        for name in ('apps', 'downloads', 'tools'):
+        for name in ('apps', 'downloads', 'manifests', 'skills', 'tools'):
             shutil.copytree(os.path.join(ROOT, name), os.path.join(self.root, name))
         shutil.copy(os.path.join(ROOT, 'SHA256SUMS'), self.root)
         for core in glob.glob(os.path.join(ROOT, 'apps', '*', 'core.rs')):

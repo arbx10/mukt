@@ -4,6 +4,9 @@ Python 3 standard library only. tools/build-apps.sh compiles the cores, then run
 Each ZIP holds one app folder in name order, with fixed times and modes.
 Compressed bytes depend on the zlib inside Python, so they can differ between machines.
 So a ZIP that already holds the right files is kept as it is.
+Skill ZIPs come from the Rust packager. This tool never makes them.
+It signs one only when every byte matches its folder and manifest.
+The packager alone checks the text inside.
 
 Usage: python3 tools/build_apps.py WASM_DIR [--check]
 """
@@ -93,6 +96,38 @@ def holds(raw, files):
     return container(items) == raw
 
 
+def stored(files):
+    """Return the ZIP that skills/maintain-open-core/scripts/package.rs makes: stored, no host details."""
+    data, index = b'', b''
+    for name, body in files:
+        name = name.encode('ascii')
+        common = struct.pack('<HHHHHIIIHH', 20, 0, 0, 0, 33, zlib.crc32(body), len(body), len(body), len(name), 0)
+        index += b'PK\1\2' + struct.pack('<H', 20) + common + bytes(10) + struct.pack('<I', len(data)) + name
+        data += b'PK\3\4' + common + name + body
+    return data + index + b'PK\5\6' + struct.pack('<HHHHIIH', 0, 0, len(files), len(files), len(index), len(data), 0)
+
+
+def skill_zips(root):
+    """Return the skill ZIPs as {name: bytes}. Stop at any that is missing or differs from its folder."""
+    zips, skills = {}, {}
+    for path in sorted(glob.glob(os.path.join(root, 'manifests', '*.txt'))):
+        skill = os.path.basename(path)[:-4]
+        folder = os.path.join(root, 'skills', skill)
+        listed = sorted(read(path).decode('ascii').split())
+        found = [os.path.join(base, n) for base, _, names in os.walk(folder) for n in names]
+        need(not any(os.path.islink(f) for f in found), 'skills/%s: symlink forbidden' % skill)
+        need(sorted(os.path.relpath(f, folder).replace(os.sep, '/') for f in found) == listed,
+             'skills/%s differs from its manifest' % skill)
+        skills[skill] = stored([('%s/%s' % (skill, n), read(os.path.join(folder, n))) for n in listed])
+    on_disk = {os.path.basename(p)[:-4] for p in glob.glob(os.path.join(root, 'downloads', '*.zip'))}
+    need(on_disk <= set(skills) | set(OLD), 'no skill for %s' % ', '.join(sorted(on_disk - set(skills) - set(OLD))))
+    for name in sorted(skills) + [old for old, new in OLD.items() if new in skills]:
+        zips[name + '.zip'] = read(os.path.join(root, 'downloads', name + '.zip'))
+        need(zips[name + '.zip'] == skills[OLD.get(name, name)],
+             'downloads/%s.zip is missing or differs from its folder' % name)
+    return zips
+
+
 def sums(zips):
     return ''.join('%s  downloads/%s\n' % (hashlib.sha256(zips[n]).hexdigest(), n) for n in sorted(zips)).encode('ascii')
 
@@ -118,14 +153,12 @@ def build(root, wasm_dir):
     need(zips, 'no apps found')
     on_disk = {os.path.basename(p) for p in glob.glob(os.path.join(root, 'apps', 'downloads', '*.zip'))}
     for old, new in OLD.items():
-        if old + '.zip' in on_disk:
-            zips[old + '.zip'] = zips[new + '.zip']
+        zips[old + '.zip'] = zips[new + '.zip']
     need(on_disk <= set(zips), 'no app folder for %s' % ', '.join(sorted(on_disk - set(zips))))
     for name in zips:
         out['apps/downloads/' + name] = zips[name]
     out['apps/SHA256SUMS'] = sums(zips)
-    skills = glob.glob(os.path.join(root, 'downloads', '*.zip'))
-    out['SHA256SUMS'] = sums({os.path.basename(p): read(p) for p in skills})
+    out['SHA256SUMS'] = sums(skill_zips(root))
     return out
 
 

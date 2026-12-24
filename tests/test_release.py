@@ -8,12 +8,18 @@ Each page must keep its network shut.
 import base64
 import glob
 import hashlib
+import html.parser
 import os
 import re
+import shutil
+import sys
+import tempfile
 import unittest
 import zipfile
 
 ROOT = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
+sys.path.insert(0, os.path.join(ROOT, 'tools'))
+import build_apps  # noqa: E402
 
 
 def read(*parts):
@@ -38,6 +44,73 @@ def inline_scripts(page):
 
 def script_hash(script):
     return base64.b64encode(hashlib.sha256(script).digest())
+
+
+# The most each page rule may allow. A script hash is checked on its own.
+ALLOWED = {
+    'default-src': set(), 'connect-src': set(), 'base-uri': set(), 'form-action': set(),
+    'script-src': {"'wasm-unsafe-eval'"}, 'style-src': {"'unsafe-inline'"}, 'font-src': {'data:'}, 'img-src': {'data:'},
+}
+
+
+class Policy(html.parser.HTMLParser):
+    """Collect the page policies a browser would obey. Comments do not count."""
+
+    def __init__(self):
+        super().__init__()
+        self.found, self.early, self.title = [], [], False
+
+    def handle_starttag(self, tag, attrs):
+        names = [name for name, _ in attrs]
+        attrs = dict(attrs)
+        if tag == 'meta' and len(names) != len(set(names)):
+            self.early.append('meta with a repeated attribute')
+        elif tag == 'meta' and (attrs.get('http-equiv') or '').lower() == 'content-security-policy':
+            self.found.append(attrs.get('content') or '')
+        elif not self.found and tag not in ('html', 'head', 'meta', 'title'):
+            self.early.append(tag)
+        self.title = tag == 'title'
+
+    # Loose text or a stray end tag closes the head. A browser then ignores the policy.
+    def handle_data(self, data):
+        if not self.found and data.strip(' \t\n\f\r') and not self.title:
+            self.early.append(data)
+
+    def handle_startendtag(self, tag, attrs):
+        self.handle_starttag(tag, attrs)
+        if tag == 'title':  # a browser reads on, as the title is still open
+            self.early.append(tag)
+
+    def handle_endtag(self, tag):
+        if not self.found and tag != 'title':
+            self.early.append(tag)
+        self.title = False
+
+
+def policy(page):
+    """Return the rules of a page as {name: values}. Raise ValueError when any rule is loose."""
+    reader = Policy()
+    reader.feed(page)
+    reader.close()
+    if len(reader.found) != 1 or reader.early:
+        raise ValueError('needs one policy, ahead of all content')
+    rules = {}
+    for rule in reader.found[0].split(';'):
+        name, *values = rule.split() or ['']
+        if not name:
+            continue
+        # A browser obeys the first of two equal names, so a second one only misleads.
+        if name in rules or name not in ALLOWED:
+            raise ValueError('repeated or unknown rule: %s' % name)
+        values = [v for v in values if v != "'none'"]
+        extra = [v for v in values if v not in ALLOWED[name]
+                 and not (name == 'script-src' and re.fullmatch(r"'sha256-[A-Za-z0-9+/]{43}='", v))]
+        if extra:
+            raise ValueError('%s allows %s' % (name, extra))
+        rules[name] = values
+    if not {'default-src', 'base-uri', 'form-action'} <= set(rules):
+        raise ValueError('a needed rule is missing')
+    return rules
 
 
 class Release(unittest.TestCase):
@@ -90,21 +163,51 @@ class Release(unittest.TestCase):
         pages = glob.glob(os.path.join(ROOT, 'apps', '*', 'index.html'))
         pages.append(os.path.join(ROOT, 'design', 'catalogue.html'))
         for path in pages:
-            text = read(path).decode('utf-8')
-            policy = re.search(r'http-equiv="Content-Security-Policy" content="([^"]+)"', text).group(1)
-            rules = {r.split()[0]: r.split()[1:] for r in policy.split(';') if r.strip()}
-            self.assertEqual(rules['default-src'], ["'none'"], path)
-            self.assertEqual(rules.get('connect-src', ["'none'"]), ["'none'"], path)
-            self.assertEqual(rules['base-uri'], ["'none'"], path)
-            self.assertEqual(rules['form-action'], ["'none'"], path)
-            self.assertNotRegex(policy, r'https?:|\*')
+            with self.subTest(path):
+                policy(read(path).decode('utf-8'))
+
+    def test_the_policy_check_sees_each_gap(self):
+        good = "default-src 'none'; font-src data:; base-uri 'none'; form-action 'none'"
+        page = '<html><head><meta http-equiv="Content-Security-Policy" content="%s"></head></html>'
+        self.assertEqual(policy(page % good)['font-src'], ['data:'])
+        bad = [page % (good + '; ' + more) for more in (
+            'img-src evil.test', 'img-src *', 'frame-src data:', "connect-src 'self'", 'style-src https:',
+            "script-src 'unsafe-inline'", "font-src 'none'", 'default-src *')]
+        bad += [page % good.replace("; base-uri 'none'", ''), '<!--' + page % good + '-->', page % good + page % good,
+                '<script>x</script>' + page % good, 'x' + page % good, page.replace('<head>', '<head>x') % good,
+                page.replace('<head>', '<head></head><body></body>') % good, page.replace('<head>', '<head></br>') % good,
+                page.replace('<head>', '<head>&nbsp;') % good, page.replace('<head>', '<head><title/>') % good,
+                page.replace('content=', 'content="" content=') % good,
+                page.replace('http-equiv=', 'http-equiv="x" http-equiv=') % good]
+        for text in bad:
+            with self.subTest(text):
+                self.assertRaises(ValueError, policy, text)
+
+    def test_skill_zips_are_byte_exact(self):
+        zips = build_apps.skill_zips(ROOT)
+        self.assertEqual(len(zips), 7)
+        with tempfile.TemporaryDirectory() as t:
+            for part in ('skills', 'manifests', 'downloads'):
+                shutil.copytree(os.path.join(ROOT, part), os.path.join(t, part))
+            path = os.path.join(t, 'downloads', 'nodo.zip')
+            for changed in (b'x' + zips['nodo.zip'], zips['nodo.zip'] + b'x', zips['flight-hunter.zip']):
+                with open(path, 'wb') as f:
+                    f.write(changed)
+                self.assertRaises(build_apps.Stop, build_apps.skill_zips, t)
+            os.remove(path)
+            self.assertRaises(build_apps.Stop, build_apps.skill_zips, t)
+            with open(path, 'wb') as f:
+                f.write(zips['nodo.zip'])
+            self.assertEqual(build_apps.skill_zips(t), zips)
+            with open(os.path.join(t, 'skills', 'nodo', 'references', 'new.md'), 'w') as f:
+                f.write('x')
+            self.assertRaises(build_apps.Stop, build_apps.skill_zips, t)
 
     def test_policy_names_each_script(self):
         scripted = 0
         for path in glob.glob(os.path.join(ROOT, 'apps', '*', 'index.html')):
             page = read(path)
-            policy = re.search(rb'http-equiv="Content-Security-Policy" content="([^"]+)"', page).group(1).decode('ascii')
-            rules = {r.split()[0]: r.split()[1:] for r in policy.split(';') if r.strip()}
+            rules = policy(page.decode('utf-8'))
             want = ["'sha256-%s'" % script_hash(s).decode('ascii') for s in inline_scripts(page)]
             allowed = [v for v in rules.get('script-src', []) if v != "'wasm-unsafe-eval'"]
             self.assertEqual(allowed, want, path)

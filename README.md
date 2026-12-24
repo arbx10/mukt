@@ -62,6 +62,16 @@ done
 sha256sum -c SHA256SUMS
 ```
 
+After any edit, run `sh tools/build-apps.sh`. It packs the skills, builds the apps and writes the checksums.
+Run the Python tests last:
+
+```sh
+python3 -m unittest discover -s tests
+```
+
+A skipped rebuild test means that Rust 1.100.1 is missing. Then nothing has tied `core.rs` to its WebAssembly.
+Do not release on a skip. The chat adapter tests need Erlang/OTP 27 or later.
+
 ## Contribute
 
 Use synthetic fixtures and small focused changes. Update tests and manifests together.
