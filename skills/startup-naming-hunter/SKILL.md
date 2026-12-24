@@ -30,6 +30,8 @@ Explain scores for recall, relevance, linguistic risk, distinctiveness, domains,
 Never use scoring to override failed or missing evidence.
 Present up to three finalists, pronunciation, positioning, risks, and strongest competing names.
 Include evidence tables, checked totals, denominators, timestamp, unresolved issues and next verification steps.
+Exception: for a name dropped as sensitive, write only the word "sensitive".
+Give no score, reason or detail for that name anywhere.
 Name every check you did not run. Consider handles, meanings and native review.
 If the user runs a check, ask them to note its date and source.
 Never promise registrability or legal clearance. This is a first screen, not legal advice.
