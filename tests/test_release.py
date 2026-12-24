@@ -73,8 +73,13 @@ class Policy(html.parser.HTMLParser):
 
     # Loose text or a stray end tag closes the head. A browser then ignores the policy.
     def handle_data(self, data):
-        if not self.found and data.strip() and not self.title:
+        if not self.found and data.strip(' \t\n\f\r') and not self.title:
             self.early.append(data)
+
+    def handle_startendtag(self, tag, attrs):
+        self.handle_starttag(tag, attrs)
+        if tag == 'title':  # a browser reads on, as the title is still open
+            self.early.append(tag)
 
     def handle_endtag(self, tag):
         if not self.found and tag != 'title':
@@ -171,6 +176,7 @@ class Release(unittest.TestCase):
         bad += [page % good.replace("; base-uri 'none'", ''), '<!--' + page % good + '-->', page % good + page % good,
                 '<script>x</script>' + page % good, 'x' + page % good, page.replace('<head>', '<head>x') % good,
                 page.replace('<head>', '<head></head><body></body>') % good, page.replace('<head>', '<head></br>') % good,
+                page.replace('<head>', '<head>&nbsp;') % good, page.replace('<head>', '<head><title/>') % good,
                 page.replace('content=', 'content="" content=') % good,
                 page.replace('http-equiv=', 'http-equiv="x" http-equiv=') % good]
         for text in bad:
