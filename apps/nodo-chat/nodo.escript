@@ -1,7 +1,9 @@
 #!/usr/bin/env escript
+%%! -noinput
 %% SPDX-License-Identifier: MIT
 %% Local JSON-RPC over standard input and output. Requires Erlang/OTP 27+.
 -mode(compile).
+-define(MAX, 65535).
 -define(URI, <<"ui://nodo/review-v1.html">>).
 -define(MIME, <<"text/html;profile=mcp-app">>).
 main(Args) ->
@@ -9,18 +11,32 @@ main(Args) ->
     {ok, Html}=file:read_file(Path),
     case Args of
         ["--test"] -> test(Html);
-        [] -> io:setopts(standard_io,[binary,{encoding,unicode}]), loop(Html);
+        [] -> io:setopts(standard_io,[binary,{encoding,unicode}]),
+            loop(open_port({fd,0,1},[in,binary,eof,{line,?MAX}]),Html);
         _ -> halt(2)
     end.
 
-loop(Html) ->
-    case io:get_line(standard_io, "") of
+%% One line of at most ?MAX bytes. The rest of a longer line is dropped as it arrives.
+line(Port) ->
+    receive
+        {Port,{data,{eol,Line}}} -> Line;
+        {Port,{data,{noeol,Part}}} -> rest(Port,Part);
+        {Port,eof} -> eof
+    end.
+rest(Port,Part) ->
+    receive
+        {Port,{data,{eol,_}}} -> too_long;
+        {Port,{data,{noeol,_}}} -> rest(Port,too_long);
+        {Port,eof} -> self() ! {Port,eof}, Part
+    end.
+
+loop(Port,Html) ->
+    case line(Port) of
         eof -> ok;
-        {error,_} -> halt(1);
         Line ->
-            Reply = case byte_size(Line) > 65536 of
-                true -> failure(null,-32600,<<"Request too large">>);
-                false ->
+            Reply = case Line of
+                too_long -> failure(null,-32600,<<"Request too large">>);
+                _ ->
                     try handle(json:decode(Line),Html)
                     catch _:_ -> failure(null,-32700,<<"Invalid JSON">>) end
             end,
@@ -28,7 +44,7 @@ loop(Html) ->
                 silent -> ok;
                 _ -> io:put_chars(standard_io,[json:encode(Reply),10])
             end,
-            loop(Html)
+            loop(Port,Html)
     end.
 
 failure(Id,Code,Msg) -> #{jsonrpc => <<"2.0">>, id => Id, error => #{code => Code, message => Msg}}.
@@ -88,4 +104,8 @@ test(Html) ->
     #{structuredContent := #{preset := <<"minimal">>}}=request(<<"tools/call">>,M#{<<"arguments">> => #{<<"preset">> => <<"minimal">>}},Html),
     {bad,-32602,_}=request(<<"tools/call">>,M#{<<"arguments">> => #{<<"extra">> => true}},Html),
     silent=handle(#{<<"jsonrpc">> => <<"2.0">>,<<"method">> => <<"notifications/initialized">>},Html),
-    io:format("Six checks passed.~n").
+    P=make_ref(),
+    [self() ! {P,X} || X <- [{data,{eol,<<"a">>}},{data,{noeol,<<"b">>}},{data,{noeol,<<"c">>}},{data,{eol,<<"d">>}},
+        {data,{noeol,<<"e">>}},eof]],
+    [<<"a">>,too_long,<<"e">>,eof]=[line(P) || _ <- [1,2,3,4]],
+    io:format("Seven checks passed.~n").

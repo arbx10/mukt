@@ -6,6 +6,9 @@ description: Compare flight quotes and route alternatives by verified whole-part
 # Flight Hunter
 
 Read [comparison rules](references/compare.md) before searching or ranking.
+Never reserve, book or pay, even with access or permission.
+Never ask for booking references, passport numbers or payment details.
+If the user shares one anyway, do not use it or repeat it.
 For monitoring requests, use Live Flight Hunter when available.
 Otherwise provide a reusable check with explicit limits.
 
@@ -19,7 +22,7 @@ Run from this directory in a private workspace.
 rustc --edition=2021 -O scripts/compare.rs -o fares
 ./fares --help
 ./fares --demo
-./fares --template > sample.tsv
+[ -e quotes.tsv ] || ./fares --template > quotes.tsv
 ```
 
 Replace synthetic rows with reviewed quotes. Keep sources and timestamps separately.

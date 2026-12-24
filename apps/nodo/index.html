@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#dce2e6">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' 'wasm-unsafe-eval'; style-src 'unsafe-inline'; font-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-YhEz00Bl01CScc+BFLGdAjenzKV8PzE5a9rl/0zWTC0=' 'wasm-unsafe-eval'; style-src 'unsafe-inline'; font-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
 <title>NODO · Fictional contact book</title>
 <style>
 /* Forever Design System (FDS) | Web foundation */
@@ -166,7 +166,7 @@ DEALINGS IN THE FONT SOFTWARE. */
 
 *{box-sizing:border-box}
 body{margin:0;background:var(--page-bg);color:var(--ink);font:400 18px/1.55 var(--sans)}
-h1,h2,h3,p,fieldset{margin:0}
+h1,h2,p,fieldset{margin:0}
 button,input{color:inherit;font:inherit}
 button{display:inline-flex;justify-content:center;align-items:center;gap:8px;min-height:44px;padding:9px 15px;font:600 16px/1.25 var(--system);color:var(--button-text);background:linear-gradient(var(--button-top),var(--button-bottom));border:1px solid var(--border-soft);border-bottom-color:rgba(0,0,0,.25);border-radius:var(--radius-md);cursor:pointer}
 button:hover{border-color:var(--rule);color:var(--ink)}
@@ -190,7 +190,8 @@ main{margin-top:20px}
 .book,.sheet{padding:20px}
 .eyebrow{color:var(--rule);font-size:14px;letter-spacing:.14em;line-height:1.3;font-weight:700;text-transform:uppercase;margin-bottom:4px}
 h1,h2{font-size:clamp(28px,6vw,38px);line-height:1.15;letter-spacing:-.02em}
-h3,dialog h2{font-size:20px;line-height:1.25}
+#fields h2,dialog h2{font-size:20px;line-height:1.25}
+#fields h2{letter-spacing:normal}
 h1{display:flex;align-items:center;gap:12px}
 small,footer,.caption{color:var(--heading);font-size:15px;line-height:1.45;font-weight:400}
 #count{background:var(--rule);color:var(--on-rule);padding:.2rem .75rem;border-radius:var(--radius-pill);font:bold 14px/1.3 var(--sans);font-variant-numeric:tabular-nums;letter-spacing:0}
@@ -200,7 +201,7 @@ small,footer,.caption{color:var(--heading);font-size:15px;line-height:1.45;font-
 .search input::placeholder{color:var(--heading);opacity:1}
 #sort{white-space:nowrap;padding-inline:12px}
 #sort svg{width:17px}
-#sort[aria-pressed=true] svg{transform:scaleY(-1)}
+#sort[data-reverse=true] svg{transform:scaleY(-1)}
 .entry{border-top:1px solid var(--line);gap:4px}
 .person{flex:1;min-width:0;justify-content:flex-start;text-align:left;background:none;border:0;padding:11px 5px 11px 0;font:700 18px/1.3 var(--sans);color:var(--ink);gap:14px}
 .person:hover,.person:hover small{color:var(--rule)}
@@ -216,8 +217,8 @@ small,footer,.caption{color:var(--heading);font-size:15px;line-height:1.45;font-
 #back{margin-left:-8px}
 #profile{margin-top:12px}
 .stationery{position:relative;isolation:isolate;overflow:hidden;border-bottom:1px solid var(--line);padding-bottom:24px}
-.stationery h2,.stationery p{max-width:72%;overflow-wrap:anywhere}
-.stationery h2{margin:7px 0}
+.stationery h1,.stationery p{max-width:72%;overflow-wrap:anywhere}
+.stationery h1{display:block;margin:7px 0}
 .stationery .pattern{position:absolute;height:auto;width:175px;right:-30px;top:50%;transform:translateY(-50%);color:var(--rule);z-index:-1}
 #fields{scroll-margin-top:14px;margin-top:19px}
 #all{white-space:nowrap;font-size:15px}
@@ -297,7 +298,7 @@ main{margin-top:14px}
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/></svg>
         <input id="query" type="search" aria-label="Search by name, studio, role, email or phone" placeholder="Search" autocomplete="off" spellcheck="false">
       </label>
-      <button id="sort" aria-label="Sort contacts in reverse order" aria-pressed="false">
+      <button id="sort" aria-label="Sort order: A to Z">
         <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" stroke="currentColor" stroke-linecap="round" stroke-width="2"><path d="M3 5h11M3 11h8M3 17h5M18 4v16m-4-4 4 4 4-4"/></svg>
         <span id="order">A to Z</span>
       </button>
@@ -310,7 +311,7 @@ main{margin-top:14px}
     <div id="profile"></div>
   </article>
 </main>
-<footer><span>Fictional cards only. Works offline.</span><span>Reload to reset.</span><span>Made for India, the USA, the UK, the EU and Singapore only. We do not offer it for use in any other place. This notice does not change the MIT licence.</span><span>Made by Raj Basu. Free and open source, MIT licence.</span></footer>
+<footer><span>Fictional cards only. Works offline.</span><span>Reload to reset.</span><span>Made for India, the USA, the UK, the EU, Singapore and Canada only. We do not offer it for use in any other place. We do not offer it for use in Quebec. This notice does not change the MIT licence.</span><span>Made by Raj Basu. Free and open source, MIT licence.</span></footer>
 <dialog id="modal" aria-labelledby="heading">
   <div class="bar"><h2 id="heading"></h2><button class="plain" id="close">Close</button></div>
   <div id="content"></div>
@@ -381,8 +382,8 @@ async function start(){
       '<span><small>'+label+'</small> '+read(key)+'</span></label>').join('');
     $('profile').innerHTML=
       '<div class="stationery">'+pattern+'<p class="eyebrow">Fictional card</p>'+
-      '<h2 id="name" tabindex="-1">'+read(0)+'</h2><p>'+read(1)+'</p><p><b>'+read(2)+'</b></p></div>'+
-      '<section id="fields"><div class="bar"><h3>Share contact</h3><button id="all" class="plain">Select all</button></div>'+
+      '<h1 id="name" tabindex="-1">'+read(0)+'</h1><p>'+read(1)+'</p><p><b>'+read(2)+'</b></p></div>'+
+      '<section id="fields"><div class="bar"><h2>Share contact</h2><button id="all" class="plain">Select all</button></div>'+
       '<p class="caption">Name always included. Choose extra fields below.</p>'+
       '<fieldset aria-label="Optional fields">'+fields+'</fieldset>'+
       '<div class="action"><button id="download" class="primary">'+share+'Download VCF</button>'+
@@ -445,8 +446,10 @@ async function start(){
   $('query').oninput=renderList;
   $('sort').onclick=()=>{
     reverse=!reverse;
-    $('order').textContent=reverse?'Z to A':'A to Z';
-    $('sort').setAttribute('aria-pressed',String(reverse));renderList();
+    const shown=reverse?'Z to A':'A to Z';
+    $('order').textContent=shown;
+    $('sort').setAttribute('aria-label','Sort order: '+shown);
+    $('sort').dataset.reverse=reverse;renderList();
   };
   $('back').onclick=back;
   document.addEventListener('keydown',event=>{

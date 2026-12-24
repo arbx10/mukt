@@ -1,6 +1,6 @@
 # NODO for chat
 
-> Made for India, the USA, the UK, the EU and Singapore only. We do not offer it for use in any other place. This notice does not change the MIT licence.
+> Made for India, the USA, the UK, the EU, Singapore and Canada only. We do not offer it for use in any other place. We do not offer it for use in Quebec. This notice does not change the MIT licence.
 
 Open index.html offline. Select fictional card fields and review the vCard before downloading.
 Name stays included. Corrected phone requires selection. Old number stays excluded.
@@ -8,10 +8,12 @@ No network, address book, private workspace or account required.
 
 ## Rebuild offline
 
-Run from this app’s folder with Bash, GNU coreutils, awk and cmp.
+Run from this app’s folder with Bash, GNU coreutils, awk, sed and cmp.
 Keep source files in UTF-8 with LF line endings.
 Replace `/*FOREVER*/` with all of `forever.css`, including its final newline.
 The stylesheet embeds Ubuntu. Keep `UBUNTU-LICENCE.txt` with redistributed copies.
+Replace `__SCRIPT_SHA256__` last, with the Base64 SHA-256 of the finished script.
+The page policy then runs that script and no other.
 
 ```sh
 set -eu
@@ -23,7 +25,11 @@ LC_ALL=C awk -v marker='/*FOREVER*/' '
     if (p) $0 = substr($0, 1, p - 1) css substr($0, p + length(marker))
     print
   }
-' forever.css index.template.html > "$tmp/index.html"
+' forever.css index.template.html > "$tmp/page.html"
+awk '/^<\/script>$/ { on = 0 } on { print } /^<script>$/ { on = 1; print "" }' \
+  "$tmp/page.html" > "$tmp/script.js"
+hash="$(sha256sum "$tmp/script.js" | cut -c 1-64 | tr a-f A-F | basenc --base16 -d | base64)"
+sed "s|__SCRIPT_SHA256__|$hash|" "$tmp/page.html" > "$tmp/index.html"
 cmp index.html "$tmp/index.html"
 ```
 

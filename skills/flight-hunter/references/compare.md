@@ -7,7 +7,7 @@ Keep fixed airports fixed. Verify route service for travel dates.
 Check local dates, time zones, overnight connections and actual travel duration.
 Require consent for self-transfers, separate tickets, international crossings or expanded airports.
 Flag baggage rechecks, connection risk, border requirements and transfer costs.
-Check current official requirements before giving border or transit guidance.
+Check current official rules before giving border, transit, refund or compensation guidance. Never state a compensation amount from memory.
 
 Use permitted public sources, free documented APIs and redacted user quotes.
 Compare airline-direct and aggregator offers where accessible. Never scrape or bypass access controls.
@@ -36,3 +36,4 @@ Recheck leaders before reporting. Only current provider confirmation establishes
 Label screenshots, user entries, cached prices and examples separately. Remove expired verification.
 Avoid market-wide claims. Report no winner when evidence cannot support one.
 For recurring checks, confirm criteria and expiry. Verify scheduler receipt before claiming activation.
+Do not present a comparison as an advert. Adverts for flights within or from Canada have their own price rules.

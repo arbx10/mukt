@@ -1,6 +1,6 @@
 ---
 name: maintain-open-core
-description: Use when creating, updating, packaging or publishing apps and personal skills. Maintain a portable open-source core, separate private configuration, reproducible releases and tested migration paths.
+description: Use when creating, updating, packaging or publishing apps and personal skills. Use it before any private project, folder or repo goes public. That covers a push to a new public GitHub repo. It keeps secrets, client data and private history out. Maintain a portable open-source core, separate private configuration, reproducible releases and tested migration paths.
 ---
 
 # Maintain Open Core
@@ -30,8 +30,12 @@ Make private integrations optional for public workflows. Include a working synth
 Read [release and recovery](references/release.md) before packaging or distributing.
 Build from reviewed public sources in an empty location.
 Never publish private branches, complete workspaces, logs, build caches or history.
+Copy approved files by name into an empty folder. Never copy everything minus exclusions.
+Making a private repository public also publishes its old commits. Start a fresh one instead.
 Exclude proprietary provider instructions and material with unclear redistribution rights.
 Check exact contents, metadata, commit author identity and destination before any upload.
+Run a secret scan. Then have a person read every file.
+Ask for an explicit yes to the exact files and destination before each upload.
 Publish only within user authorization. Verify release files and report links and limitations.
 
 For text-only skills, use [packager](scripts/package.rs) after reviewing every byte.
@@ -45,6 +49,8 @@ unzip -t example-skill.zip
 sha256sum example-skill.zip
 ```
 
+The packager ships with this skill, not inside your release.
+If you share rebuild steps, say where to get it.
 Review extracted files against approved originals. Never infer privacy from packaging success.
 The utility checks file structure. Human review must cover actual contents.
 Use project-native reproducible tooling for applications and other layouts.

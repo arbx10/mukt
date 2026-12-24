@@ -44,6 +44,13 @@ fn clean_path(p: &Path) -> Result<PathBuf> {
     path.canonicalize()
 }
 
+// Direction controls make a file read differently from its real bytes.
+// Tag characters are invisible. Both can hide content from a human reviewer.
+// Joiners stay, as Indic scripts need them.
+fn hides_order(c: char) -> bool {
+    matches!(c, '\u{202a}'..='\u{202e}' | '\u{2066}'..='\u{2069}' | '\u{e0000}'..='\u{e007f}')
+}
+
 fn text(path: &Path, limit: usize) -> Result<String> {
     let m = path.symlink_metadata()?;
     require(
@@ -66,6 +73,10 @@ fn text(path: &Path, limit: usize) -> Result<String> {
                 .chars()
                 .any(|c| c.is_control() && !matches!(c, '\r' | '\n' | '\t')),
         "Expected nonempty UTF-8 text",
+    )?;
+    require(
+        !s.chars().any(hides_order),
+        "Text direction controls and tag characters forbidden",
     )?;
     Ok(s)
 }
@@ -330,6 +341,12 @@ mod tests {
             fs::write(&license, input)?;
             assert!(build(&dir, &manifest).is_err());
         }
+        for hidden in ["a\u{202e}b", "a\u{2066}b", "a\u{e0041}b"] {
+            fs::write(&license, hidden)?;
+            assert!(build(&dir, &manifest).is_err());
+        }
+        fs::write(&license, "joined \u{200d} text")?;
+        assert!(build(&dir, &manifest).is_ok());
         #[cfg(unix)]
         {
             use std::os::unix::fs::symlink;
