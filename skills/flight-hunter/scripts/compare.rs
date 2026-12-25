@@ -23,7 +23,7 @@ ROUTE: AAA-BBB@2030-01-01. Join return or multi-city legs with commas.
 One route by default. For alternatives, repeat --allow for EACH approved route.
 Party: adults/children/infants. Use one party and one cabin per batch.
 Use INR-party cash totals, whole rupees only. Exclude award and mixed payments.
-Base includes tax. Enter only additional fees, bags, seat and ground costs.
+Base includes tax and cannot be 0. Enter only additional fees, bags, seat and ground costs.
 Use 0 for included or inapplicable charges. Use ? for unknowns.
 Set confirmed=yes only for eligible instant discounts absent from other prices.
 Flight and road minutes cover the full itinerary, excluding check-in buffers.
@@ -168,6 +168,9 @@ fn evaluate<'a>(f: &[&'a str], l: &Limits, mixed: bool) -> Result<Fare<'a>> {
     if f[5] != "INR-party" {
         return Err("expected INR-party cash amount");
     }
+    if number(f[6]) == Ok(0) {
+        return Err("base fare cannot be 0, use ? if unknown");
+    }
     let mut payable = 0u64;
     for field in &f[6..10] {
         payable = payable
@@ -183,6 +186,9 @@ fn evaluate<'a>(f: &[&'a str], l: &Limits, mixed: bool) -> Result<Fare<'a>> {
         }
         "no" | "?" => {}
         _ => return Err("invalid discount status"),
+    }
+    if payable == 0 {
+        return Err("payable cannot be 0, check the discount");
     }
     if let Some(limit) = l.budget {
         if payable > limit {
@@ -406,12 +412,28 @@ mod tests {
         assert!(s.contains("door=?"));
     }
     #[test]
+    fn zero_base_is_not_a_price() {
+        for zero in ["0", "00"] {
+            let s = calc(&template().replace("4800", zero), "").unwrap();
+            assert!(s.contains("# excluded direct: base fare cannot be 0"));
+            assert!(s.contains("eligible=1 among known values: payable=agency"));
+        }
+    }
+    #[test]
     fn discount() {
         let s = calc(&template().replace("250\tyes", "250\tno"), "").unwrap();
         assert!(s.contains("agency\t5550"));
         assert!(calc(&template().replace("250\tyes", "5551\tyes"), "")
             .unwrap()
             .contains("discount exceeds"));
+    }
+    #[test]
+    fn discount_cannot_reach_zero() {
+        let s = calc(&template().replace("250\tyes", "5550\tyes"), "").unwrap();
+        assert!(s.contains("# excluded agency: payable cannot be 0"));
+        assert!(s.contains("eligible=1 among known values: payable=direct"));
+        let s = calc(&template().replace("250\tyes", "5549\tyes"), "").unwrap();
+        assert!(s.contains("agency\t1\t"));
     }
     #[test]
     fn constraints() {
